@@ -61,7 +61,7 @@ main .hero-revised p.cover-role{font-size:1.1rem;letter-spacing:.08em;max-width:
 .cover.hero-revised{width:100%;height:100svh;min-height:650px;grid-template-rows:minmax(0,1fr) auto;padding-top:90px;transform:translate3d(0,var(--hero-scroll-lag,0px),0);will-change:transform;z-index:0}
 .hero-revised .cover-copy{min-height:0;padding:35px 0;align-self:center}.hero-revised .cover-portrait.hero-portrait{height:100%;min-height:0;max-height:680px;align-self:end}.hero-revised .profile-neural-field{height:100%}.hero-revised .identity-line{grid-row:2;padding-bottom:30px}.expertise-overview{position:relative;z-index:5;background:var(--paper)}
 @media(max-width:760px){.folio-header{height:80px}.cover.hero-revised{height:100svh;min-height:650px;padding-top:80px;grid-template-rows:minmax(0,1fr) auto}.hero-revised .cover-copy{grid-row:1;min-height:0;padding:24px 0;align-self:start}.hero-revised .cover-portrait.hero-portrait{position:absolute;top:auto;bottom:var(--hero-facts-height,250px);height:40%;max-height:340px;width:55%;right:6%;align-self:end}.hero-revised .identity-line{grid-row:2;padding-bottom:25px}.hero-revised .identity-line dl{gap:15px 16px}}
-@media(prefers-reduced-motion:reduce){.cover.hero-revised{transform:none;will-change:auto}}
+@media(prefers-reduced-motion:reduce){.cover.hero-revised{transform:none;filter:none;will-change:auto}}
 /* Profile facts belong to the same black first-screen visual. */
 .hero-revised .identity-line,.hero-revised .identity-line:before{background:#191b1f}.hero-revised .identity-line dl>div{border-top-color:#fff;background:none}.hero-revised .identity-line dt{color:#ddd}.hero-revised .identity-line dd,.hero-revised .identity-line dd small{color:#fff}.hero-revised .hero-portrait img{width:110%;max-width:none;height:112%;left:-5%;top:0;object-position:center bottom}.hero-revised .cover-portrait.hero-portrait{max-height:none}
 .hero-revised .hero-portrait img{opacity:.78}.hero-revised .profile-neural-field{opacity:.8}
@@ -183,6 +183,6 @@ main .hero-revised p.cover-role.role-definitions{translate:4px 0;font-size:calc(
 @media(max-width:760px){.expertise-education-stage>.education-section{top:auto}}
 @media(prefers-reduced-motion:reduce){.expertise-education-stage>.education-section{top:auto}}
 
-/* 비주얼 시차 스크롤: 흐림 효과 제거, 본문 대비 약 20% 속도로 위로 이동 (hero-scroll.js의 --hero-shift) */
-.cover.hero-revised{filter:none;transform:translate3d(0,var(--hero-shift,0px),0);will-change:transform}
-@media(prefers-reduced-motion:reduce){.cover.hero-revised{transform:none;will-change:auto}}
+/* 비주얼 시차 스크롤: 본문 대비 약 12% 속도로 위로 이동, 흐림은 최대 2px (hero-scroll.js의 --hero-shift, --hero-blur) */
+.cover.hero-revised{filter:blur(var(--hero-blur,0px));transform:translate3d(0,var(--hero-shift,0px),0);will-change:transform}
+@media(prefers-reduced-motion:reduce){.cover.hero-revised{transform:none;filter:none;will-change:auto}}
