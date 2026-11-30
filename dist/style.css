@@ -238,3 +238,33 @@ main .hero-revised p.cover-role.role-definitions{translate:4px 0;font-size:calc(
 @media(max-width:760px){#education .degree-extra{font-size:.8rem}}
 #education .degree-explanation p{color:#b3b6bc!important}
 #education .degree-definition-label{color:#f2f3f5!important}
+
+/* 섹션 제목 통일: 경력·프로젝트·수상/교육/자격·사용 도구 제목을 학력과 같은 "제목 + 우측 하단 점" 스타일로 */
+#career .resume-title h2,#project-records .resume-title h2,#awards .resume-title h2,.tools-section .resume-title h2{display:inline-flex!important;align-items:baseline;padding-left:0!important}
+#career .resume-title h2:before,#project-records .resume-title h2:before,#awards .resume-title h2:before,.tools-section .resume-title h2:before{display:none!important}
+#career .resume-title h2:after,#project-records .resume-title h2:after,#awards .resume-title h2:after,.tools-section .resume-title h2:after{content:''!important;display:inline-block!important;width:13px;height:13px;border-radius:50%;background:var(--section-accent)!important;margin-left:10px!important;align-self:flex-end;margin-bottom:.28em;flex-shrink:0;position:static!important}
+@media(max-width:760px){#career .resume-title h2:after,#project-records .resume-title h2:after,#awards .resume-title h2:after,.tools-section .resume-title h2:after{margin-left:7px!important}}
+
+/* 경력: 강조색 녹색 통일, 총경력은 제목 우측 괄호, 한 화면 안에 들어가는 한 줄 표 형식 */
+.career-section{--section-accent:#00a856}
+#career .resume-title{display:flex;align-items:baseline;flex-wrap:wrap;gap:0 14px}
+#career .resume-title .kicker{flex-basis:100%}
+#career .career-total{font-size:1.15rem;font-weight:400;color:#777;margin:0;padding:0;background:none}
+#career .career-total:before,#career .career-total:after{display:none!important}
+#career .career-records{border:0;padding:0;margin:0}
+#career .career-head,#career .career-record{display:grid;grid-template-columns:170px 150px 210px 200px minmax(0,1fr);gap:0 24px;align-items:baseline}
+#career .career-head{padding:0 0 12px;border-bottom:2px solid var(--section-accent);font-size:.8rem;color:#888;letter-spacing:.02em}
+#career .career-record{padding:17px 0;border-top:0;border-bottom:1px solid #e3e3e3;min-height:0}
+#career .career-record:first-of-type{border-top:0}
+#career .career-record:before{display:none!important}
+#career .career-record time{font-size:.95rem;color:#666;font-variant-numeric:tabular-nums}
+#career .career-record h3{display:block;font-size:1.25rem;font-weight:700;color:#111;margin:0;transform:none!important}
+#career .career-dept{font-size:1rem;color:#222;font-weight:500}
+#career .career-role{font-size:1rem;color:#00a856;font-weight:600}
+#career .career-duty{font-size:.95rem;color:#555;margin:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+@media(max-width:1100px){#career .career-head{display:none}
+#career .career-record{grid-template-columns:1fr;gap:4px}
+#career .career-record h3{font-size:1.15rem}
+#career .career-duty{white-space:normal}}
+@media(min-width:1101px) and (max-width:1365px){#career .career-head,#career .career-record{grid-template-columns:150px 120px 180px 170px minmax(0,1fr);gap:0 18px}
+#career .career-duty{white-space:normal}}
