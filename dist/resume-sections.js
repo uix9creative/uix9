@@ -40,20 +40,22 @@ if(stage&&expertise){const education=document.querySelector('#education');const 
 // (처음 방문할 때 #education 같은 바로가기 링크는 그대로 동작합니다.)
 (()=>{try{history.scrollRestoration='manual'}catch(e){}const nav=performance.getEntriesByType&&performance.getEntriesByType('navigation')[0];if(nav&&nav.type==='reload'){if(location.hash)history.replaceState(null,'',location.pathname+location.search);scrollTo(0,0);addEventListener('load',()=>scrollTo(0,0),{once:true})}})();
 
-// 화면별 순차 등장(공통): 제목 → 요소 순서로 아래에서 35px 떠오르며 나타나고, 위로 스크롤하면 역순으로 사라집니다.
-//  - 덮으며 올라오는 화면(전문 역량·경력·수상): 요소마다 화면 높이 90% 지점에서 60% 지점까지 올라오는 동안 나타나고, 위로 스크롤하면 같은 구간에서 사라집니다(화면 안에서 보이도록)
-//  - 걷히며 드러나는 화면(프로젝트·사용 도구): 위 화면의 하단이 뷰포트 중앙에서 화면 위로 완전히 사라질 때까지 진행
+// 화면별 순차 등장(공통): 화면이 일정 위치까지 올라오면 제목 → 요소가 "따라라락" 시간차로 빠르게 떠오르고,
+// 위로 스크롤해 기준선 아래로 내려가면 역순으로 사라집니다(기준선에 여유 구간을 둬 깜박임 방지).
+//  - 덮으며 올라오는 화면(전문 역량·경력·수상): 화면 상단이 뷰포트 55% 위로 올라오면 등장, 80% 아래로 내려가면 사라짐
+//  - 걷히며 드러나는 화면(프로젝트·사용 도구): 위 화면 하단이 뷰포트 45% 위로 올라가면 등장, 70% 아래로 내려오면 사라짐
 (()=>{const reduced=matchMedia('(prefers-reduced-motion: reduce)'),wide=matchMedia('(min-width: 761px)');const defs=[
  {sec:'#expertise',type:'cover',items:'.resume-title>.kicker,.resume-title>h2,.expertise-item'},
  {sec:'#career',type:'cover',items:'.resume-title>.kicker,.resume-title>h2,.career-record'},
  {sec:'#project-records',type:'reveal',fg:'#career',items:'.resume-title>.kicker,.resume-title>h2,.resume-title>#project-result-count,.project-filters,.timeline-table-head,#project-timeline>*'},
  {sec:'#awards',type:'cover',items:'.resume-title>.kicker,.resume-title>h2,.credential-group'},
  {sec:'.tools-section',type:'reveal',fg:'#awards',items:'.resume-title>.kicker,.resume-title>h2,.tools-grid>article'}];
-const list=defs.map(d=>({...d,el:document.querySelector(d.sec),fgEl:d.fg?document.querySelector(d.fg):null})).filter(d=>d.el);
-const prep=n=>{if(n.dataset.seq)return;n.dataset.seq='1';n.classList.remove('reveal','visible');n.style.transition='none'};
-let queued=false;function update(){queued=false;const h=innerHeight,on=!reduced.matches&&wide.matches;list.forEach(d=>{const items=[...d.el.querySelectorAll(d.items)];items.forEach(prep);if(!on){items.forEach(n=>{n.style.opacity='';n.style.transform=''});return}let p;if(d.type==='cover'){items.forEach(node=>{const base=node.getBoundingClientRect().top-(node._ty||0),v=Math.min(1,Math.max(0,(h*.9-base)/(h*.3))),e=1-Math.pow(1-v,3);node._ty=(1-e)*35;node.style.opacity=String(e);node.style.transform=`translateY(${node._ty.toFixed(1)}px)`});return}else{const fb=d.fgEl?d.fgEl.getBoundingClientRect().bottom:0;p=(h*.5-fb)/(h*.55)}p=Math.min(1,Math.max(0,p));const n=items.length,head=items.filter(x=>x.matches('.resume-title>*')).length;items.forEach((node,i)=>{const st=i<head?i/Math.max(1,head)*.12:.18+(i-head)/Math.max(1,n-head)*.62,v=Math.min(1,Math.max(0,(p-st)/.2)),e=1-Math.pow(1-v,3);node.style.opacity=String(e);node.style.transform=`translateY(${((1-e)*35).toFixed(1)}px)`})})}
+const list=defs.map(d=>({...d,el:document.querySelector(d.sec),fgEl:d.fg?document.querySelector(d.fg):null,shown:null})).filter(d=>d.el);
+const EASE='cubic-bezier(.16,.84,.3,1)';
+const apply=(d,show,instant)=>{const items=[...d.el.querySelectorAll(d.items)];const n=items.length;items.forEach((node,i)=>{node.classList.remove('reveal','visible');const order=show?i:(n-1-i),delay=instant?0:Math.min(order,12)*(show?75:35);node.style.transition=instant?'none':`opacity ${show?.5:.3}s ${EASE} ${delay}ms, transform ${show?.7:.35}s ${EASE} ${delay}ms`;node.style.opacity=show?'1':'0';node.style.transform=show?'translateY(0)':'translateY(42px)'})};
+let queued=false;function update(){queued=false;const h=innerHeight,on=!reduced.matches&&wide.matches;list.forEach(d=>{if(!on){if(d.shown!=='off'){[...d.el.querySelectorAll(d.items)].forEach(n=>{n.style.transition='';n.style.opacity='';n.style.transform=''});d.shown='off'}return}let show;if(d.type==='cover'){const top=d.el.getBoundingClientRect().top;show=d.shown===true?top<h*.8:top<h*.55}else{const fb=d.fgEl?d.fgEl.getBoundingClientRect().bottom:0;show=d.shown===true?fb<h*.7:fb<h*.45}if(show!==d.shown){const first=d.shown===null||d.shown==='off';apply(d,show,first&&!show);d.shown=show}})}
 function request(){if(!queued){queued=true;requestAnimationFrame(update)}}addEventListener('scroll',request,{passive:true});addEventListener('resize',request,{passive:true});reduced.addEventListener('change',request);wide.addEventListener('change',request);
-const tl=document.querySelector('#project-timeline');if(tl)new MutationObserver(request).observe(tl,{childList:true});request()})();
+const tl=document.querySelector('#project-timeline');if(tl)new MutationObserver(()=>{list.forEach(d=>{if(d.sec==='#project-records'&&d.shown===true)apply(d,true,true)});request()}).observe(tl,{childList:true});request()})();
 // 경력 표 칸 폭: 칸마다 가장 긴 글자 폭을 재서 그 폭으로 고정하고, 남는 폭을 칸 사이 간격으로 똑같이 나눕니다.
 (()=>{const box=document.querySelector('#career .career-records');if(!box)return;
 // 기간 옆 총 재직 기간(예: 2년 5개월). 시작·종료 월 포함, 현재 재직은 이번 달(한국 시간)까지 계산
