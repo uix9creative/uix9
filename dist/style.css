@@ -190,3 +190,6 @@ main .hero-revised p.cover-role.role-definitions{translate:4px 0;font-size:calc(
 /* 학력 시차 스크롤: 고정 구간 동안 천천히 위로 이동(resume-sections.js의 --edu-shift). 이동으로 생기는 하단 여백을 배경 영상이 덮도록 아래로 확장 */
 @media(min-width:761px) and (prefers-reduced-motion:no-preference){.expertise-education-stage>.education-section{transform:translate3d(0,var(--edu-shift,0px),0);overflow:visible;clip-path:inset(-12svh 0 -12svh 0)}
 .expertise-education-stage>.education-section .education-film,.expertise-education-stage>.education-section .education-film-shade{inset:-12svh 0 -12svh 0}}
+
+/* 학력 배경 영상 투명도 40% (흑백 유지) */
+.education-film{opacity:.4}
