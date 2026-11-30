@@ -280,3 +280,8 @@ main .hero-revised p.cover-role.role-definitions{translate:4px 0;font-size:calc(
 
 /* 전문 역량 대표 예시: 줄마다 앞에 "- " 표시 */
 .expertise-item small>span:before{content:"- ";display:inline}
+
+/* 경력 표 글자 크기: 회사 22px, 나머지 18px. 기간 옆 총 재직 기간 */
+#career .career-record>*{font-size:18px!important}
+#career .career-record h3{font-size:22px!important}
+#career .career-record time .career-dur{margin-left:12px;color:#555}
