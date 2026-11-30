@@ -49,7 +49,7 @@ if(stage&&expertise){const education=document.querySelector('#education');const 
  {sec:'#education',type:'reveal',fg:'#expertise',items:'.resume-title>.kicker,.resume-title>h2,.degree-tag,.degree-school h3,.degree-inline,.degree-extra,.degree-definition-label,.degree-explanation>p,.engineering-process>div,.engineering-process>i'},
  {sec:'#career',type:'cover',slow:true,native:true,items:'.resume-title>.kicker,.resume-title>h2,.career-record'},
  {sec:'#certifications',type:'reveal',fg:'#career',items:'.resume-title>.kicker,.resume-title>h2,.cert-tag,.cert-name h3,.cert-inline,.cert-definition-label,.cert-explanation>p,.cert-process>div,.cert-process>i'},
- {sec:'#project-records',type:'cover',items:'.resume-title>.kicker,.resume-title>h2,.resume-title>#project-result-count,.project-filters,.timeline-table-head,#project-timeline>*'},
+ {sec:'#project-records',type:'cover',native:true,items:'.resume-title>.kicker,.resume-title>h2,.mp-row'},
  {sec:'#certifications-2',type:'reveal',fg:'#project-records',items:'.resume-title>.kicker,.resume-title>h2,.cert-tag,.cert-name h3,.cert-inline,.cert-definition-label,.cert-explanation>p,.cert-process>div,.cert-process>i'},
  {sec:'#awards',type:'cover',items:'.resume-title>.kicker,.resume-title>h2,.credential-group'},
  {sec:'#certifications-3',type:'reveal',fg:'#awards',items:'.resume-title>.kicker,.resume-title>h2,.cert-tag,.cert-name h3,.cert-inline,.cert-definition-label,.cert-explanation>p,.cert-process>div,.cert-process>i'},
