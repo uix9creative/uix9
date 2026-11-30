@@ -385,3 +385,19 @@ main .hero-revised p.cover-role.role-definitions{translate:4px 0;font-size:calc(
 .cert-section .cert-inline{margin-top:20px}
 
 /* 자격증도 학력처럼 완전히 드러난 뒤 110svh 동안 머물러 읽을 시간을 줌(묶음 높이에 읽기 구간 추가) */
+
+/* 경력: 화면에 고정된 채 스크롤하는 동안 행이 하나씩 나타남(스크롤 연동, 위로 올리면 역순으로 사라짐).
+   머무는 구간 120svh 중 약 70%에서 행이 모두 나타나고, 나머지는 읽는 시간. 머무는 동안 경력 화면은 움직이지 않음 */
+@supports (animation-timeline: scroll()){@media(min-width:761px) and (prefers-reduced-motion:no-preference){
+.shutter-stage>.stage-fg-track>.stage-fg{animation:none!important}
+#career .resume-title>.kicker,#career .resume-title>h2{animation:rowIn linear both;animation-timeline:--hold;animation-range:entry 45% entry 85%}
+#career .resume-title>h2{animation-range:entry 55% entry 95%}
+#career .career-record{animation:rowIn linear both;animation-timeline:--hold}
+#career .career-record:nth-child(1){animation-range:contain 4% contain 16%}
+#career .career-record:nth-child(2){animation-range:contain 13% contain 25%}
+#career .career-record:nth-child(3){animation-range:contain 22% contain 34%}
+#career .career-record:nth-child(4){animation-range:contain 31% contain 43%}
+#career .career-record:nth-child(5){animation-range:contain 40% contain 52%}
+#career .career-record:nth-child(6){animation-range:contain 49% contain 61%}
+#career .career-record:nth-child(7){animation-range:contain 58% contain 70%}}}
+@keyframes rowIn{from{opacity:0;translate:0 35px}to{opacity:1;translate:0 0}}
