@@ -366,3 +366,9 @@ main .hero-revised p.cover-role.role-definitions{translate:4px 0;font-size:calc(
 @keyframes eduDrift{from{translate:0 8.4vh}to{translate:0 -8.4vh}}
 @keyframes stageDrift{from{translate:0 4vh}to{translate:0 -4vh}}
 @keyframes careerDrift{from{translate:0 0}to{translate:0 calc(var(--dwell,0px) * -0.3)}}
+
+/* 화면 높이 여유: 최소 높이는 화면 100%를 유지하되, 한 화면에 억지로 맞추지 않고 아래 여백을 넉넉히(120px) 둡니다.
+   내용이 많으면 화면보다 길어지고, 끝까지 스크롤한 뒤 다음 화면이 덮습니다. */
+@media(min-width:761px){
+.expertise-overview.expertise-six,.expertise-education-stage>.education-section,#career.immersive-panel,#project-records.immersive-panel,#awards.immersive-panel,.tools-section.immersive-panel,.cert-section{padding-bottom:120px!important}}
+@media(min-width:761px) and (max-height:860px){#career.immersive-panel{padding-top:80px}#career .career-record{padding:24px 0}#career .resume-title{margin-bottom:34px}}
