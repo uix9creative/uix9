@@ -198,3 +198,32 @@ main .hero-revised p.cover-role.role-definitions{translate:4px 0;font-size:calc(
    학력은 전문역량·학력 묶음(stage)이 끝나는 지점에서 묶음 전체를 고정해, 경력이 그 위를 덮도록 합니다. */
 @media(min-width:761px) and (prefers-reduced-motion:no-preference){.resume-foreground>.immersive-panel{transform:translate3d(0,var(--panel-shift,0px),0)}
 .resume-foreground>.expertise-education-stage{position:sticky;top:var(--stage-top,0px)}}
+
+/* 비주얼 문구: 기존 대비 90% 크기, 첫 줄은 더 작게, 데스크톱에서 왼쪽으로 20px 이동 */
+@media(min-width:761px){.hero-revised .hero-statement{font-size:clamp(1.8rem,3.69vw,4.23rem)}
+.hero-revised .cover-copy{translate:40px -60px}}
+@media(max-width:760px){.hero-revised .hero-statement{font-size:1.3rem}}
+.hero-revised .hero-statement .intro-light{font-size:.66em}
+
+/* 비주얼 사진: 조금 작게, 정보 상단선에 잘리던 신발이 보이도록 선 바로 위에 맞춤 */
+.hero-revised .hero-portrait img{top:auto;bottom:calc(var(--portrait-rule-trim,60px) + 4px);height:calc(91% - var(--portrait-rule-trim,60px));width:94.09%}
+
+/* 학력: 오른쪽 "디자인 공학이란?"을 왼쪽 학교명과 같은 높이로, 설명 문구 가독성 개선 */
+@media(min-width:761px){.education-layout .degree-explanation{padding-top:51px}}
+.education-section .degree-explanation p{color:#cdd0d6!important}
+
+/* 학력: 추가 학위(학점은행제 미술학사) - 과하게 강조하지 않는 보조 정보 */
+.degree-extra{margin-top:26px;padding-top:18px;border-top:1px solid rgba(255,255,255,.12);max-width:520px}
+.degree-extra p{margin:0!important;display:flex;flex-wrap:wrap;align-items:baseline;line-height:1.6!important}
+.degree-extra-main{font-size:.85rem;color:#c3c6cc}
+.degree-extra-main time{color:#8f939b;padding-right:12px;margin-right:12px;border-right:1px solid #555;font-variant-numeric:tabular-nums}
+.degree-extra-sub{margin-top:4px!important;font-size:.78rem;color:#8a8e96}
+.degree-extra-sub span+span{padding-left:12px;margin-left:12px;border-left:1px solid #4a4d53}
+/* 학력 가독성·추가 학위: 기존 !important 규칙보다 우선하도록 #education 기준으로 재지정 */
+#education .degree-explanation p{color:#cdd0d6!important}
+#education .degree-extra p,#education .degree-extra time,#education .degree-extra span{font-size:inherit!important;line-height:1.6!important}
+#education .degree-extra-main{font-size:.85rem!important;color:#c3c6cc!important}
+#education .degree-extra-main time{color:#8f939b!important;margin:0 12px 0 0!important}
+#education .degree-extra-sub{font-size:.78rem!important;color:#8a8e96!important}
+/* 모바일: 비주얼 문구가 상단 이름과 겹치던 기존 문제 보정 */
+@media(max-width:760px){.hero-revised .cover-copy{translate:0 0}}
