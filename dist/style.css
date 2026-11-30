@@ -372,3 +372,14 @@ main .hero-revised p.cover-role.role-definitions{translate:4px 0;font-size:calc(
 @media(min-width:761px){
 .expertise-overview.expertise-six,.expertise-education-stage>.education-section,#career.immersive-panel,#project-records.immersive-panel,#awards.immersive-panel,.tools-section.immersive-panel,.cert-section{padding-bottom:120px!important}}
 @media(min-width:761px) and (max-height:860px){#career.immersive-panel{padding-top:80px}#career .career-record{padding:24px 0}#career .resume-title{margin-bottom:34px}}
+
+/* 학력·자격증 시차 통일: 위 화면이 걷히는 동안 아래에서 올라와 완전히 드러나는 순간 제자리(0), 이후 같은 8% 속도로 천천히 위로.
+   두 화면 모두 같은 규칙이라 드러난 순간 제목 위치가 같습니다. */
+@supports (animation-timeline: scroll()){@media(min-width:761px) and (prefers-reduced-motion:no-preference){
+.expertise-education-stage>.education-section{animation:revIn linear both,revOut linear forwards;animation-timeline:--eduStage,--eduStage;animation-range:contain 0px contain var(--rev,0px),contain var(--rev,0px) contain 100%}
+.shutter-stage>.stage-bg{animation:revIn linear both,revOut linear forwards;animation-timeline:--stage,--stage;animation-range:contain 0px contain var(--rev,0px),contain var(--rev,0px) contain 100%}}}
+@keyframes revIn{from{translate:0 calc(var(--rev,0px) * .08)}to{translate:0 0}}
+@keyframes revOut{from{translate:0 0}to{translate:0 calc(var(--rest,0px) * -.08)}}
+
+/* 자격증 정보 줄 간격을 학력 전공 줄과 동일하게 */
+.cert-section .cert-inline{margin-top:20px}
