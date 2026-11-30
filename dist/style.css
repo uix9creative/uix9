@@ -269,7 +269,7 @@ main .hero-revised p.cover-role.role-definitions{translate:4px 0;font-size:calc(
 
 /* 셔터 묶음: 위 화면이 걷히며 아래 화면이 드러남 → 묶음 끝에서 고정 → 다음 화면이 덮음 */
 @media(min-width:761px) and (prefers-reduced-motion:no-preference){
-.resume-foreground>.shutter-stage{position:sticky;top:var(--stage-top,0px);height:calc(var(--fg-height,100svh) + var(--bg-height,100svh) + var(--dwell,0px));isolation:isolate;background:#f7f7f7}
+.resume-foreground>.shutter-stage{position:sticky;top:var(--stage-top,0px);height:calc(var(--fg-height,100svh) + var(--bg-height,100svh) + var(--dwell,0px) + 110svh);isolation:isolate;background:#f7f7f7}
 .shutter-stage>.stage-fg{position:absolute!important;top:0!important;left:0;right:0;z-index:2;transform:translate3d(0,var(--fg-hold,0px),0)!important;filter:none!important}
 .shutter-stage>.stage-bg{position:sticky!important;top:0!important;z-index:1;transform:translate3d(0,calc(var(--stage-shift,0px) + var(--panel-shift,0px)),0)}}
 @media(max-width:760px),(prefers-reduced-motion:reduce){.shutter-stage{position:relative;height:auto}
@@ -383,3 +383,5 @@ main .hero-revised p.cover-role.role-definitions{translate:4px 0;font-size:calc(
 
 /* 자격증 정보 줄 간격을 학력 전공 줄과 동일하게 */
 .cert-section .cert-inline{margin-top:20px}
+
+/* 자격증도 학력처럼 완전히 드러난 뒤 110svh 동안 머물러 읽을 시간을 줌(묶음 높이에 읽기 구간 추가) */
