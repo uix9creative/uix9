@@ -288,3 +288,7 @@ main .hero-revised p.cover-role.role-definitions{translate:4px 0;font-size:calc(
 
 /* 비주얼 배경 신경망 선·빛 점 밝기: 0.6 → 0.45 (약 25% 낮춤) */
 .hero-revised .profile-neural-field{opacity:.45}
+
+/* 경력: 기간(연도)은 진하게, 재직 기간은 옅게 */
+#career .career-record time{color:#444}
+#career .career-record .career-dur{color:#a3a3a3}
