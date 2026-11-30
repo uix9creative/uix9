@@ -348,3 +348,21 @@ main .hero-revised p.cover-role.role-definitions{translate:4px 0;font-size:calc(
 /* 자격증 번호 강조 해제, 자격명 옆 영문 */
 .cert-count b{font-weight:inherit;color:inherit}
 .cert-section .cert-name h3 .cert-en{margin-left:14px;font-size:.5em;font-weight:400;letter-spacing:0;color:#8b8e96}
+
+/* 시차 효과를 브라우저 기본 스크롤 연동 애니메이션으로(지원 브라우저: 크롬·엣지·최신 사파리). 미지원 브라우저는 스크립트 방식 유지
+   - 비주얼: 첫 화면을 스크롤하는 동안 8vh 위로, 흐림 0→2px
+   - 학력·자격증(드러나는 화면): 고정 구간 동안 아래→위로 천천히(±8.4vh / ±4vh)
+   - 경력 머무름: 머무는 동안 완전히 멈추지 않고 머무름 거리의 30%만큼 천천히 올라감(스크롤 반응 유지) */
+@supports (animation-timeline: scroll()){@media(min-width:761px) and (prefers-reduced-motion:no-preference){
+.cover.hero-revised{transform:none;filter:none;animation:heroDrift linear both;animation-timeline:scroll(root);animation-range:0px 100vh}
+.expertise-education-stage{view-timeline-name:--eduStage}
+.expertise-education-stage>.education-section{transform:none;animation:eduDrift linear both;animation-timeline:--eduStage;animation-range:contain 0% contain 100%}
+.shutter-stage{view-timeline-name:--stage}
+.shutter-stage>.stage-bg{transform:none;animation:stageDrift linear both;animation-timeline:--stage;animation-range:contain 0% contain 100%}
+.shutter-stage>.stage-fg-track{view-timeline-name:--hold}
+.shutter-stage>.stage-fg-track>.stage-fg{animation:careerDrift linear both;animation-timeline:--hold;animation-range:contain 0% contain 100%}
+.resume-foreground>.immersive-panel{transform:none}}}
+@keyframes heroDrift{from{translate:0 0;filter:blur(0)}70%{filter:blur(2px)}to{translate:0 -8vh;filter:blur(2px)}}
+@keyframes eduDrift{from{translate:0 8.4vh}to{translate:0 -8.4vh}}
+@keyframes stageDrift{from{translate:0 4vh}to{translate:0 -4vh}}
+@keyframes careerDrift{from{translate:0 0}to{translate:0 calc(var(--dwell,0px) * -0.3)}}
