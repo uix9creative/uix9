@@ -205,8 +205,8 @@ main .hero-revised p.cover-role.role-definitions{translate:4px 0;font-size:calc(
 @media(max-width:760px){.hero-revised .hero-statement{font-size:1.3rem}}
 .hero-revised .hero-statement .intro-light{font-size:.66em}
 
-/* 비주얼 사진: 조금 작게, 정보 상단선에 잘리던 신발이 보이도록 선 바로 위에 맞춤 */
-.hero-revised .hero-portrait img{top:auto;bottom:calc(var(--portrait-rule-trim,60px) + 4px);height:calc(91% - var(--portrait-rule-trim,60px));width:94.09%}
+/* 비주얼 사진: 약 9% 키우고, 하단은 정보 상단선(출생년월 선 포함)에 맞닿게 크롭 */
+.hero-revised .hero-portrait img{top:auto;bottom:calc(var(--portrait-rule-trim,60px) - 40px);height:calc(91% - var(--portrait-rule-trim,60px) + 51px);width:94.09%}
 
 /* 학력: 오른쪽 "디자인 공학이란?"을 왼쪽 학교명과 같은 높이로, 설명 문구 가독성 개선 */
 @media(min-width:761px){.education-layout .degree-explanation{padding-top:51px}}
@@ -227,3 +227,7 @@ main .hero-revised p.cover-role.role-definitions{translate:4px 0;font-size:calc(
 #education .degree-extra-sub{font-size:.78rem!important;color:#8a8e96!important}
 /* 모바일: 비주얼 문구가 상단 이름과 겹치던 기존 문제 보정 */
 @media(max-width:760px){.hero-revised .cover-copy{translate:0 0}}
+
+/* 비주얼 문구 두께: 800 → 700 (첫 줄은 기존 얇은 두께 유지) */
+.hero-revised .hero-statement{font-weight:700}
+.hero-revised .hero-statement .intro-light{font-weight:200}
