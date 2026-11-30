@@ -22,7 +22,7 @@
 9. 스크롤·블러·고정 레이어와 영상은 반드시 실제 브라우저에서 확인하세요. 검증하지 않은 화면을 검증 완료라고 보고하지 마세요.
 10. 데스크톱에서 셔터 전환을 유지하되 모바일·reduced-motion에서는 읽기 쉬운 일반 흐름을 우선합니다.
 11. 기존 `uix9.com` 홈페이지를 덮어쓰지 마세요. 새 폴더·도메인·이 저장소에서만 작업합니다.
-12. 미리보기 배포는 Claude Artifact 하나로 관리합니다: https://claude.ai/artifact/TYK6kCREsc2vQWRnbaB96c (기본 비공개). GitHub push와 Artifact 갱신은 별개이며, 화면 수정을 검증한 뒤 `dist/index.html`을 이 URL로 다시 publish하세요(`root`=`dist`, `dist/` 전체 파일을 `files`로 전송). 새 URL을 만들지 마세요. 이전 ChatGPT Sites 배포와 `.openai/` 설정은 폐기했습니다. 배포 토큰·개인 문서·인증 정보는 커밋하지 마세요.
+12. 미리보기 배포는 Claude Artifact 하나로 관리합니다: https://claude.ai/artifact/TYK6kCREsc2vQWRnbaB96c (기본 비공개). GitHub push와 Artifact 갱신은 별개이며, 화면 수정을 검증한 뒤 `dist/index.html`을 이 URL로 다시 publish하세요(`root`=`dist`, `dist/` 전체 파일을 `files`로 전송). 새 URL을 만들지 마세요. **publish 전에 반드시 `python3 scripts/bump_version.py`를 실행**해 CSS·JS 주소의 `?v=`를 갱신하세요(갱신하지 않으면 브라우저가 이전 파일을 캐시로 보여 수정이 반영되지 않은 것처럼 보입니다). 이전 ChatGPT Sites 배포와 `.openai/` 설정은 폐기했습니다. 배포 토큰·개인 문서·인증 정보는 커밋하지 마세요.
 
 ## 문서 갱신 규칙
 
