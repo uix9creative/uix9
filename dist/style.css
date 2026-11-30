@@ -231,3 +231,10 @@ main .hero-revised p.cover-role.role-definitions{translate:4px 0;font-size:calc(
 /* 비주얼 문구 두께: 800 → 700 (첫 줄은 기존 얇은 두께 유지) */
 .hero-revised .hero-statement{font-weight:700}
 .hero-revised .hero-statement .intro-light{font-weight:200}
+/* 추가 학위: 글자 크기를 전공 줄(.degree-inline)과 동일하게, 구분선 20px 아래로, 문구는 선에서 20px 더 띄움
+   디자인 공학 설명: 제목("디자인 공학이란?")과 위계가 구분되도록 한 단계 낮춘 밝기 */
+#education .degree-extra{margin-top:46px;padding-top:38px}
+#education .degree-extra{font-size:.9rem}
+@media(max-width:760px){#education .degree-extra{font-size:.8rem}}
+#education .degree-explanation p{color:#b3b6bc!important}
+#education .degree-definition-label{color:#f2f3f5!important}
