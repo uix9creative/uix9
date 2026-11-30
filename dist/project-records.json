@@ -1,0 +1,716 @@
+[
+  {
+    "id": 0,
+    "year": 2026,
+    "month": 5,
+    "company": "SK텔레콤",
+    "client": "삼성전자",
+    "title": "S-Cloud 운영 프로젝트",
+    "role": "PM",
+    "tags": [
+      "PM/PL",
+      "AX/DX",
+      "UI/UX"
+    ],
+    "featured": true,
+    "detail": null,
+    "period": "2026.05–현재"
+  },
+  {
+    "id": 1,
+    "year": 2026,
+    "month": null,
+    "company": "SK텔레콤",
+    "client": "SK텔레콤",
+    "title": "AIOps 전환진단·업무자동화 Agent 7종",
+    "role": "AX 설계·개발",
+    "tags": [
+      "AX/DX"
+    ],
+    "featured": true,
+    "detail": "aiops",
+    "period": "2026"
+  },
+  {
+    "id": 2,
+    "year": 2023,
+    "month": null,
+    "company": "삼성생명",
+    "client": "삼성생명",
+    "title": "더헬스·모니모·B2B 건강검진·B2C 건강리포트",
+    "role": "기획 PL / UX Unit 리딩",
+    "tags": [
+      "PM/PL",
+      "UI/UX"
+    ],
+    "featured": true,
+    "detail": "health",
+    "period": "2023–2026"
+  },
+  {
+    "id": 3,
+    "year": null,
+    "month": null,
+    "company": "삼성생명",
+    "client": "삼성증권",
+    "title": "mPOP 신규 화면·UX/UI 개선",
+    "role": "PM",
+    "tags": [
+      "PM/PL",
+      "UI/UX"
+    ],
+    "featured": true,
+    "detail": "finance",
+    "period": "이력서 기재"
+  },
+  {
+    "id": 4,
+    "year": 2021,
+    "month": null,
+    "company": "삼성SDS",
+    "client": "삼성SDS / SK C&C",
+    "title": "I-FACTs Hub·DocSpace",
+    "role": "기획 PL",
+    "tags": [
+      "PM/PL",
+      "AX/DX",
+      "UI/UX"
+    ],
+    "featured": true,
+    "detail": "enterprise",
+    "period": "2021–2023"
+  },
+  {
+    "id": 5,
+    "year": 2021,
+    "month": null,
+    "company": "삼성SDS",
+    "client": "삼성SDS / 삼성전자",
+    "title": "MX GTM·DevOps·SWDP Portal",
+    "role": "기획 PL",
+    "tags": [
+      "PM/PL",
+      "AX/DX",
+      "UI/UX"
+    ],
+    "featured": true,
+    "detail": "enterprise",
+    "period": "2021–2023"
+  },
+  {
+    "id": 6,
+    "year": 2020,
+    "month": null,
+    "company": "삼성웰스토리",
+    "client": "삼성웰스토리",
+    "title": "Welstory+ 고도화·운영",
+    "role": "총괄 PM",
+    "tags": [
+      "PM/PL",
+      "UI/UX"
+    ],
+    "featured": true,
+    "detail": "enterprise",
+    "period": "2020–2021"
+  },
+  {
+    "id": 7,
+    "year": 2020,
+    "month": 7,
+    "company": "트라이패스",
+    "client": "트라이패스",
+    "title": "베트남 중간결제 테크핀 구축 프로젝트",
+    "role": "기획 PL",
+    "tags": [
+      "PM/PL",
+      "UI/UX"
+    ],
+    "featured": false,
+    "detail": null,
+    "period": "2020.07~2020.09"
+  },
+  {
+    "id": 8,
+    "year": 2020,
+    "month": 5,
+    "company": "트라이패스",
+    "client": "LG",
+    "title": "곤지암리조트 화담숲 모바일 예매프로세스 개선 프로젝트",
+    "role": "PM",
+    "tags": [
+      "PM/PL",
+      "UI/UX"
+    ],
+    "featured": false,
+    "detail": null,
+    "period": "2020.05~2020.06"
+  },
+  {
+    "id": 9,
+    "year": 2020,
+    "month": 2,
+    "company": "트라이패스",
+    "client": "SK텔레콤",
+    "title": "Tmap 주차 서비스 이관 e-DM 운영",
+    "role": "PM",
+    "tags": [
+      "PM/PL",
+      "UI/UX"
+    ],
+    "featured": false,
+    "detail": null,
+    "period": "2020.02~2020.02"
+  },
+  {
+    "id": 10,
+    "year": 2019,
+    "month": 12,
+    "company": "트라이패스",
+    "client": "GC케어",
+    "title": "고객상담 AI 챗봇 구축",
+    "role": "PM",
+    "tags": [
+      "PM/PL",
+      "AX/DX"
+    ],
+    "featured": false,
+    "detail": null,
+    "period": "2019.12~2020.08"
+  },
+  {
+    "id": 11,
+    "year": 2019,
+    "month": 12,
+    "company": "트라이패스",
+    "client": "LG생활건강",
+    "title": "유전자진단결과시스템 \"미젠스토리\" 구축",
+    "role": "PM",
+    "tags": [
+      "PM/PL",
+      "UI/UX"
+    ],
+    "featured": false,
+    "detail": null,
+    "period": "2019.12~2020.02"
+  },
+  {
+    "id": 12,
+    "year": 2019,
+    "month": 10,
+    "company": "트라이패스",
+    "client": "트라이패스",
+    "title": "AI 챗봇 서비스 구축",
+    "role": "F/E개발 PM",
+    "tags": [
+      "PM/PL",
+      "AX/DX"
+    ],
+    "featured": false,
+    "detail": null,
+    "period": "2019.10~2020.06"
+  },
+  {
+    "id": 13,
+    "year": 2019,
+    "month": 10,
+    "company": "트라이패스",
+    "client": "호텔신라",
+    "title": "신라톡 관리시스템 구축",
+    "role": "기획",
+    "tags": [
+      "UI/UX"
+    ],
+    "featured": false,
+    "detail": null,
+    "period": "2019.10~2019.10"
+  },
+  {
+    "id": 14,
+    "year": 2019,
+    "month": 1,
+    "company": "트라이패스",
+    "client": "LG생활건강",
+    "title": "DTC 유전자진단결과 관리시스템 구축",
+    "role": "PM",
+    "tags": [
+      "PM/PL",
+      "UI/UX"
+    ],
+    "featured": false,
+    "detail": null,
+    "period": "2019.01~2019.05"
+  },
+  {
+    "id": 15,
+    "year": 2018,
+    "month": 12,
+    "company": "트라이패스",
+    "client": "더아이콘티비",
+    "title": "온라인 미디어 영상 플랫폼 구축 및 운영",
+    "role": "PM",
+    "tags": [
+      "PM/PL",
+      "UI/UX"
+    ],
+    "featured": false,
+    "detail": null,
+    "period": "2018.12~2019.11"
+  },
+  {
+    "id": 16,
+    "year": 2018,
+    "month": 5,
+    "company": "트라이패스",
+    "client": "우아한형제들",
+    "title": "배달의민족 딜리버리 로봇 컨트롤 서비스",
+    "role": "기획",
+    "tags": [
+      "UI/UX"
+    ],
+    "featured": false,
+    "detail": null,
+    "period": "2018.05~2018.06"
+  },
+  {
+    "id": 17,
+    "year": 2018,
+    "month": 4,
+    "company": "트라이패스",
+    "client": "트라이패스",
+    "title": "베트남 통합교육행정서비스 \"MOET\" 사업",
+    "role": "기획",
+    "tags": [
+      "UI/UX"
+    ],
+    "featured": false,
+    "detail": null,
+    "period": "2018.04~2018.07"
+  },
+  {
+    "id": 18,
+    "year": 2018,
+    "month": 3,
+    "company": "트라이패스",
+    "client": "LG생활건강",
+    "title": "AI 화장수치화 서비스 \"오늘나의메이크업\" 고도화 및 운영",
+    "role": "PM",
+    "tags": [
+      "PM/PL",
+      "AX/DX"
+    ],
+    "featured": false,
+    "detail": null,
+    "period": "2018.03~2019.08"
+  },
+  {
+    "id": 19,
+    "year": 2018,
+    "month": 1,
+    "company": "트라이패스",
+    "client": "LG생활건강",
+    "title": "Re:tune 온라인세일즈플랫폼 \"OSP\" 서비스",
+    "role": "기획",
+    "tags": [
+      "UI/UX"
+    ],
+    "featured": false,
+    "detail": null,
+    "period": "2018.01~2018.04"
+  },
+  {
+    "id": 20,
+    "year": 2018,
+    "month": 1,
+    "company": "트라이패스",
+    "client": "ADT캡스",
+    "title": "큐세일즈 서비스 고도화",
+    "role": "기획/디자인 PL",
+    "tags": [
+      "PM/PL",
+      "UI/UX"
+    ],
+    "featured": false,
+    "detail": null,
+    "period": "2018.01~2018.01"
+  },
+  {
+    "id": 21,
+    "year": 2017,
+    "month": 9,
+    "company": "트라이패스",
+    "client": "LG생활건강",
+    "title": "O2O 맞춤형 뷰티케어서비스 \"젠스토리\" 고도화 및 운영",
+    "role": "PM",
+    "tags": [
+      "PM/PL",
+      "UI/UX"
+    ],
+    "featured": false,
+    "detail": null,
+    "period": "2017.09~2018.05"
+  },
+  {
+    "id": 22,
+    "year": 2017,
+    "month": 9,
+    "company": "트라이패스",
+    "client": "LG생활건강",
+    "title": "치아미백 체험 모바일앱 \"클라이덴\" 서비스 운영",
+    "role": "PM",
+    "tags": [
+      "PM/PL",
+      "UI/UX"
+    ],
+    "featured": false,
+    "detail": null,
+    "period": "2017.09~2017.10"
+  },
+  {
+    "id": 23,
+    "year": 2017,
+    "month": 7,
+    "company": "트라이패스",
+    "client": "LG생활건강",
+    "title": "중국 메이크업 소셜서비스 \"맵시친구\" 운영",
+    "role": "PM",
+    "tags": [
+      "PM/PL",
+      "UI/UX"
+    ],
+    "featured": false,
+    "detail": null,
+    "period": "2017.07~2017.08"
+  },
+  {
+    "id": 24,
+    "year": 2017,
+    "month": 2,
+    "company": "트라이패스",
+    "client": "마리아병원",
+    "title": "포켓마리아 모바일앱 운영",
+    "role": "PM",
+    "tags": [
+      "PM/PL",
+      "UI/UX"
+    ],
+    "featured": false,
+    "detail": null,
+    "period": "2017.02~2019.11"
+  },
+  {
+    "id": 25,
+    "year": 2017,
+    "month": 2,
+    "company": "트라이패스",
+    "client": "ADT캡스",
+    "title": "파란우체통 eDM 운영",
+    "role": "PM",
+    "tags": [
+      "PM/PL",
+      "UI/UX"
+    ],
+    "featured": false,
+    "detail": null,
+    "period": "2017.02~2019.11"
+  },
+  {
+    "id": 26,
+    "year": 2017,
+    "month": 2,
+    "company": "트라이패스",
+    "client": "롯데월드",
+    "title": "4개 시즌 Webzine 개발 및 운영",
+    "role": "PM",
+    "tags": [
+      "PM/PL",
+      "UI/UX"
+    ],
+    "featured": false,
+    "detail": null,
+    "period": "2017.02~2018.02"
+  },
+  {
+    "id": 27,
+    "year": 2016,
+    "month": 3,
+    "company": "트라이패스",
+    "client": "코오롱글로벌",
+    "title": "BMW 세일즈 플랫폼 \"오토그라운드\" 개발 및 운영",
+    "role": "기획 PL",
+    "tags": [
+      "PM/PL",
+      "UI/UX"
+    ],
+    "featured": false,
+    "detail": null,
+    "period": "2016.03~2017.02"
+  },
+  {
+    "id": 28,
+    "year": 2015,
+    "month": 6,
+    "company": "옴니텔",
+    "client": "삼성전자",
+    "title": "글로벌 법인 매뉴얼 시스템 \"GPPM\" 및 \"Audit\" 리뉴얼",
+    "role": "기획 PL",
+    "tags": [
+      "PM/PL",
+      "UI/UX"
+    ],
+    "featured": false,
+    "detail": null,
+    "period": "2015.06~2016.02"
+  },
+  {
+    "id": 29,
+    "year": 2014,
+    "month": 7,
+    "company": "옴니텔",
+    "client": "옴니C&S",
+    "title": "IoT 헬스케어 심리상담솔루션 \"옴니핏\" 고도화 및 운영",
+    "role": "기획 PL",
+    "tags": [
+      "PM/PL",
+      "UI/UX"
+    ],
+    "featured": false,
+    "detail": null,
+    "period": "2014.07~2015.05"
+  },
+  {
+    "id": 30,
+    "year": 2014,
+    "month": 7,
+    "company": "옴니텔",
+    "client": "CJ올리브네트웍스",
+    "title": "헬스케어플랫폼 \"온핏\" 구축",
+    "role": "심리부문 기획 PL",
+    "tags": [
+      "PM/PL",
+      "UI/UX"
+    ],
+    "featured": false,
+    "detail": null,
+    "period": "2014.07~2015.05"
+  },
+  {
+    "id": 31,
+    "year": 2014,
+    "month": 7,
+    "company": "옴니텔",
+    "client": "삼성화재",
+    "title": "RC전용 상담 플랫폼 \"상담Tong\" 운영",
+    "role": "기획 PL",
+    "tags": [
+      "PM/PL",
+      "UI/UX"
+    ],
+    "featured": false,
+    "detail": null,
+    "period": "2014.07~2015.05"
+  },
+  {
+    "id": 32,
+    "year": 2014,
+    "month": 7,
+    "company": "옴니텔",
+    "client": "KT",
+    "title": "올레닷컴 온라인 CS 운영",
+    "role": "PM",
+    "tags": [
+      "PM/PL",
+      "UI/UX"
+    ],
+    "featured": false,
+    "detail": null,
+    "period": "2014.07~2015.05"
+  },
+  {
+    "id": 33,
+    "year": 2014,
+    "month": 3,
+    "company": "옴니텔",
+    "client": "삼성SDS",
+    "title": "삼성 내부 집단지성 SNS \"weaver\" 구축",
+    "role": "기획",
+    "tags": [
+      "UI/UX"
+    ],
+    "featured": false,
+    "detail": null,
+    "period": "2014.03~2014.06"
+  },
+  {
+    "id": 34,
+    "year": 2013,
+    "month": 11,
+    "company": "옴니텔",
+    "client": "서울시",
+    "title": "동대문디자인플라자(DDP) 커뮤니티 정보네트워크 구축",
+    "role": "기획",
+    "tags": [
+      "UI/UX"
+    ],
+    "featured": false,
+    "detail": null,
+    "period": "2013.11~2014.02"
+  },
+  {
+    "id": 35,
+    "year": 2013,
+    "month": 8,
+    "company": "옴니텔",
+    "client": "삼성전자",
+    "title": "글로벌 ERP시스템(GSSP) 리뉴얼",
+    "role": "기획 PL",
+    "tags": [
+      "PM/PL",
+      "UI/UX"
+    ],
+    "featured": false,
+    "detail": null,
+    "period": "2013.08~2013.10"
+  },
+  {
+    "id": 36,
+    "year": 2013,
+    "month": 8,
+    "company": "옴니텔",
+    "client": "삼성전자",
+    "title": "GSSA 해외법인 교육 자료 제작",
+    "role": "기획 PL",
+    "tags": [
+      "PM/PL",
+      "UI/UX"
+    ],
+    "featured": false,
+    "detail": null,
+    "period": "2013.08~2013.10"
+  },
+  {
+    "id": 37,
+    "year": 2013,
+    "month": 8,
+    "company": "옴니텔",
+    "client": "우리은행",
+    "title": "우리은행 알림 APP 운영",
+    "role": "기획",
+    "tags": [
+      "UI/UX"
+    ],
+    "featured": false,
+    "detail": null,
+    "period": "2013.08~2013.08"
+  },
+  {
+    "id": 38,
+    "year": 2013,
+    "month": 4,
+    "company": "옴니텔",
+    "client": "KT",
+    "title": "온라인 CS 통합 기획 운영",
+    "role": "PM",
+    "tags": [
+      "PM/PL",
+      "UI/UX"
+    ],
+    "featured": false,
+    "detail": null,
+    "period": "2013.04~2013.07"
+  },
+  {
+    "id": 39,
+    "year": 2013,
+    "month": 4,
+    "company": "옴니텔",
+    "client": "LG전자",
+    "title": "스마트 TV용 Mock-up Web Site 제작",
+    "role": "기획",
+    "tags": [
+      "UI/UX"
+    ],
+    "featured": false,
+    "detail": null,
+    "period": "2013.04~2013.04"
+  },
+  {
+    "id": 40,
+    "year": 2013,
+    "month": 1,
+    "company": "옴니텔",
+    "client": "LG전자",
+    "title": "모바일 직무평가 시스템 구축",
+    "role": "기획 PL",
+    "tags": [
+      "PM/PL",
+      "UI/UX"
+    ],
+    "featured": false,
+    "detail": null,
+    "period": "2013.01~2013.03"
+  },
+  {
+    "id": 41,
+    "year": 2013,
+    "month": 1,
+    "company": "옴니텔",
+    "client": "SK플래닛",
+    "title": "SK기프티콘 3.0 어플리케이션 개발",
+    "role": "기획 PL",
+    "tags": [
+      "PM/PL",
+      "UI/UX"
+    ],
+    "featured": false,
+    "detail": null,
+    "period": "2013.01~2013.01"
+  },
+  {
+    "id": 42,
+    "year": 2012,
+    "month": 11,
+    "company": "옴니텔",
+    "client": "KT",
+    "title": "올레닷컴 웹접근성 개선",
+    "role": "기획 PL",
+    "tags": [
+      "PM/PL",
+      "UI/UX"
+    ],
+    "featured": false,
+    "detail": null,
+    "period": "2012.11~2012.12"
+  },
+  {
+    "id": 43,
+    "year": 2012,
+    "month": 10,
+    "company": "옴니텔",
+    "client": "외환은행",
+    "title": "장차법을 적용한 외환은행 오픈뱅킹 구축",
+    "role": "기획 PL",
+    "tags": [
+      "PM/PL",
+      "UI/UX"
+    ],
+    "featured": false,
+    "detail": null,
+    "period": "2012.10~2012.10"
+  },
+  {
+    "id": 44,
+    "year": 2011,
+    "month": 12,
+    "company": "옴니텔",
+    "client": "삼성에버랜드",
+    "title": "통합 ERP시스템 구축 PMO",
+    "role": "기획 PL",
+    "tags": [
+      "PM/PL",
+      "UI/UX"
+    ],
+    "featured": false,
+    "detail": null,
+    "period": "2011.12~2012.09"
+  }
+]

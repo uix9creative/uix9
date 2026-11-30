@@ -1,0 +1,2 @@
+const video=document.querySelector('.education-work-video'),reduced=matchMedia('(prefers-reduced-motion: reduce)');
+if(video){let visible=false;video.muted=true;video.controls=false;function sync(){if(visible&&!document.hidden&&!reduced.matches)video.play().catch(()=>{});else video.pause()}new IntersectionObserver(es=>{visible=es[0].isIntersecting;sync()},{threshold:.1}).observe(video.closest('#education'));document.addEventListener('visibilitychange',sync);reduced.addEventListener('change',sync)}

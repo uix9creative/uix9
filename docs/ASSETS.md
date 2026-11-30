@@ -1,0 +1,23 @@
+# 이미지·영상 출처와 사용 상태
+
+## 현재 사용
+
+- `profile-cutout.webp`: 사용자가 승인한 프로필 누끼. 제공 사진 기반 생성/편집 이미지이며 실제 원본 촬영 전신사진으로 소개하지 않습니다.
+- `01_project_samsungpop.webp`, `02_project_samsunglife.webp`, `04_project_sk_samsung.webp` 등: 기존 UIX9 포트폴리오의 사용자 작업 이미지.
+- `source-*.webp`, `aiops-design-excerpts.pdf`: 사용자가 전체 이미지·문구 사용을 허용한 AIOps 화면설계서 v0.3의 선택 발췌. 전체 원본 문서는 저장소에 없습니다.
+- `design-robotics.mp4`: Pexels의 **A Man and a Woman Looking at a Robotic Arm**.
+  - 출처: https://www.pexels.com/video/a-man-and-a-woman-looking-at-a-robotic-arm-8328048/
+  - Pexels 무료 이용 영상. 라이선스: https://www.pexels.com/license/
+  - 12.72초 원본에서 3개 짧은 컷과 크롭을 편집해 약 7.17초 무음 loop로 압축했습니다.
+  - 약 659KB, H.264 MP4, 1280×720. 재생 controls 없이 사용합니다.
+  - 단순한 분야 연상용 스톡 영상이며 김승현의 실제 연구·프로젝트 촬영물이 아닙니다.
+
+## 남아 있는 과거 자산
+
+- `design-sketch.mp4`: 이전 배경. Coverr / Pexels “Sketching A Box”: https://www.pexels.com/video/sketching-a-box-854166/ . 사용자가 교체 요청했고 현재 사용하지 않습니다.
+- `uix9-motion.mp4`: 기존 UIX9 사이트의 배경 모션. 현재 학력에는 사용하지 않습니다.
+- 학교 소개 YouTube는 현재 제거되었습니다. 관련 iframe을 재추가하지 마세요.
+
+## 포함하지 않은 자료
+
+개인 이력서 DOCX 원본, 전체 PPTX, 비공개 계정 자격증명, 배포 토큰, 호스팅 비밀번호는 업로드하지 않았습니다.
