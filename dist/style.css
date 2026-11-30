@@ -251,7 +251,7 @@ main .hero-revised p.cover-role.role-definitions{translate:4px 0;font-size:calc(
 #career .career-total{display:inline;font-size:1em;font-weight:300;letter-spacing:inherit;color:#111;margin-left:12px;background:none;padding:0}
 #career .career-total:before,#career .career-total:after{display:none!important}
 #career .career-records{display:block;border:0;border-top:1px solid #d9d9d9;padding:0;margin:0}
-#career .career-record{display:grid;grid-template-columns:var(--career-cols,170px 150px 240px 160px 1fr);column-gap:var(--career-gap,40px);row-gap:0;align-items:center;padding:24px 0;border:0;border-bottom:1px solid #e4e4e4;min-height:0;font-size:1rem;line-height:1.5;color:#333}
+#career .career-record{display:grid;grid-template-columns:var(--career-cols,150px 80px 150px 240px 160px 1fr);column-gap:var(--career-gap,40px);row-gap:0;align-items:center;padding:24px 0;border:0;border-bottom:1px solid #e4e4e4;min-height:0;font-size:1rem;line-height:1.5;color:#333}
 #career .career-record:before{display:none!important}
 #career .career-record>*{font-size:1rem!important;font-weight:400;color:#333;margin:0;white-space:nowrap;letter-spacing:-.01em}
 #career .career-record time{color:#999;font-variant-numeric:tabular-nums}
@@ -281,7 +281,7 @@ main .hero-revised p.cover-role.role-definitions{translate:4px 0;font-size:calc(
 /* 전문 역량 대표 예시: 줄마다 앞에 "- " 표시 */
 .expertise-item small>span:before{content:"- ";display:inline}
 
-/* 경력 표 글자 크기: 회사 22px, 나머지 18px. 기간 옆 총 재직 기간 */
-#career .career-record>*{font-size:18px!important}
+/* 경력 표 글자 크기: 회사 22px, 나머지 16px. 기간 다음 칸에 총 재직 기간 */
+#career .career-record>*{font-size:16px!important}
 #career .career-record h3{font-size:22px!important}
-#career .career-record time .career-dur{margin-left:12px;color:#555}
+#career .career-record .career-dur{color:#333}
