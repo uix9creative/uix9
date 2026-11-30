@@ -31,9 +31,11 @@ python3 -m http.server 4173 --directory dist
 
 ## 배포
 
-현재 Sites 주소: https://uix9-ax-kim-portfolio.frizzyridge32.chatgpt.site
+미리보기 주소(Claude Artifact): https://claude.ai/artifact/TYK6kCREsc2vQWRnbaB96c
 
-이 주소는 기존 owner-private Sites 배포입니다. GitHub push만으로 Sites가 배포되지는 않습니다. 이 저장소에는 자동 배포 workflow를 추가하지 않았습니다.
+- 2026-11-30부터 미리보기 배포는 Claude Artifact로 일원화했습니다. 이전 ChatGPT Sites 배포는 더 이상 갱신하지 않습니다.
+- Artifact는 기본 **비공개**입니다. 소유자 계정으로 로그인해야 열리며, 다른 사람에게 보여주려면 페이지의 Share 메뉴에서 공유를 켜야 합니다.
+- GitHub push만으로 Artifact가 갱신되지는 않습니다. Claude Code 세션에서 `dist/index.html`을 위 URL로 다시 publish해야 합니다(`dist/` 전체를 files로 함께 전송).
 
 우비호스팅에서는 새 폴더 또는 별도 도메인의 문서 루트에 **`dist/`의 내용**을 업로드하면 됩니다. 기존 `uix9.com` 루트 사이트는 보존해야 합니다.
 

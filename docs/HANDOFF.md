@@ -19,11 +19,13 @@
 - `index.html`에 native `<dialog>` 템플릿이 있고, `app.js`에서 원본 설계서·프로젝트 모달을 엽니다.
 - `style.css`에 오랜 반복 수정의 override가 많이 누적되어 있습니다. 현재 마지막 규칙이 최종 요구를 구현하는 경우가 많습니다.
 - Google Fonts(Inter, Noto Sans KR, Gaegu)를 외부 로딩합니다. 네트워크 불가 시 시스템 폰트로 fallback합니다.
-- Sites project: `appgprj_6b07851d7fa8819191becec80958bc1a`, 정적 디렉터리 `dist`.
-- Sites URL: https://uix9-ax-kim-portfolio.frizzyridge32.chatgpt.site
-- 마지막 사이트 소스 커밋: `579beca34ba4f9f8711fac8f8413c7dae29f076c` (원래 Sites 소스 저장소 기준).
-- 마지막 배포 요청은 `pending / publishing` 반환까지만 확인했습니다. 성공 완료나 브라우저 재생을 확인했다고 간주하지 마세요.
-- GitHub는 별도 저장소입니다. Sites 소스를 snapshot으로 이관하며 기존 GitHub 초기 커밋 위에 추가했습니다. 기존 Sites Git 이력 전체를 덮어넣지 않았습니다.
+- **미리보기 배포: Claude Artifact** — https://claude.ai/artifact/TYK6kCREsc2vQWRnbaB96c
+  - 2026-11-30 사용자 결정으로 ChatGPT Sites에서 Claude로 일원화했습니다. `.openai/hosting.json`은 삭제했고, 이전 Sites 주소는 더 이상 갱신하지 않습니다.
+  - 기본 비공개(소유자 로그인 필요). 채용담당자 등 외부 공유는 사용자가 Share 메뉴에서 직접 켜야 합니다.
+  - 갱신 방법: `dist/index.html`을 같은 URL로 publish, `root`=`dist`, 나머지 `dist/` 파일 전체를 `files`로 전송. 다른 세션에서는 `url`을 지정해야 새 URL이 생기지 않습니다.
+  - 최초 publish는 커밋 `2db044c` 기준(브라우저 QA·06번 문장 축약 반영본).
+- 최종 공개 주소는 `uix9.com` 하위 폴더 또는 서브도메인(우비호스팅)을 검토 중입니다. 기존 `uix9.com` 루트는 보존합니다.
+- GitHub 저장소는 이전 Sites 소스를 snapshot으로 이관한 것이며(원 Sites 소스 커밋 `579beca`), 이전 Git 이력은 포함하지 않습니다.
 
 ## 3. 확정된 시각 원칙
 
@@ -156,7 +158,7 @@
   - 모바일·reduced-motion에서 학력 상단 약 390px(제목 포함)이 전문 역량 뒤로 숨던 문제 → 후순위 규칙 `.expertise-education-stage>.education-section{top:var(--panel-top)}`이 relative 상태에서 음수 top으로 적용된 것이 원인. `style.css` 끝에 두 미디어쿼리로 `top:auto` 재지정. 기존 "학력 빈 화면" 신고의 원인일 가능성이 높습니다.
 
 미완료/불확실:
-1. Chromium 기준 QA는 위와 같이 진행했으나 **Safari·iOS 실기기, 큰 글꼴, 짧은 창 높이는 미확인**입니다. Sites 배포 성공/배포본 화면도 확인하지 않았으며, 이번 수정은 Sites에 배포되지 않았습니다.
+1. Chromium 기준 QA는 위와 같이 진행했으나 **Safari·iOS 실기기, 큰 글꼴, 짧은 창 높이는 미확인**입니다. Artifact 배포본의 실제 렌더링도 별도 확인이 필요합니다.
 2. ~~학력 셔터 빈 화면~~ → Chromium 데스크톱 정상, 모바일 겹침 버그 수정 완료. Safari에서 sticky·blur 조합 재확인 필요.
 3. ~~`#education` hash 진입 시 가려짐~~ → 수정 완료(데스크톱·모바일 확인).
 4. `.immersive-panel` 전체 blur/position:sticky, parent clip-path, 자식 z-index가 상호작용합니다. 모바일·Safari·짧은 창 높이에서 내용이 가려지는지 확인하세요.
