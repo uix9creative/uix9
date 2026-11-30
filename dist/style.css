@@ -245,21 +245,19 @@ main .hero-revised p.cover-role.role-definitions{translate:4px 0;font-size:calc(
 #career .resume-title h2:after,#project-records .resume-title h2:after,#awards .resume-title h2:after,.tools-section .resume-title h2:after{content:''!important;display:inline-block!important;width:13px;height:13px;border-radius:50%;background:var(--section-accent)!important;margin-left:10px!important;align-self:flex-end;margin-bottom:.28em;flex-shrink:0;position:static!important}
 @media(max-width:760px){#career .resume-title h2:after,#project-records .resume-title h2:after,#awards .resume-title h2:after,.tools-section .resume-title h2:after{margin-left:7px!important}}
 
-/* 경력: 포인트 컬러 없는 깔끔한 표. 회사명 강조, 칸 간격과 글자 크기 정돈 */
+/* 경력 표: 다섯 칸을 내용 폭에 맞추고 남는 폭을 칸 사이 간격으로 똑같이 나눔(우측 빈 공간 없음).
+   글자는 한 가지 크기·색을 기본으로, 회사명(굵기)과 기간(옅은 색) 두 가지만 구분 */
 #career .resume-title{margin-bottom:34px}
 #career .career-total{display:inline;font-size:1em;font-weight:300;letter-spacing:inherit;color:#111;margin-left:12px;background:none;padding:0}
 #career .career-total:before,#career .career-total:after{display:none!important}
-#career .career-records{border:0;padding:0;margin:0;border-top:1px solid #d9d9d9}
-#career .career-record{position:relative;display:grid;grid-template-columns:170px 190px 260px 190px minmax(0,1fr);gap:0 32px;align-items:center;padding:22px 0;border:0;border-bottom:1px solid #e4e4e4;min-height:0}
+#career .career-records{display:block;border:0;border-top:1px solid #d9d9d9;padding:0;margin:0}
+#career .career-record{display:grid;grid-template-columns:var(--career-cols,170px 150px 240px 160px 1fr);column-gap:var(--career-gap,40px);row-gap:0;align-items:center;padding:24px 0;border:0;border-bottom:1px solid #e4e4e4;min-height:0;font-size:1rem;line-height:1.5;color:#333}
 #career .career-record:before{display:none!important}
-#career .career-record time{font-size:.92rem;color:#8a8a8a;font-variant-numeric:tabular-nums;white-space:nowrap}
-#career .career-record h3{display:block;font-size:1.45rem;font-weight:700;letter-spacing:-.03em;color:#111;margin:0;transform:none!important}
-#career .career-dept{font-size:1rem;color:#222;font-weight:500}
-#career .career-role{font-size:1rem;color:#666}
-#career .career-duty{font-size:.95rem;color:#666;margin:0;line-height:1.5}
-@media(min-width:1101px) and (max-width:1365px){#career .career-record{grid-template-columns:140px 150px 230px 150px minmax(0,1fr);gap:0 22px}#career .career-record h3{font-size:1.3rem}}
-@media(max-width:1100px){#career .career-record{grid-template-columns:1fr;gap:4px;padding:18px 0}
-#career .career-record h3{font-size:1.2rem}}
+#career .career-record>*{font-size:1rem!important;font-weight:400;color:#333;margin:0;white-space:nowrap;letter-spacing:-.01em}
+#career .career-record time{color:#999;font-variant-numeric:tabular-nums}
+#career .career-record h3{font-size:1.125rem!important;font-weight:700;color:#111;transform:none!important}
+@media(max-width:1100px){#career .career-record{display:grid;grid-template-columns:1fr!important;gap:2px;padding:18px 0}
+#career .career-record>*{white-space:normal}}
 
 /* 섹션 상단 여백 통일: 경력 이후 화면도 학력과 같은 100px */
 #career.immersive-panel,#project-records.immersive-panel,#awards.immersive-panel,.tools-section.immersive-panel{padding-top:80px}
