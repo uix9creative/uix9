@@ -295,3 +295,7 @@ main .hero-revised p.cover-role.role-definitions{translate:4px 0;font-size:calc(
 
 /* 경력: 회사명(왼쪽) 다음 칸에 영문 회사명을 옅은 회색으로 */
 #career .career-record .career-en{color:#a3a3a3}
+
+/* 경력 표 맨 위 선을 첫 행에 붙여 행과 함께 나타나고 사라지게 */
+#career .career-records{border-top:0}
+#career .career-record:first-child{border-top:1px solid #d9d9d9}
