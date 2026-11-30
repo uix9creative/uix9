@@ -29,4 +29,4 @@ for file in dist/*.js dist/*.mjs; do node --check "$file"; done
 python3 scripts/check_static.py
 ```
 
-현재 사용하지 않는 `education-cad.js`, `motion-values.mjs`와 과거 영상 파일이 남아 있습니다. 실제 참조를 확인하세요. `docs/CHANGE_HISTORY_LEGACY.md`는 과거 기록이며 현재 사양이 아닙니다.
+미사용 JS·이미지·영상은 2026-11-30에 정리했습니다(git 이력으로 복원 가능). `aiops.html`·`incident.html`은 예전 링크용 이동 페이지라 유지합니다. `style.css`에는 삭제된 파일과 관련된 이전 셀렉터(예: `.education-cad`)가 남아 있으며, 8항에 따라 화면 검증 후 정리합니다. `docs/CHANGE_HISTORY_LEGACY.md`는 과거 기록이며 현재 사양이 아닙니다.
