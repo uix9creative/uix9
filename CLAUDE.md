@@ -15,6 +15,13 @@
 11. 기존 `uix9.com` 홈페이지를 덮어쓰지 마세요. 새 폴더·도메인·이 저장소에서만 작업합니다.
 12. 미리보기 배포는 Claude Artifact 하나로 관리합니다: https://claude.ai/artifact/TYK6kCREsc2vQWRnbaB96c (기본 비공개). GitHub push와 Artifact 갱신은 별개이며, 화면 수정을 검증한 뒤 `dist/index.html`을 이 URL로 다시 publish하세요(`root`=`dist`, `dist/` 전체 파일을 `files`로 전송). 새 URL을 만들지 마세요. 이전 ChatGPT Sites 배포와 `.openai/` 설정은 폐기했습니다. 배포 토큰·개인 문서·인증 정보는 커밋하지 마세요.
 
+## 문서 갱신 규칙
+
+- `docs/HANDOFF.md`·`README.md`는 작업할 때마다 갱신하지 않습니다.
+- 하루의 첫 작업 시작 시 HANDOFF의 "최종 갱신" 날짜와 `git log`를 비교해, 반영되지 않은 커밋이 있으면 그때 한 번에 반영합니다.
+- 사용자가 하루 작업 종료를 알리면 그날의 미반영 변경을 반영합니다.
+- 예외: 배포 주소·배포 방법처럼 다음 세션이 즉시 알아야 하는 규칙 변경은 이 파일(`CLAUDE.md`)에 바로 반영합니다.
+
 ## 빠른 검증
 
 ```bash
