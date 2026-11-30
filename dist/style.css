@@ -299,3 +299,35 @@ main .hero-revised p.cover-role.role-definitions{translate:4px 0;font-size:calc(
 /* 경력 표 맨 위 선을 첫 행에 붙여 행과 함께 나타나고 사라지게 */
 #career .career-records{border-top:0}
 #career .career-record:first-child{border-top:1px solid #d9d9d9}
+
+/* 자격증(1/3) 리더십트레이너: 학력과 같은 어두운 화면 구성. 배경 영상은 .cert-film에 추후 삽입 */
+.cert-section{--section-accent:#a46bff;position:relative;background:#101113!important;color:#eee;isolation:isolate;overflow:hidden;padding-top:80px;padding-bottom:80px}
+.cert-film,.cert-film-shade{position:absolute;inset:0;pointer-events:none}
+.cert-film{z-index:-2;opacity:.4}
+.cert-film video{width:100%;height:100%;object-fit:cover;filter:grayscale(1)}
+.cert-film-shade{z-index:-1;background:linear-gradient(90deg,rgba(10,11,14,.9),rgba(10,11,14,.5))}
+.cert-section .resume-title{margin-bottom:42px}
+.cert-section .resume-title .kicker{color:#888}
+.cert-section .resume-title .kicker:before{background:var(--section-accent)}
+.cert-section .resume-title h2{display:inline-flex!important;align-items:baseline;color:#f1f1f1!important;padding-left:0!important}
+.cert-section .resume-title h2:before{display:none!important}
+.cert-section .resume-title h2:after{content:'';display:inline-block;width:13px;height:13px;border-radius:50%;background:var(--section-accent);margin-left:10px;align-self:flex-end;margin-bottom:.28em;flex-shrink:0}
+.cert-count{margin-left:12px;font-weight:300;color:#8b8e96}
+.cert-count b{font-weight:700;color:#fff}
+.cert-layout{display:grid;grid-template-columns:1fr 1fr;gap:8%;align-items:start}
+.cert-tag{display:inline-block;font-size:12.8px;color:#bbb;border:1px solid #555;border-radius:30px;padding:3px 10px;margin:0 0 20px}
+.cert-name h3{font-size:30.24px;font-weight:600;color:#e5e5e5;line-height:1.5;letter-spacing:-.06em;margin:0}
+.cert-inline{display:flex;flex-wrap:wrap;align-items:baseline;gap:10px 0;margin-top:38px;font-size:14.4px;line-height:1.5;color:#a3a5ac}
+.cert-inline>*{padding:0 13px;border-left:1px solid #555;margin:0}
+.cert-inline>:first-child{padding-left:0;border-left:0}
+.cert-explanation{padding-top:51px}
+.cert-definition-label{font-size:15.2px;font-weight:600;color:#f2f3f5;margin:0 0 10px}
+.cert-explanation>p{font-size:15.2px;line-height:1.45;color:#b3b6bc;margin:0 0 12px}
+.cert-process{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:35px}
+.cert-process>div{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;width:125px;height:125px;flex-shrink:0;border:1px solid #6c717d;border-radius:50%;padding:16px 7px}
+.cert-process b{display:block;font-size:13.6px;font-weight:500;color:#d1d4dc}
+.cert-process span{display:block;margin-top:5px;font-size:10.4px;color:#8e94a1}
+.cert-process>i{display:block;flex:1;max-width:15px;height:1px;background:#50545d}
+@media(max-width:760px){.cert-layout{grid-template-columns:1fr;gap:35px}.cert-explanation{padding-top:0}.cert-name h3{font-size:1.4rem}.cert-process{flex-wrap:wrap;justify-content:flex-start}.cert-process>div{width:120px;height:120px}.cert-section{padding-top:75px}}
+
+.cert-inline-sub{margin-top:8px}

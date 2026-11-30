@@ -48,6 +48,7 @@ if(stage&&expertise){const education=document.querySelector('#education');const 
  {sec:'#expertise',type:'cover',items:'.resume-title>.kicker,.resume-title>h2,.expertise-item'},
  {sec:'#career',type:'cover',items:'.resume-title>.kicker,.resume-title>h2,.career-record'},
  {sec:'#project-records',type:'reveal',fg:'#career',items:'.resume-title>.kicker,.resume-title>h2,.resume-title>#project-result-count,.project-filters,.timeline-table-head,#project-timeline>*'},
+ {sec:'#certifications',type:'cover',items:'.resume-title>.kicker,.resume-title>h2,.cert-tag,.cert-name h3,.cert-inline,.cert-definition-label,.cert-explanation>p,.cert-process>div,.cert-process>i'},
  {sec:'#awards',type:'cover',items:'.resume-title>.kicker,.resume-title>h2,.credential-group'},
  {sec:'.tools-section',type:'reveal',fg:'#awards',items:'.resume-title>.kicker,.resume-title>h2,.tools-grid>article'}];
 const list=defs.map(d=>({...d,el:document.querySelector(d.sec),fgEl:d.fg?document.querySelector(d.fg):null,shown:null})).filter(d=>d.el);
