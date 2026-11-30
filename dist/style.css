@@ -337,3 +337,14 @@ main .hero-revised p.cover-role.role-definitions{translate:4px 0;font-size:calc(
 .cert-section .cert-definition-label{color:#f2f3f5!important}
 .cert-section .cert-inline{color:#a3a5ac!important}
 .cert-section .cert-explanation>p,#certifications .cert-explanation>p,#certifications-2 .cert-explanation>p{color:#b3b6bc!important}
+
+/* 경력 머무름: 스크립트 대신 브라우저 고정(sticky)으로 처리해 끊김 없이 */
+@media(min-width:761px) and (prefers-reduced-motion:no-preference){
+.shutter-stage>.stage-fg-track{position:absolute;top:0;left:0;right:0;height:calc(var(--fg-height,100svh) + var(--dwell,0px));z-index:2}
+.shutter-stage>.stage-fg-track>.stage-fg{position:sticky!important;top:0!important;transform:none!important;filter:none!important;z-index:2}}
+@media(max-width:760px),(prefers-reduced-motion:reduce){.shutter-stage>.stage-fg-track>.stage-fg{position:relative!important}}
+/* 흐림 효과 제거(비주얼 제외) */
+.immersive-panel,.resume-foreground>.immersive-panel,.shutter-stage>.stage-bg,.expertise-education-stage>.education-section,.expertise-education-stage>.expertise-overview{filter:none!important}
+/* 자격증 번호 강조 해제, 자격명 옆 영문 */
+.cert-count b{font-weight:inherit;color:inherit}
+.cert-section .cert-name h3 .cert-en{margin-left:14px;font-size:.5em;font-weight:400;letter-spacing:0;color:#8b8e96}
