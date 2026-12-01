@@ -917,3 +917,16 @@ section#method{padding-top:75px}
 
 /* 큰 숫자 옆 설명: 아래 줄 글자 기준선을 숫자 기준선에 맞춤(해외 개발 사업·성과 화면 공통) */
 :is(#overseas,#certifications,#certifications-2,#certifications-3) .ov-kpi{align-items:flex-end}
+
+/* 자격 행: 수상 트로피와 같은 크기·위치의 빨간 자격증 아이콘 */
+#awards .mp-row.is-cert .mp-name:before{content:'';display:inline-block;width:16px;height:16px;margin-right:6px;vertical-align:-2px;background:#ff2d20;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect x='2.5' y='3.5' width='19' height='13.5' rx='1.6' fill='none' stroke='black' stroke-width='1.8'/%3E%3Cpath d='M6.2 8h11.6M6.2 11.3h6' fill='none' stroke='black' stroke-width='1.7' stroke-linecap='round'/%3E%3Cpath d='M13.9 18.2l-1.1 4.3 3.2-1.7 3.2 1.7-1.1-4.3z'/%3E%3Ccircle cx='16' cy='15.6' r='3.6'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect x='2.5' y='3.5' width='19' height='13.5' rx='1.6' fill='none' stroke='black' stroke-width='1.8'/%3E%3Cpath d='M6.2 8h11.6M6.2 11.3h6' fill='none' stroke='black' stroke-width='1.7' stroke-linecap='round'/%3E%3Cpath d='M13.9 18.2l-1.1 4.3 3.2-1.7 3.2 1.7-1.1-4.3z'/%3E%3Ccircle cx='16' cy='15.6' r='3.6'/%3E%3C/svg%3E") center/contain no-repeat}
+
+/* 수상/자격 목록 기관 열: 가장 긴 기관명(문화체육관광부 / 해커스 평생교육원)이 한 줄에 들어가도록 넓힘 */
+#awards .mp-row{grid-template-columns:130px 56px minmax(0,1fr) 248px}
+@media(max-width:760px){#awards .mp-row{grid-template-columns:52px minmax(0,1fr)}}
+/* 큰 숫자 영역: 숫자 → 설명 → 보조 설명을 왼쪽 정렬 세로 배치(왼쪽 열 정보와 같은 시작선) */
+:is(#overseas,#certifications,#certifications-2,#certifications-3) .ov-kpi{flex-direction:column;align-items:flex-start;gap:14px}
+:is(#overseas,#certifications,#certifications-2,#certifications-3) .ov-kpi strong span{margin-left:6px}
+:is(#overseas,#certifications,#certifications-2,#certifications-3) .ov-kpi div{gap:6px}
+:is(#overseas,#certifications,#certifications-2,#certifications-3) .ov-kpi{margin-top:30px}
+@media(min-width:761px){:is(#overseas,#certifications,#certifications-2,#certifications-3).cert-section{padding-bottom:100px!important}}
