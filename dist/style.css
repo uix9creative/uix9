@@ -1161,3 +1161,18 @@ section#method{padding-top:75px}
 /* AX 경진대회 대상: 다른 검은 화면처럼 다 드러난 뒤 한 화면 높이만큼 멈춰 있다가 푸터로 넘어가도록(여분 높이 100svh, 이후 이동 없음) */
 @media(min-width:761px) and (prefers-reduced-motion:no-preference){.resume-foreground>.shutter-stage:has(#ax-award){height:calc(var(--fg-height,100svh) + var(--bg-height,100svh) + var(--dwell,0px) + 100svh)!important}}
 @supports (animation-timeline: scroll()){@media(min-width:761px) and (prefers-reduced-motion:no-preference){.shutter-stage>#ax-award.stage-bg{animation:revIn linear both!important;animation-timeline:--stage!important;animation-range:contain 0px contain var(--rev,0px)!important}}}
+
+/* 전문 역량 멈춤 구간(다른 흰 화면과 동일): 제목이 화면 위에 닿은 상태로 화면 높이 120%만큼 머문 뒤 학력이 드러남 */
+.ex-track{position:relative}
+@media(min-width:761px) and (prefers-reduced-motion:no-preference){
+.expertise-education-stage>.ex-track{position:absolute;top:0;left:0;right:0;height:calc(var(--shutter-height,100svh) + var(--ex-dwell,0px));z-index:2}
+.expertise-education-stage>.ex-track>.expertise-overview{position:sticky!important;top:0!important;inset:auto;width:100%;background:#f7f7f7;clip-path:inset(0)}
+.expertise-education-stage{height:calc(var(--shutter-height,100svh) + var(--education-height,100svh) + 110svh + var(--ex-dwell,0px))!important}
+}
+
+/* 검은 배경 화면(학력·성과·해외·대상)이 드러날 때 천천히 올라오던 시차 효과 제거: 드러나는 동안에는 제자리에 고정.
+   (흰 화면이 덮을 때 15% 속도로 함께 올라가는 효과는 유지) */
+@media(min-width:761px) and (prefers-reduced-motion:no-preference){
+.shutter-stage>.stage-bg,.expertise-education-stage>.education-section{animation:none!important;translate:none!important;transform:translate3d(0,var(--panel-shift,0px),0)!important}
+.shutter-stage>#ax-award.stage-bg{transform:none!important}
+}
