@@ -1150,3 +1150,6 @@ section#method{padding-top:75px}
 /* 아래 영역 설명은 효과 없음(이전 마우스 오버 흐림 해제) */
 .tools-section .skill-legend.is-focus li:not(.is-on){opacity:1}
 .tools-section .skill-legend li{cursor:auto}
+/* 아래 영역 설명: 위쪽 강조 줄과 연동(마우스 오버 효과는 없음) */
+.tools-section .skill-legend li{transition:opacity .35s ease}
+.tools-section .skill-legend.is-focus li:not(.is-on){opacity:.3}
