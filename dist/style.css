@@ -1142,3 +1142,8 @@ section#method{padding-top:75px}
 .tools-section .sw-group{grid-template-columns:164px minmax(0,1fr)}
 .tools-section .skill-wall{font-size:clamp(24px,2.32vw,37px);letter-spacing:-.03em}
 @media(max-width:760px){.tools-section .sw-group{grid-template-columns:1fr}}
+/* 도구 벽 v6.2: 영역 이름 세로 가운데 정렬, 도구 영역 위·아래 간격 16px씩 추가 */
+.tools-section .sw-group{align-items:center}
+.tools-section .sw-cat{padding-top:0}
+.tools-section .skill-wall{margin-top:28px}
+.tools-section .skill-legend{margin-top:64px}
