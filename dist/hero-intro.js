@@ -27,5 +27,7 @@ async function run(){
  await sleep(250);shine();
  await sleep(1050);finish();
 }
-if(root.classList.contains('hero-intro')){if(reduced||!h1)finish();else run().catch(()=>{add('intro-text');finish()})}
-else if(h1&&!reduced)setTimeout(shine,700); // 재방문: 등장 연출 없이 빛만 한 번
+// 빛은 이후 6초마다 반복합니다(비주얼 영역이 화면에 보이고 탭이 활성일 때만).
+function loop(){if(!h1||reduced)return;const hero=h1.closest('.hero-revised');setInterval(()=>{if(document.hidden)return;const r=hero.getBoundingClientRect();if(r.bottom>innerHeight*.3&&r.top<innerHeight*.5)shine()},6000)}
+if(root.classList.contains('hero-intro')){if(reduced||!h1)finish();else run().catch(()=>{add('intro-text');finish()}).then(loop)}
+else if(h1&&!reduced){setTimeout(shine,700);loop()} // 재방문: 등장 연출 없이 빛만
