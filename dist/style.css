@@ -730,3 +730,5 @@ main .hero-revised p.cover-role.role-definitions{translate:4px 0;font-size:calc(
 #overseas .ov-chain-row strong{font-size:17px;font-weight:700;color:#fff;padding:5px 14px;border:1px solid var(--section-accent);border-radius:999px;background:rgba(255,122,26,.12)}
 #overseas .ov-chain-row .ov-arrow{display:flex;color:#8e94a1;width:24px;height:12px}
 #overseas .ov-chain-row .ov-arrow svg{width:24px;height:12px}
+/* 해외 개발 사업: 항목명이 길어져 영문 부제는 다음 줄에 한 줄로 */
+#overseas .cert-name h3 .cert-en{display:block;margin:8px 0 0!important;white-space:nowrap}
