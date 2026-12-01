@@ -590,3 +590,10 @@ main .hero-revised p.cover-role.role-definitions{translate:4px 0;font-size:calc(
 .tools-section .skill-items{color:#666}
 @supports (animation-timeline: view()){@media(min-width:761px) and (prefers-reduced-motion:no-preference){.tools-section .resume-title>*{animation:none!important}}}
 @media(max-width:760px){.tools-section .skill-row{grid-template-columns:1fr;row-gap:4px;padding:16px 0}}
+
+/* 강조색 순환: 보유 기술부터 다시 빨강 → 주황 → 노랑 → 초록 (전문역량 빨강·학력 주황·경력 노랑·자격증1 초록 순서와 같게) */
+.tools-section{--section-accent:#ff2d20!important}
+#method{--section-accent:#ff7a1a!important}
+.product-stories{--section-accent:#ffd600!important}
+.agent-scope{--section-accent:#00c853!important}
+.tools-section .resume-title .kicker:before,.tools-section .resume-title h2:after{background:var(--section-accent)!important}
