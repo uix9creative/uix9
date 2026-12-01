@@ -1024,5 +1024,10 @@ section#method{padding-top:75px}
 @media(min-width:761px){.immersive-panel,.tools-section.immersive-panel,#method.ax-methodology,.agent-scope{min-height:100vh!important;box-sizing:border-box}}
 
 /* 다음 화면이 덮을 때 뒤 화면이 천천히 올라가는 속도: 비주얼·검은 영역(학력 포함) 모두 15%로 통일(이전 8%) */
-@keyframes coverDrift{from{translate:0 calc(var(--rest,0px) * -.08)}to{translate:0 calc(var(--rest,0px) * -.08 - 15vh)}}
 @keyframes heroDrift{from{translate:0 0}to{translate:0 -15vh}}
+
+/* 덮이는 화면(학력·검은 성과 화면)의 15% 이동은 브라우저별 차이가 없도록 스크립트 값(--panel-shift)으로 처리: 스크롤 연동 지원 브라우저에서도 coverDrift 대신 사용 */
+@supports (animation-timeline: scroll()){@media(min-width:761px) and (prefers-reduced-motion:no-preference){
+.expertise-education-stage>.education-section{animation:revIn linear both,revOut linear forwards!important;animation-timeline:--eduStage,--eduStage!important;animation-range:contain 0px contain var(--rev,0px),contain var(--rev,0px) contain 100%!important;transform:translate3d(0,var(--panel-shift,0px),0)!important}
+.shutter-stage>.stage-bg{animation:revIn linear both,revOut linear forwards!important;animation-timeline:--stage,--stage!important;animation-range:contain 0px contain var(--rev,0px),contain var(--rev,0px) contain 100%!important;transform:translate3d(0,var(--panel-shift,0px),0)!important}
+}}
