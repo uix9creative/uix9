@@ -532,3 +532,5 @@ main .hero-revised p.cover-role.role-definitions{translate:4px 0;font-size:calc(
 #career .career-record h3{font-size:20px!important}
 /* 회사명 축소로 줄어든 표 높이 보정: 행 여백 17px → 18.5px(표 높이 약 545px 유지) */
 @media(min-width:1101px){#career .career-record{padding:18.5px 0}}
+/* 경력 소속·직책 색을 기간·업무와 같은 #444로 통일 */
+#career .career-record .career-dept,#career .career-record .career-role{color:#444!important}
