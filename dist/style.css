@@ -701,3 +701,14 @@ main .hero-revised p.cover-role.role-definitions{translate:4px 0;font-size:calc(
 #overseas .ov-kpi b{font-size:18px;color:#f1f1f1;font-weight:600}
 #overseas .ov-kpi div span{font-size:14px;color:#8b8e96}
 @media(max-width:760px){#overseas .ov-kpi strong{font-size:64px}#overseas .ov-facts{gap:14px 18px}}
+
+/* 해외 경험 흐름도: 단계 사이는 화살표, 마지막 성과 앞은 "=", 성과 원은 강조색 테두리 */
+#overseas .cert-process>i{flex:none;max-width:none;width:22px;height:12px;background:none;position:relative}
+#overseas .cert-process>i.ov-arrow:before{content:'';position:absolute;left:2px;right:3px;top:50%;height:1px;background:#8e94a1}
+#overseas .cert-process>i.ov-arrow:after{content:'';position:absolute;right:2px;top:50%;width:6px;height:6px;border-top:1px solid #8e94a1;border-right:1px solid #8e94a1;transform:translateY(-50%) rotate(45deg)}
+#overseas .cert-process>i.ov-eq:before,#overseas .cert-process>i.ov-eq:after{content:'';position:absolute;left:5px;right:5px;height:1.5px;background:#d1d4dc}
+#overseas .cert-process>i.ov-eq:before{top:3px}
+#overseas .cert-process>i.ov-eq:after{bottom:3px}
+#overseas .cert-process>.ov-result{border-color:var(--section-accent);background:rgba(255,122,26,.08)}
+#overseas .cert-process>.ov-result b{color:#fff}
+#overseas .cert-process>.ov-result span{color:#ffb27a}
