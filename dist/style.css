@@ -1016,3 +1016,6 @@ section#method{padding-top:75px}
 }
 @media(min-width:761px) and (max-width:1100px){.tools-section .skill-list .skill-row:nth-child(2n+1):before{display:none}}
 @media(min-width:761px){.tools-section .skill-list .skill-head{display:flex!important;flex-direction:column;align-self:stretch}.tools-section .skill-list .skill-key{margin-top:auto;padding-top:12px}}
+/* 보유 기술 태그: 열마다 최대 3줄이 되도록 좌우 여백·간격을 조금 줄임 */
+.tools-section .skill-chips li{padding:8px 10px}
+.tools-section .skill-chips{column-gap:5px}
