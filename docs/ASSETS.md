@@ -21,3 +21,8 @@
 ## 포함하지 않은 자료
 
 개인 이력서 DOCX 원본, 전체 PPTX, 비공개 계정 자격증명, 배포 토큰, 호스팅 비밀번호는 업로드하지 않았습니다.
+
+## 2026-11-30 변경
+- `design-robotics.mp4` 삭제(사용자 거절). 학력 배경은 `design-engineering-montage.mp4`(사용자 제공 4개 영상 교차편집).
+- 자격증 배경: `leadership-montage.mp4`, `ad-planning-montage.mp4`, `visual-design-montage.mp4` — 모두 사용자가 직접 업로드한 영상을 12컷·약 12초·1280×720·무음으로 편집.
+- `design-sketch.mp4`, `profile.webp`, `logo.svg` 등 미사용 자산 삭제(git 이력으로 복원 가능).
