@@ -712,3 +712,11 @@ main .hero-revised p.cover-role.role-definitions{translate:4px 0;font-size:calc(
 #overseas .cert-process>.ov-result{border-color:var(--section-accent);background:rgba(255,122,26,.08)}
 #overseas .cert-process>.ov-result b{color:#fff}
 #overseas .cert-process>.ov-result span{color:#ffb27a}
+
+/* 해외 경험 흐름도 화살표·등호: 가상요소 대신 SVG로 정확히 가운데(가로·세로) 배치 */
+#overseas .cert-process>i.ov-arrow:before,#overseas .cert-process>i.ov-arrow:after,#overseas .cert-process>i.ov-eq:before,#overseas .cert-process>i.ov-eq:after{content:none}
+#overseas .cert-process>i{display:flex;align-items:center;justify-content:center;width:24px;height:12px;flex:none}
+#overseas .cert-process>i svg{width:24px;height:12px;display:block}
+#overseas .cert-process>i.ov-arrow{color:#8e94a1}
+#overseas .cert-process>i.ov-eq{color:#d1d4dc}
+#overseas .ov-facts .ov-wide{grid-column:1/-1}
