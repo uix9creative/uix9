@@ -688,3 +688,16 @@ main .hero-revised p.cover-role.role-definitions{translate:4px 0;font-size:calc(
 #method{--section-accent:#ffd600!important}
 .product-stories{--section-accent:#00c853!important}
 .agent-scope{--section-accent:#0057ff!important}
+
+/* 해외 경험: 배경 영상(다른 검은 화면과 같은 흑백·40%), 근무 정보 2×2, 큰 숫자 50% */
+#overseas .ov-facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 28px;margin:34px 0 0;max-width:460px}
+#overseas .ov-facts div{margin:0}
+#overseas .ov-facts dt{font-size:13px;color:#8b8e96;margin:0 0 3px}
+#overseas .ov-facts dd{margin:0;font-size:15.5px;color:#e2e4e8;line-height:1.45}
+#overseas .ov-kpi{display:flex;align-items:center;gap:20px;margin-top:40px}
+#overseas .ov-kpi strong{font-size:84px;line-height:1;font-weight:700;letter-spacing:-.04em;color:#f1f1f1}
+#overseas .ov-kpi strong span{font-size:.5em;margin-left:4px;color:var(--section-accent)}
+#overseas .ov-kpi div{display:flex;flex-direction:column;gap:4px}
+#overseas .ov-kpi b{font-size:18px;color:#f1f1f1;font-weight:600}
+#overseas .ov-kpi div span{font-size:14px;color:#8b8e96}
+@media(max-width:760px){#overseas .ov-kpi strong{font-size:64px}#overseas .ov-facts{gap:14px 18px}}
