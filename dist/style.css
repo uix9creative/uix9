@@ -930,3 +930,6 @@ section#method{padding-top:75px}
 :is(#overseas,#certifications,#certifications-2,#certifications-3) .ov-kpi div{gap:6px}
 :is(#overseas,#certifications,#certifications-2,#certifications-3) .ov-kpi{margin-top:30px}
 @media(min-width:761px){:is(#overseas,#certifications,#certifications-2,#certifications-3).cert-section{padding-bottom:100px!important}}
+
+/* 수상 성과 큰 숫자 설명: 평가 총점과 세부 점수를 한 줄로 */
+#certifications-3 .ov-kpi div{flex-direction:row;flex-wrap:wrap;align-items:baseline;column-gap:12px}
