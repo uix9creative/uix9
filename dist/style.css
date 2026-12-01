@@ -1181,3 +1181,37 @@ section#method{padding-top:75px}
 .shutter-stage>.stage-bg,.expertise-education-stage>.education-section{transform:none!important}
 .cover.hero-revised{animation:none!important;translate:none!important}
 }
+
+/* 100% 높이 맞춤: 살짝 넘치던 경력(921px)·AX 프로세스(916px) 아래 여백 축소 */
+@media(min-width:761px){#career.immersive-panel{padding-bottom:96px!important}#method.ax-methodology{padding-bottom:48px!important}}
+
+/* 화면 높이(100%)를 넘는 영역: 화면 높이로 잘라 두고 아래에 흰 그라데이션 + "더보기" 버튼, 누르면 전체 표시 */
+.sec-clamp{max-height:100vh!important;overflow:hidden!important;position:relative}
+.sec-clamp:after{content:'';position:absolute;left:0;right:0;bottom:0;height:240px;background:linear-gradient(to bottom,rgba(247,247,247,0),var(--clamp-bg,#f7f7f7) 72%);pointer-events:none;z-index:3}
+.sec-more{display:none}
+.sec-clamp>.sec-more{display:inline-flex;align-items:center;gap:8px;position:absolute;left:50%;bottom:44px;transform:translateX(-50%);z-index:4;height:46px;padding:0 24px;border-radius:999px;border:1px solid #d6d6d6;background:#fff;color:#111;font:600 15px/1 'Pretendard Variable',Pretendard,sans-serif;cursor:pointer;transition:border-color .2s,background .2s}
+.sec-clamp>.sec-more:hover{border-color:#111}
+.sec-more svg{width:16px;height:16px}
+
+/* 푸터: 높이 절반 수준, 검은 계열 한 줄 구성 */
+.resume-footer{background:#111!important;color:#c9c9c9;padding-top:30px!important;padding-bottom:30px!important;display:flex!important;align-items:center;justify-content:space-between;gap:24px;flex-wrap:wrap}
+.resume-footer>div:first-child{display:flex;align-items:baseline;gap:28px;flex-wrap:wrap}
+.resume-footer .footer-brand strong{font-size:22px;color:#fff}
+.resume-footer .footer-brand small{color:#8a8a8a}
+.resume-footer p{margin:0;color:#a8a8a8;font-size:14px}
+.resume-footer .footer-bottom{margin:0!important;padding:0!important;border:0!important;color:#7d7d7d;font-size:13px}
+.resume-footer .footer-bottom span{color:#7d7d7d}
+.resume-footer{padding-top:22px!important;padding-bottom:22px!important}
+.resume-footer .footer-brand{display:flex;align-items:baseline;gap:10px}
+.resume-footer .footer-brand strong{font-size:20px}
+section#project-records.sec-clamp,section#awards.sec-clamp,section#career.sec-clamp,section#method.sec-clamp{max-height:100vh!important;overflow:hidden!important;height:auto!important}
+@media(min-width:761px){.resume-footer{flex-wrap:nowrap}.resume-footer>div:first-child{flex-wrap:nowrap;align-items:center}}
+.resume-footer p{margin:0!important}
+.resume-footer .footer-brand strong,.resume-footer .footer-brand small{display:inline;margin:0!important;line-height:1.2}
+/* 푸터 한 줄: 이름 · 소개 · 저작권을 왼쪽부터 나란히(오른쪽은 맨 위로 아이콘 자리) */
+.resume-footer{justify-content:flex-start!important;gap:40px!important}
+.resume-footer .footer-brand{display:flex!important;flex-direction:row!important;align-items:baseline!important;gap:10px!important}
+.resume-footer p{max-width:none!important;white-space:nowrap}
+.resume-footer .footer-bottom{display:block!important;width:auto!important;margin-left:0!important}
+@media(max-width:760px){.resume-footer{flex-direction:column;align-items:flex-start;gap:10px!important}.resume-footer p{white-space:normal}}
+.resume-footer{padding-top:48px!important;padding-bottom:48px!important}
