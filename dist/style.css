@@ -780,3 +780,26 @@ main .hero-revised p.cover-role.role-definitions{translate:4px 0;font-size:calc(
 #method .ms-desc{min-height:4.95em}
 @media(max-width:1100px){#method .method-steps{grid-template-columns:repeat(2,minmax(0,1fr))}#method .method-step:nth-child(2n):before{right:0}}
 @media(max-width:760px){#method .method-steps{grid-template-columns:1fr}#method .method-step:before{right:0}}
+
+/* AX 과정 순차 포커스(method-cycle.js): 활성 단계만 선명, 나머지는 흐리게, 활성 단계의 연결선이 시간에 맞춰 채워짐. 아래 상세 영역에 적용 사례 */
+#method.is-cycle .method-step>*{transition:opacity .45s ease}
+#method.is-cycle .method-step:not(.is-active)>*{opacity:.35}
+#method .method-step{cursor:pointer;outline:none}
+#method .method-step:focus-visible h3{text-decoration:underline;text-underline-offset:4px}
+#method .method-step:after{content:'';position:absolute;left:0;top:9px;height:2px;margin-top:-.5px;width:0;background:#111;z-index:-1}
+#method .method-step.is-run:after{animation:msRun var(--ms-dur,4500ms) linear forwards}
+#method .method-step:last-child.is-run:after{animation-name:msRunLast}
+@keyframes msRun{from{width:0}to{width:calc(100% + 28px)}}
+@keyframes msRunLast{from{width:0}to{width:100%}}
+#method .method-step.is-active .ms-dot{background:#111;box-shadow:0 0 0 4px #f7f7f7,0 0 0 6px #ffd600}
+#method .method-panel{margin-top:44px;display:grid;grid-template-columns:minmax(0,340px) minmax(0,1fr);gap:40px;padding:32px 36px;background:#fff;border:1px solid #ececec;border-radius:16px;min-height:170px}
+#method .mpn-head{display:flex;flex-direction:column;gap:6px;transition:opacity .18s ease,transform .18s ease}
+#method .mpn-step{font-size:12px;letter-spacing:.12em;color:#999}
+#method .mpn-title{font-size:22px;font-weight:700;color:#111;margin:0}
+#method .mpn-case{margin-top:6px;font-size:13.5px;color:#8a7300}
+#method .mpn-points{list-style:none;margin:0;padding:0;display:grid;gap:10px;align-content:center;transition:opacity .18s ease,transform .18s ease}
+#method .mpn-points li{position:relative;padding-left:18px;font-size:16px;line-height:1.6;color:#333}
+#method .mpn-points li:before{content:'';position:absolute;left:0;top:.72em;width:7px;height:7px;border-radius:50%;background:#ffd600;box-shadow:0 0 0 1px #e0bf00}
+#method .method-panel.is-swap .mpn-head,#method .method-panel.is-swap .mpn-points{opacity:0;transform:translateY(8px)}
+@media(prefers-reduced-motion:reduce){#method.is-cycle .method-step:not(.is-active)>*{opacity:.6}}
+@media(max-width:760px){#method .method-panel{grid-template-columns:1fr;gap:16px;padding:22px}#method.is-cycle .method-step:not(.is-active)>*{opacity:1}}

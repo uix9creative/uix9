@@ -3,7 +3,7 @@
 // 데스크톱(761px 이상)·동작 줄이기 해제 상태에서만 동작하며, 그 외에는 일반 흐름으로 바로 보입니다.
 const reduced=matchMedia('(prefers-reduced-motion: reduce)'),wide=matchMedia('(min-width: 761px)');
 const defs=[
- ['#method','.methodology-heading .kicker,.methodology-heading h2,.methodology-heading>p,.method-step'],
+ ['#method','.methodology-heading .kicker,.methodology-heading h2,.methodology-heading>p,.method-step,.method-panel'],
  ['.product-intro',':scope>*'],
  ['#aiops-work .story-meta',':scope>div'],
  ['#aiops-work .aiops-art','.aiops-art-copy,.aiops-service-map>div,.aiops-small-screens>div'],
