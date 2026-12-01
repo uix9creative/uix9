@@ -657,3 +657,34 @@ main .hero-revised p.cover-role.role-definitions{translate:4px 0;font-size:calc(
 .tools-section .skill-head{padding-left:44px;padding-right:64px}
 @media(max-width:1366px){.tools-section .skill-row{grid-template-columns:var(--skill-icon-col,72px) 470px minmax(0,1fr)}.tools-section .skill-head{padding-left:36px;padding-right:52px}}
 @media(max-width:760px){.tools-section .skill-row{grid-template-columns:40px minmax(0,1fr)}.tools-section .skill-icon{margin-left:0;width:40px}.tools-section .skill-head{padding:0 0 0 16px}.tools-section .skill-name{font-size:18px}}
+
+/* 해외 경험(#overseas): 자격증 화면과 같은 구성·검은 배경, 배경은 영상 대신 비정형 면·선·점이 천천히 움직이는 SVG */
+#overseas{--section-accent:#ff7a1a!important}
+#overseas .resume-title .kicker:before,#overseas .resume-title h2:after{background:var(--section-accent)!important}
+#overseas .cert-explanation>p{color:#b3b6bc!important;position:relative;padding-left:14px}
+#overseas .cert-explanation>p:before{content:'';position:absolute;left:0;top:.72em;width:6px;height:1px;background:#8b8e96}
+.overseas-art{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:0}
+.overseas-art svg{width:100%;height:100%;display:block}
+.overseas-art .oa-plane path{fill:rgba(255,255,255,.035);stroke:rgba(255,255,255,.08);stroke-width:1}
+.overseas-art .oa-line path{fill:none;stroke:rgba(255,255,255,.14);stroke-width:1}
+.overseas-art .oa-ring circle{fill:none;stroke:rgba(255,122,26,.35);stroke-width:1}
+.overseas-art .oa-dots circle{fill:rgba(255,255,255,.55)}
+.overseas-art g,.overseas-art circle{transform-box:fill-box;transform-origin:center}
+@media(prefers-reduced-motion:no-preference){
+.overseas-art .oa-p1{animation:oaFloat1 38s ease-in-out infinite alternate}
+.overseas-art .oa-p2{animation:oaFloat2 46s ease-in-out infinite alternate}
+.overseas-art .oa-p3{animation:oaFloat3 32s ease-in-out infinite alternate}
+.overseas-art .oa-l1{animation:oaDrift 24s ease-in-out infinite alternate}
+.overseas-art .oa-l2{animation:oaDrift 30s ease-in-out infinite alternate-reverse}
+.overseas-art .oa-r1{animation:oaFloat3 28s ease-in-out infinite alternate-reverse}
+.overseas-art .oa-dots circle{animation:oaDot 9s ease-in-out infinite alternate}
+.overseas-art .oa-d2{animation-duration:12s!important}.overseas-art .oa-d3{animation-duration:7s!important;animation-delay:-3s!important}.overseas-art .oa-d4{animation-duration:11s!important;animation-delay:-5s!important}.overseas-art .oa-d5{animation-duration:8s!important;animation-delay:-2s!important}.overseas-art .oa-d6{animation-duration:10s!important;animation-delay:-6s!important}}
+@keyframes oaFloat1{0%{transform:translate(0,0) rotate(0deg) scale(1)}100%{transform:translate(60px,40px) rotate(24deg) scale(1.12)}}
+@keyframes oaFloat2{0%{transform:translate(0,0) rotate(0deg) scale(1)}100%{transform:translate(-70px,50px) rotate(-30deg) scale(.9)}}
+@keyframes oaFloat3{0%{transform:translate(0,0) rotate(0deg)}100%{transform:translate(-40px,-50px) rotate(40deg)}}
+@keyframes oaDrift{0%{transform:translateX(0)}100%{transform:translateX(-80px)}}
+@keyframes oaDot{0%{transform:translate(0,0);opacity:.35}100%{transform:translate(18px,-26px);opacity:1}}
+/* 해외 경험(주황) 추가로 이후 강조색 한 칸씩 이동: 방법론 노랑, 대표 작업 초록, AX 수행 범위 파랑 */
+#method{--section-accent:#ffd600!important}
+.product-stories{--section-accent:#00c853!important}
+.agent-scope{--section-accent:#0057ff!important}
