@@ -643,3 +643,10 @@ main .hero-revised p.cover-role.role-definitions{translate:4px 0;font-size:calc(
 .tools-section .skill-icon svg{width:38px;height:38px}
 .tools-section .skill-items{align-self:center}
 @media(max-width:760px){.tools-section .skill-icon svg{width:30px;height:30px}.tools-section .skill-items{align-self:start}}
+
+/* 보유 기술: 아이콘 재교체(스퀘클 차트·펜촉·AI 에이전트 로봇·클라우드 코드·체크리스트), 아이콘↔구분·구분↔기술 목록 간격 확대 */
+.tools-section .skill-row{grid-template-columns:44px 496px minmax(0,1fr)}
+.tools-section .skill-icon,.tools-section .skill-icon-ux,.tools-section .skill-icon-ax,.tools-section .skill-icon-dev,.tools-section .skill-icon-pm{width:44px}
+.tools-section .skill-head{padding-left:28px;padding-right:54px}
+@media(max-width:1366px){.tools-section .skill-row{grid-template-columns:44px 440px minmax(0,1fr)}.tools-section .skill-head{padding-left:24px;padding-right:48px}}
+@media(max-width:760px){.tools-section .skill-row{grid-template-columns:40px minmax(0,1fr)}.tools-section .skill-icon{width:40px}.tools-section .skill-head{padding:0 0 0 16px}}
