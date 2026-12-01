@@ -839,3 +839,22 @@ main .hero-revised p.cover-role.role-definitions{translate:4px 0;font-size:calc(
 #method .method-step:after{left:var(--ms-head,0px)}
 @keyframes msRun{from{width:0}to{width:calc(100% + 28px - var(--ms-head,0px))}}
 @keyframes msRunLast{from{width:0}to{width:calc(100% - var(--ms-head,0px))}}
+
+/* 상세 박스: 위쪽 말풍선 꼬리가 지금 단계 아래로 이동, 박스 여백·높이 축소 */
+#method .method-panel{position:relative;margin-top:34px;padding:20px 28px;min-height:0;gap:32px}
+#method .method-panel:before{content:'';position:absolute;top:-8px;left:var(--mpn-arrow,12%);width:14px;height:14px;margin-left:-7px;background:#fff;border-left:1px solid #ececec;border-top:1px solid #ececec;transform:rotate(45deg);transition:left .5s cubic-bezier(.2,.7,.2,1)}
+#method .mpn-head{gap:4px}
+#method .mpn-title{font-size:20px}
+#method .mpn-case{margin-top:2px}
+#method .mpn-points{gap:6px}
+@media(max-width:760px){#method .method-panel:before{display:none}}
+/* 단계가 바뀌어도 높이가 흔들리지 않도록 가장 긴 단계 기준 최소 높이 */
+#method .method-panel{min-height:158px}
+@media(max-width:1366px){#method .method-panel{min-height:184px}}
+@media(max-width:760px){#method .method-panel{min-height:0}}
+/* 적용 사례 표기는 회색, 지금 단계의 설명·산출물·도구 글자는 진하게 */
+#method .mpn-case{color:#888}
+#method .ms-desc,#method .method-step dd,#method .method-step dt{transition:color .45s ease}
+#method .method-step.is-active .ms-desc{color:#111}
+#method .method-step.is-active dd{color:#111}
+#method .method-step.is-active dt{color:#666}
