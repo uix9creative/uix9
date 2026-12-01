@@ -1153,3 +1153,8 @@ section#method{padding-top:75px}
 /* 아래 영역 설명: 위쪽 강조 줄과 연동(마우스 오버 효과는 없음) */
 .tools-section .skill-legend li{transition:opacity .35s ease}
 .tools-section .skill-legend.is-focus li:not(.is-on){opacity:.3}
+/* 마우스 오버 흐림은 등장 애니메이션(opacity)과 분리해 filter로 즉시(0.1초) 적용 */
+.tools-section .skill-wall.is-focus .sw-group:not(.is-on),.tools-section .skill-legend.is-focus li:not(.is-on){opacity:1}
+.tools-section .sw-group,.tools-section .skill-legend li{transition:opacity .55s ease var(--rr-d,0ms),translate .7s cubic-bezier(.16,1,.3,1) var(--rr-d,0ms),filter .06s linear 0s}
+.tools-section .skill-wall.is-focus .sw-group:not(.is-on){filter:opacity(.16)}
+.tools-section .skill-legend.is-focus li:not(.is-on){filter:opacity(.3)}
