@@ -1,5 +1,6 @@
 // AX 설계·개발 과정: 01~05 단계를 4.5초마다 차례로 강조하고, 아래 상세 영역에 해당 단계의 적용 사례를 바꿔 보여줍니다(반복).
-// 화면에 보일 때만 돌고, 마우스를 올리면 멈춤, 단계를 누르거나 키보드로 선택하면 그 단계부터 다시 돕니다. 동작 줄이기 설정에서는 자동으로 돌지 않습니다.
+// 시간 순서로 진행합니다. 단계에 마우스를 올리면 그 단계 내용으로 바뀌며 멈추고, 마우스를 빼면 그 단계부터 다시 진행합니다.
+// 화면에 보일 때만 돌고, 동작 줄이기 설정에서는 자동으로 돌지 않습니다.
 // 적용 사례 문구는 페이지 안 AIOps 사례 자료(PoC 결과 포함)에 있는 사실만 사용합니다.
 const sec=document.querySelector('#method'),steps=[...document.querySelectorAll('#method .method-step')],panel=document.querySelector('#method .method-panel');
 if(sec&&steps.length&&panel){
@@ -16,8 +17,7 @@ if(sec&&steps.length&&panel){
   panel.classList.add('is-swap');setTimeout(()=>{stepEl.textContent='STEP '+String(cur+1).padStart(2,'0');title.textContent=steps[cur].querySelector('h3').textContent;list.innerHTML=DATA[cur].map(t=>`<li>${t}</li>`).join('');panel.classList.remove('is-swap')},180)}
  function stop(){clearInterval(timer);timer=null;steps.forEach(s=>s.classList.remove('is-run'))}
  function start(){stop();if(reduced.matches||!visible||hover)return;timer=setInterval(()=>show(cur+1),DUR);void steps[cur].offsetWidth;steps[cur].classList.add('is-run')}
- steps.forEach((s,k)=>{s.addEventListener('click',()=>{show(k);start()});s.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();show(k);start()}if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();const n=(k+(e.key==='ArrowRight'?1:-1)+steps.length)%steps.length;steps[n].focus();show(n);start()}})});
- sec.addEventListener('mouseenter',()=>{hover=true;stop()});sec.addEventListener('mouseleave',()=>{hover=false;start()});
+  steps.forEach((s,k)=>{s.addEventListener('mouseenter',()=>{hover=true;stop();show(k)});s.addEventListener('mouseleave',()=>{hover=false;start()})});
  new IntersectionObserver(es=>{const was=visible;visible=es[0].isIntersecting;if(visible&&!was){show(0);start()}else if(!visible)stop()},{threshold:.35}).observe(sec);
  document.addEventListener('visibilitychange',()=>{if(document.hidden)stop();else start()});reduced.addEventListener('change',start);
  sec.classList.add('is-cycle');show(0);

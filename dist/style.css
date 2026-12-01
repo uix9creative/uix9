@@ -803,3 +803,13 @@ main .hero-revised p.cover-role.role-definitions{translate:4px 0;font-size:calc(
 #method .method-panel.is-swap .mpn-head,#method .method-panel.is-swap .mpn-points{opacity:0;transform:translateY(8px)}
 @media(prefers-reduced-motion:reduce){#method.is-cycle .method-step:not(.is-active)>*{opacity:.6}}
 @media(max-width:760px){#method .method-panel{grid-template-columns:1fr;gap:16px;padding:22px}#method.is-cycle .method-step:not(.is-active)>*{opacity:1}}
+
+/* AX 과정 v5: 모든 단계 선명하게, 시간 순서로 지금 단계만 노란 강조(점·연결선 채움·제목 형광펜), 클릭 없음 */
+#method.is-cycle .method-step:not(.is-active)>*{opacity:1!important}
+#method .method-step{cursor:default}
+#method .method-step:after{background:#ffd600;height:3px;margin-top:-1px}
+#method .method-step.is-active .ms-dot{background:#ffd600;box-shadow:0 0 0 4px #f7f7f7,0 0 0 5px #e0bf00}
+#method .method-step h3{display:inline;background:linear-gradient(transparent 58%,transparent 58%);transition:background-size .5s ease;background-repeat:no-repeat;background-size:0% 100%}
+#method .method-step h3{background-image:linear-gradient(transparent 58%,rgba(255,214,0,.55) 58%,rgba(255,214,0,.55) 92%,transparent 92%)}
+#method .method-step.is-active h3{background-size:100% 100%}
+#method .method-step h3+.ms-desc{margin-top:12px}
