@@ -51,7 +51,7 @@ if(stage&&expertise){const education=document.querySelector('#education');const 
  {sec:'#certifications',type:'reveal',fg:'#career',items:'.resume-title>.kicker,.resume-title>h2,.cert-tag,.cert-name h3,.cert-inline,.cert-definition-label,.cert-explanation>p,.cert-process>div,.cert-process>i'},
  {sec:'#certifications-2',type:'reveal',fg:'#project-records',items:'.resume-title>.kicker,.resume-title>h2,.cert-tag,.cert-name h3,.cert-inline,.cert-definition-label,.cert-explanation>p,.cert-process>div,.cert-process>i'},
  {sec:'#certifications-3',type:'reveal',fg:'#awards',items:'.resume-title>.kicker,.resume-title>h2,.cert-tag,.cert-name h3,.cert-inline,.cert-definition-label,.cert-explanation>p,.cert-process>div,.cert-process>i'},
- {sec:'.tools-section',type:'cover',items:'.resume-title>.kicker,.resume-title>h2,.tools-grid>article'}];
+ ];
 const list=defs.map(d=>({...d,el:document.querySelector(d.sec),fgEl:d.fg?document.querySelector(d.fg):null,shown:null})).filter(d=>d.el);
 const EASE='cubic-bezier(.16,.84,.3,1)';
 const apply=(d,show,instant)=>{const items=[...d.el.querySelectorAll(d.items)];const n=items.length;items.forEach((node,i)=>{node.classList.remove('reveal','visible');const k=d.slow?1.8:1,order=show?i:(n-1-i),delay=instant?0:Math.min(order,12)*(show?75*k:35);node.style.transition=instant?'none':`opacity ${show?.5*k:.3}s ${EASE} ${delay}ms, transform ${show?.7*k:.35}s ${EASE} ${delay}ms`;node.style.opacity=show?'1':'0';node.style.transform=show?'translateY(0)':'translateY(42px)'})};
