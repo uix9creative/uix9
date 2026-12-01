@@ -474,14 +474,15 @@ main .hero-revised p.cover-role.role-definitions{translate:4px 0;font-size:calc(
 /* 첫 진입 연출(hero-intro.js, 새로고침할 때마다). 스크립트가 실패해도 6초 뒤 모두 보이도록 안전장치를 둡니다. */
 .hero-intro .hero-revised .folio-header,.hero-intro .hero-revised .profile-neural-field,.hero-intro .hero-revised .cover-role,.hero-intro .hero-revised .hero-portrait,.hero-intro .hero-revised .identity-line{opacity:0;animation:heroIntroSafe .01s 6s forwards}
 .hero-intro .hero-revised .hero-statement{visibility:hidden;animation:heroIntroSafe .01s 6s forwards}
-.hero-intro .hero-revised .hero-portrait img{clip-path:inset(100% 0 0 0);scale:1.04;animation:heroIntroSafe .01s 6s forwards}
+.hero-intro .hero-revised .hero-portrait img{filter:grayscale(1) blur(22px) drop-shadow(-16px 15px 22px rgba(0,0,0,.35));scale:1.04;animation:heroIntroPhotoSafe .01s 6s forwards}
+@keyframes heroIntroPhotoSafe{to{filter:grayscale(1) blur(0) drop-shadow(-16px 15px 22px rgba(0,0,0,.35));scale:1}}
 @keyframes heroIntroSafe{to{opacity:1;visibility:visible;clip-path:inset(0 0 0 0);scale:1}}
 .hero-intro .hero-revised .folio-header,.hero-intro .hero-revised .profile-neural-field{transition:opacity .9s ease}
 .hero-intro .hero-revised .cover-role,.hero-intro .hero-revised .identity-line{transition:opacity .8s ease}
-.hero-intro .hero-revised .hero-portrait{transition:opacity .9s ease}
-.hero-intro .hero-revised .hero-portrait img{transition:clip-path 1.3s cubic-bezier(.2,.7,.2,1),scale 1.6s cubic-bezier(.2,.7,.2,1)}
+.hero-intro .hero-revised .hero-portrait{transition:opacity .8s ease-out}
+.hero-intro .hero-revised .hero-portrait img{transition:filter 1.7s cubic-bezier(.35,0,.25,1),scale 1.9s cubic-bezier(.35,0,.25,1)}
 .intro-bg .hero-revised .folio-header,.intro-bg .hero-revised .profile-neural-field,.intro-role .hero-revised .cover-role,.intro-facts .hero-revised .identity-line,.intro-portrait .hero-revised .hero-portrait{opacity:1}
-.intro-portrait .hero-revised .hero-portrait img{clip-path:inset(0 0 0 0);scale:1}
+.intro-portrait .hero-revised .hero-portrait img{filter:grayscale(1) blur(0) drop-shadow(-16px 15px 22px rgba(0,0,0,.35));scale:1}
 /* 제목: 글자마다 흐림·투명·살짝 아래에서 선명하게 떠오름(줄마다, 글자마다 시차) */
 .intro-text .hero-revised .hero-statement{visibility:visible}
 .hero-revised .hero-statement .hc{display:inline-block}
