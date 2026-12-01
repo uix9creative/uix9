@@ -1047,3 +1047,36 @@ section#method{padding-top:75px}
 /* AX 경진대회 대상(AX 프로세스 뒤 검은 화면): 강조색 초록, 제목 선·점 색 */
 #ax-award{--section-accent:#00c853!important}
 #ax-award .resume-title .kicker:before,#ax-award .resume-title h2:after{background:var(--section-accent)!important}
+
+/* 보유 기술 v5: 벤토 그리드(흰 카드). AX 개발을 세로로 긴 대표 카드로, 나머지 4개는 2×2 */
+@media(min-width:761px){
+.tools-section .skill-list{display:grid!important;grid-template-columns:1.3fr 1fr 1fr!important;grid-template-rows:auto auto!important;gap:20px!important;padding-top:0!important}
+.tools-section .skill-list .skill-row{display:flex!important;flex-direction:column;grid-row:auto!important;grid-template-rows:none!important;text-align:left!important;background:#fff;border:1px solid #e6e6e6!important;border-radius:22px;padding:30px 32px 32px!important}
+.tools-section .skill-list .skill-row:before{display:none!important}
+.tools-section .skill-list .skill-row.is-feature{grid-row:1 / span 2!important;padding:40px 40px 40px!important}
+.tools-section .skill-list .skill-icon{justify-self:auto;align-self:flex-start!important;width:64px!important;height:64px!important;background:#f3f3f3!important;box-shadow:none!important}
+.tools-section .skill-list .skill-icon svg{width:36px!important;height:36px!important}
+.tools-section .skill-list .is-feature .skill-icon{width:88px!important;height:88px!important}
+.tools-section .skill-list .is-feature .skill-icon svg{width:50px!important;height:50px!important}
+.tools-section .skill-list .skill-head{margin-top:22px!important;display:block!important}
+.tools-section .skill-list .skill-name{font-size:20px}
+.tools-section .skill-list .is-feature .skill-name{font-size:28px;letter-spacing:-.02em}
+.tools-section .skill-list .skill-desc{margin-top:10px!important}
+.tools-section .skill-list .is-feature .skill-desc{font-size:16px;line-height:1.6;margin-top:14px!important;max-width:30em}
+.tools-section .skill-list .skill-items{margin-top:auto!important;padding-top:22px!important;justify-content:flex-start!important;text-align:left!important}
+}
+@media(min-width:761px) and (max-width:1100px){.tools-section .skill-list{grid-template-columns:1fr 1fr!important}.tools-section .skill-list .skill-row.is-feature{grid-row:auto!important;grid-column:1 / -1}}
+@media(min-width:1101px){
+.tools-section .skill-list .skill-row:not(.is-feature){position:relative;padding:28px 30px 28px!important}
+.tools-section .skill-list .skill-row:not(.is-feature) .skill-icon{position:absolute!important;top:22px;right:22px;width:52px!important;height:52px!important}
+.tools-section .skill-list .skill-row:not(.is-feature) .skill-icon svg{width:30px!important;height:30px!important}
+.tools-section .skill-list .skill-row:not(.is-feature) .skill-head{margin-top:0!important;padding-right:64px!important}
+.tools-section .skill-list .skill-row:not(.is-feature) .skill-name{font-size:21px;line-height:1.45}
+.tools-section .skill-list .skill-row:not(.is-feature) .skill-desc{margin-top:12px!important;padding-right:0}
+.tools-section .skill-list .skill-row:not(.is-feature) .skill-items{padding-top:20px!important}
+.tools-section .skill-list .is-feature .skill-chips li{font-size:15px;padding:10px 14px}
+.tools-section .skill-list .is-feature .skill-chips{gap:10px 8px}
+}
+@media(min-width:1101px){.tools-section.immersive-panel{padding-bottom:64px!important}.tools-section .skill-list{margin-top:max(56px,auto)}}
+@media(min-width:1101px){.tools-section .skill-list .skill-row:not(.is-feature) .skill-head{padding-right:0!important}.tools-section .skill-list .skill-row:not(.is-feature) .skill-name{display:block;padding-right:64px;min-height:52px;display:flex;align-items:center}}
+@media(min-width:1101px){.tools-section .skill-list .skill-row:not(.is-feature) .skill-name{column-gap:.3em;flex-wrap:wrap}}
