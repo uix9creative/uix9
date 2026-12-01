@@ -878,7 +878,7 @@ main .hero-revised p.cover-role.role-definitions{translate:4px 0;font-size:calc(
 #method .method-steps{grid-template-rows:repeat(4,auto);row-gap:0}
 #method .method-step{display:grid;grid-row:span 4;grid-template-rows:subgrid;row-gap:0}
 #method .method-step h3+.ms-desc{margin-top:0}
-#method .method-step h3{margin-top:3px}
+#method .method-step h3{margin-top:3px;justify-self:start;align-self:start} /* 칸 폭 전체로 늘어나지 않게: 형광 밑줄을 글자 길이에 맞춤 */
 #method .ms-desc{min-height:0}
 #method .method-step dl{margin-top:16px}
 }
