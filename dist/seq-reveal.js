@@ -26,7 +26,7 @@ addEventListener('scroll',request,{passive:true});addEventListener('resize',requ
 // 주요 프로젝트·수상/강의/교육·보유 기술 행 등장(경력처럼 한 줄씩 아래에서 위로): 행이 화면 88% 지점까지 올라오면 0.65초 동안 떠오르고,
 // 같은 순간에 들어온 행들은 75ms 간격으로 차례로 재생합니다. 화면 아래로 다시 내려가면(위로 스크롤) 숨겨 두었다가 다음에 또 재생합니다.
 // 접혀 있는(보이지 않는) 행은 건너뛰고, 펼치는 순간 화면 안에 있으면 그때 차례로 재생합니다.
-(()=>{const sel='#project-records .resume-title>*,#project-records .mp-row,#project-records .mp-toggle,#awards .resume-title>*,#awards .mp-row,#awards .mp-toggle,.tools-section .resume-title>*,.tools-section .skill-row';
+(()=>{const sel='#project-records .resume-title>*,#project-records .mp-row,#project-records .mp-toggle,#awards .resume-title>*,#awards .mp-row,#awards .mp-toggle,.tools-section .resume-title>*,.tools-section .sw-group,.tools-section .skill-legend li';
 const els=[...document.querySelectorAll(sel)];if(!els.length)return;let on=null,queued=false,next=0;
 const setup=v=>{on=v;els.forEach(e=>{e.classList.toggle('rr',v);e.classList.remove('rr-on');e.style.removeProperty('--rr-d')})};
 const hide=e=>{e.style.transition='none';e.classList.remove('rr-on');void e.offsetWidth;e.style.transition=''};

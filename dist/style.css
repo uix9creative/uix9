@@ -1103,3 +1103,29 @@ section#method{padding-top:75px}
 @media(max-width:760px){.to-top{width:40px;height:40px}}
 /* 맨 위로: 테두리 대신 채운 원(흰 원이 배경과 반전 → 흰 화면에서는 검은 원·흰 화살표, 검은 화면에서는 흰 원·검은 화살표) */
 .to-top{background:#fff;border:0;color:#000}
+
+/* 보유 기술 v6: 도구 이름을 큰 글자로 흘려 쓰는 '도구 벽' + 아래 영역 설명. 대표 도구는 검정 굵게, 나머지는 옅은 회색 */
+.tools-section .skill-wall{margin-top:64px;font-size:clamp(26px,2.55vw,38px);line-height:1.55;letter-spacing:-.025em;font-weight:300;color:#c2c2c2;word-break:keep-all}
+.tools-section .sw-group{transition:opacity .35s ease,color .35s ease;margin-right:.7em}
+.tools-section .sw-cat{display:inline-block;vertical-align:top;margin:.5em .55em 0 0;font-size:13px;line-height:1;font-weight:700;letter-spacing:0;color:var(--section-accent,#ff2d20)}
+.tools-section .sw-tool{white-space:nowrap;margin-right:.45em}
+.tools-section .sw-tool.is-main{color:#111;font-weight:600}
+.tools-section .skill-wall.is-focus .sw-group:not(.is-on){opacity:.16}
+.tools-section .skill-legend{list-style:none;margin:auto 0 0;padding:56px 0 0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:32px}
+.tools-section .skill-legend li{outline:none;cursor:default;transition:opacity .3s}
+.tools-section .skill-legend .skill-icon{display:grid!important;place-items:center;width:48px!important;height:48px!important;border-radius:50%;background:#f2f2f2!important;box-shadow:none!important;margin:0!important;color:#111}
+.tools-section .skill-legend .skill-icon svg{width:26px!important;height:26px!important}
+.tools-section .skill-legend .skill-name{display:block;margin-top:16px;font-size:17px;line-height:1.4;font-weight:700;color:#111}
+.tools-section .skill-legend .skill-paren{font-weight:400;color:#999}
+.tools-section .skill-legend .skill-desc{margin:8px 0 0;font-size:14px;line-height:1.6;color:#777}
+.tools-section .skill-legend.is-focus li:not(.is-on){opacity:.35}
+.tools-section .skill-legend li:focus-visible .skill-name{text-decoration:underline;text-underline-offset:4px}
+@media(min-width:761px){.tools-section.immersive-panel{display:flex!important;flex-direction:column}}
+@media(max-width:1100px){.tools-section .skill-legend{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:760px){.tools-section .skill-wall{margin-top:36px;font-size:22px}.tools-section .skill-legend{grid-template-columns:1fr;padding-top:40px;gap:24px}}
+/* 도구 벽: 영역마다 한 줄, 영역 이름은 왼쪽 여백 칸에 작게(줄 끝에 이름만 남는 문제 방지) */
+.tools-section .sw-group{display:grid;grid-template-columns:150px minmax(0,1fr);align-items:baseline;margin-right:0}
+.tools-section .sw-cat{margin:0;vertical-align:baseline;font-size:14px;line-height:1.4}
+@media(max-width:760px){.tools-section .sw-group{grid-template-columns:1fr}.tools-section .sw-cat{margin-bottom:2px}}
+.tools-section .skill-wall{font-size:clamp(24px,2.3vw,36px)}
+.tools-section .sw-tool{margin-right:.2em}
