@@ -869,3 +869,6 @@ main .hero-revised p.cover-role.role-definitions{translate:4px 0;font-size:calc(
 /* 지금 단계 영문 단계명: 조금 진하게 */
 #method .ms-phase{transition:color .3s,-webkit-text-fill-color .3s}
 #method .method-step.is-active .ms-phase{color:#555!important;-webkit-text-fill-color:#555}
+
+/* 마우스를 올리면 진행선이 그 자리에서 멈춤 (내리면 이어서 재생) */
+#method .method-step.is-paused:after{animation-play-state:paused!important}
