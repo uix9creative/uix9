@@ -1031,3 +1031,15 @@ section#method{padding-top:75px}
 .expertise-education-stage>.education-section{animation:revIn linear both,revOut linear forwards!important;animation-timeline:--eduStage,--eduStage!important;animation-range:contain 0px contain var(--rev,0px),contain var(--rev,0px) contain 100%!important;transform:translate3d(0,var(--panel-shift,0px),0)!important}
 .shutter-stage>.stage-bg{animation:revIn linear both,revOut linear forwards!important;animation-timeline:--stage,--stage!important;animation-range:contain 0px contain var(--rev,0px),contain var(--rev,0px) contain 100%!important;transform:translate3d(0,var(--panel-shift,0px),0)!important}
 }}
+
+/* 보유 기술: 화면 높이(100%)에 맞춰 제목 아래 남는 공간의 가운데에 카드 배치 */
+@media(min-width:761px){
+.tools-section.immersive-panel{display:flex!important;flex-direction:column}
+.tools-section .skill-list{margin-top:auto!important;margin-bottom:auto!important;padding-top:24px}
+}
+@media(min-width:761px){
+.tools-section .skill-list .skill-head{margin-top:34px}
+.tools-section .skill-list .skill-desc{margin-top:16px}
+.tools-section .skill-list .skill-items{margin-top:34px!important}
+.tools-section .skill-chips{row-gap:10px}
+}
