@@ -530,3 +530,5 @@ main .hero-revised p.cover-role.role-definitions{translate:4px 0;font-size:calc(
 #career .career-record:nth-child(8){animation-range:contain 67% contain 79%}
 /* 경력 회사명 22px → 20px */
 #career .career-record h3{font-size:20px!important}
+/* 회사명 축소로 줄어든 표 높이 보정: 행 여백 17px → 18.5px(표 높이 약 545px 유지) */
+@media(min-width:1101px){#career .career-record{padding:18.5px 0}}
