@@ -772,3 +772,11 @@ main .hero-revised p.cover-role.role-definitions{translate:4px 0;font-size:calc(
 #method .ms-case dd{font-size:14px;color:#333}
 @media(max-width:1100px){#method .method-steps{grid-template-columns:repeat(2,minmax(0,1fr))}#method .method-step:nth-child(3n):before{right:-40px}#method .method-step:nth-child(2n):before{right:0}}
 @media(max-width:760px){#method .method-steps{grid-template-columns:1fr}#method .method-step:before{right:0}}
+
+/* AX 과정 v3: 5단계 한 줄, 단계마다 연결선(마지막 제외) */
+#method .method-steps{grid-template-columns:repeat(5,minmax(0,1fr));column-gap:28px;row-gap:48px}
+#method .method-step:before,#method .method-step:nth-child(3n):before,#method .method-step:nth-child(2n):before{right:-28px}
+#method .method-step:last-child:before{right:0}
+#method .ms-desc{min-height:4.95em}
+@media(max-width:1100px){#method .method-steps{grid-template-columns:repeat(2,minmax(0,1fr))}#method .method-step:nth-child(2n):before{right:0}}
+@media(max-width:760px){#method .method-steps{grid-template-columns:1fr}#method .method-step:before{right:0}}
