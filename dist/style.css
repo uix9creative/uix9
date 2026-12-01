@@ -549,7 +549,7 @@ main .hero-revised p.cover-role.role-definitions{translate:4px 0;font-size:calc(
 
 /* 수상 / 강의 / 교육 내역: 주요 프로젝트와 같은 표 하나로(연도 | 구분 | 내용 | 기관), 기관명이 길어 마지막 칸만 넓힘 */
 #awards .credential-list{margin-top:8px}
-#awards .mp-row{grid-template-columns:130px 90px minmax(0,1fr) 240px}
+#awards .mp-row{grid-template-columns:130px 70px minmax(0,1fr) 220px;column-gap:24px}
 @media(max-width:760px){#awards .mp-row{grid-template-columns:52px minmax(0,1fr)}}
 @supports (animation-timeline: view()){@media(min-width:761px) and (prefers-reduced-motion:no-preference){
 #awards .resume-title>*{animation:rowIn linear both;animation-timeline:view();animation-range:entry 10% entry 90%}}}
