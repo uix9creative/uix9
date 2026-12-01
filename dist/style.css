@@ -943,3 +943,4 @@ section#method{padding-top:75px}
 @media(max-width:760px){:is(#overseas,#certifications,#certifications-2,#certifications-3) .ov-kpi b,:is(#overseas,#certifications,#certifications-2,#certifications-3) .ov-kpi div span{font-size:15px}:is(#overseas,#certifications,#certifications-2,#certifications-3) .ov-kpi div span:before{height:12px;margin:0 10px}}
 /* 수상 성과 설명은 길어서 좁은 화면(1300px 이하)에서는 구분선 없이 두 줄로 */
 @media(max-width:1300px){#certifications-3 .ov-kpi>div{flex-direction:column;align-items:flex-start}#certifications-3 .ov-kpi>div>span:before{display:none}}
+#career .career-intern-note{font-weight:300}
