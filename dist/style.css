@@ -862,3 +862,6 @@ main .hero-revised p.cover-role.role-definitions{translate:4px 0;font-size:calc(
 /* 지금 단계: 산출물 위 구분선도 노란색 */
 #method .method-step dl{transition:border-color .45s ease}
 #method .method-step.is-active dl{border-top-color:#ffd600}
+
+/* 지금 단계 산출물 위 구분선: 노란색 대신 진한 회색 */
+#method .method-step.is-active dl{border-top-color:#9a9a9a}
