@@ -1158,3 +1158,6 @@ section#method{padding-top:75px}
 .tools-section .sw-group,.tools-section .skill-legend li{transition:opacity .55s ease var(--rr-d,0ms),translate .7s cubic-bezier(.16,1,.3,1) var(--rr-d,0ms),filter .06s linear 0s}
 .tools-section .skill-wall.is-focus .sw-group:not(.is-on){filter:opacity(.16)}
 .tools-section .skill-legend.is-focus li:not(.is-on){filter:opacity(.3)}
+/* AX 경진대회 대상: 다른 검은 화면처럼 다 드러난 뒤 한 화면 높이만큼 멈춰 있다가 푸터로 넘어가도록(여분 높이 100svh, 이후 이동 없음) */
+@media(min-width:761px) and (prefers-reduced-motion:no-preference){.resume-foreground>.shutter-stage:has(#ax-award){height:calc(var(--fg-height,100svh) + var(--bg-height,100svh) + var(--dwell,0px) + 100svh)!important}}
+@supports (animation-timeline: scroll()){@media(min-width:761px) and (prefers-reduced-motion:no-preference){.shutter-stage>#ax-award.stage-bg{animation:revIn linear both!important;animation-timeline:--stage!important;animation-range:contain 0px contain var(--rev,0px)!important}}}
