@@ -888,3 +888,12 @@ main .hero-revised p.cover-role.role-definitions{translate:4px 0;font-size:calc(
 /* 여백 확보: 설명→구분선, 구분선→산출물, 카드→하단 박스 각각 20px씩 늘림 */
 #method .method-step dl{margin-top:36px;padding-top:38px}
 #method .method-panel{margin-top:54px}
+
+/* 제목 옆 노란 점(다른 영역 제목과 같은 규격), 설명은 제목 아래로 */
+#method .methodology-heading{display:block}
+#method .methodology-heading>p{margin:20px 0 0;white-space:normal}
+#method .methodology-heading h2{display:inline-flex;align-items:baseline}
+#method .methodology-heading h2:after{content:'';display:inline-block;width:13px;height:13px;border-radius:50%;background:#ffd600;margin-left:10px;align-self:flex-end;margin-bottom:.28em;flex-shrink:0}
+@media(max-width:760px){#method .methodology-heading h2:after{margin-left:7px}#method .methodology-heading>p{margin-top:16px}}
+/* 설명→구분선, 구분선→산출물 간격을 10px씩 줄임 */
+#method .method-step dl{margin-top:26px;padding-top:28px}
