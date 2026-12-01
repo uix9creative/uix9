@@ -1019,3 +1019,6 @@ section#method{padding-top:75px}
 /* 보유 기술 태그: 열마다 최대 3줄이 되도록 좌우 여백·간격을 조금 줄임 */
 .tools-section .skill-chips li{padding:8px 10px}
 .tools-section .skill-chips{column-gap:5px}
+
+/* 모든 화면 단위 영역에 최소 높이 100%(화면 높이) 공통 적용: 내용이 짧은 화면도 멈춤·전환이 자연스럽게 */
+@media(min-width:761px){.immersive-panel,.tools-section.immersive-panel,#method.ax-methodology,.agent-scope{min-height:100vh!important;box-sizing:border-box}}
