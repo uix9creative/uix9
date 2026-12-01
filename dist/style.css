@@ -914,3 +914,6 @@ section#method{padding-top:75px}
 /* 성과 하이라이트 3개 화면: 결과 원의 배경·보조 글자색을 각 영역 강조색에서 계산(해외 개발 사업은 기존 주황 유지) */
 :is(#certifications,#certifications-2,#certifications-3) .cert-process>.ov-result{background:color-mix(in srgb,var(--section-accent) 8%,transparent)}
 :is(#certifications,#certifications-2,#certifications-3) .cert-process>.ov-result span{color:color-mix(in srgb,var(--section-accent) 55%,#fff)}
+
+/* 큰 숫자 옆 설명: 아래 줄 글자 기준선을 숫자 기준선에 맞춤(해외 개발 사업·성과 화면 공통) */
+:is(#overseas,#certifications,#certifications-2,#certifications-3) .ov-kpi{align-items:flex-end}
