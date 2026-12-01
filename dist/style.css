@@ -458,3 +458,6 @@ main .hero-revised p.cover-role.role-definitions{translate:4px 0;font-size:calc(
 
 /* 경력 행 높이 4px 축소(상하 여백 24px → 22px) */
 @media(min-width:1101px){#career .career-record{padding:22px 0}}
+
+/* 이전 프로젝트 보기 버튼 가운데 정렬 */
+.mp-toggle{display:flex;margin-left:auto;margin-right:auto;width:max-content}
