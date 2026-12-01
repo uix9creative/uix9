@@ -51,7 +51,7 @@ if(stage&&expertise){const education=document.querySelector('#education');const 
  {sec:'#certifications',type:'reveal',fg:'#career',items:'.resume-title>.kicker,.resume-title>h2,.cert-tag,.cert-name h3,.cert-inline,.cert-definition-label,.cert-explanation>p,.cert-process>div,.cert-process>i'},
  {sec:'#project-records',type:'cover',native:true,items:'.resume-title>.kicker,.resume-title>h2,.mp-row'},
  {sec:'#certifications-2',type:'reveal',fg:'#project-records',items:'.resume-title>.kicker,.resume-title>h2,.cert-tag,.cert-name h3,.cert-inline,.cert-definition-label,.cert-explanation>p,.cert-process>div,.cert-process>i'},
- {sec:'#awards',type:'cover',items:'.resume-title>.kicker,.resume-title>h2,.credential-group'},
+ {sec:'#awards',type:'cover',native:true,items:'.resume-title>.kicker,.resume-title>h2,.mp-row'},
  {sec:'#certifications-3',type:'reveal',fg:'#awards',items:'.resume-title>.kicker,.resume-title>h2,.cert-tag,.cert-name h3,.cert-inline,.cert-definition-label,.cert-explanation>p,.cert-process>div,.cert-process>i'},
  {sec:'.tools-section',type:'cover',items:'.resume-title>.kicker,.resume-title>h2,.tools-grid>article'}];
 const list=defs.map(d=>({...d,el:document.querySelector(d.sec),fgEl:d.fg?document.querySelector(d.fg):null,shown:null})).filter(d=>d.el);
