@@ -546,3 +546,6 @@ main .hero-revised p.cover-role.role-definitions{translate:4px 0;font-size:calc(
 #certifications-2{--section-accent:#3550d4!important}
 #education .resume-title .kicker:before,#career .resume-title .kicker:before,#certifications .resume-title .kicker:before,#certifications-2 .resume-title .kicker:before{background:var(--section-accent)!important}
 #education .resume-title h2:after,#career .resume-title h2:after,#certifications .resume-title h2:after,#certifications-2 .resume-title h2:after{background:var(--section-accent)!important}
+
+/* 경력: 영문 회사명을 회사명 쪽으로 당김(간격 절반, resume-sections.js가 값 계산) */
+#career .career-record .career-en{margin-left:var(--career-en-shift,0px)}
