@@ -907,3 +907,6 @@ section#method{padding-top:75px}
 #method .methodology-heading .kicker{font-size:8.8px;line-height:1.8;letter-spacing:.08em;margin-bottom:27px}
 #method .methodology-heading h2{font-size:32px}
 }
+
+/* 모바일 제목 노란 점 간격을 모든 영역 7px로 통일(해외 개발 사업·자격증·전문 역량 포함) */
+@media(max-width:760px){section .resume-title h2:after{margin-left:7px!important}}
