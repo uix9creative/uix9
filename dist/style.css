@@ -1003,3 +1003,16 @@ section#method{padding-top:75px}
 .tools-section .skill-list .skill-head{margin-top:26px}
 .tools-section .skill-list .skill-items{border-top:0!important;padding-top:0!important;margin-top:24px!important}
 }
+
+/* 보유 기술 v4: 키워드는 강조색 대신 진한 글자, 설명 행간 축소, 대표 도구 태그 강조, 전체 가운데 정렬 + 열 사이 옅은 세로선 */
+.tools-section .skill-key{color:#111!important}
+.tools-section .skill-list .skill-desc,.tools-section .skill-desc{line-height:1.5}
+.tools-section .skill-chips li.is-main{background:#fff0ef;border-color:#ffd6d3;color:#e0251b;font-weight:600}
+@media(min-width:761px){
+.tools-section .skill-list .skill-row{text-align:center;position:relative}
+.tools-section .skill-list .skill-icon{justify-self:center}
+.tools-section .skill-list .skill-items{text-align:center;justify-content:center}
+.tools-section .skill-list .skill-row+.skill-row:before{content:'';position:absolute;top:0;bottom:0;left:-14px;width:1px;background:#ececec}
+}
+@media(min-width:761px) and (max-width:1100px){.tools-section .skill-list .skill-row:nth-child(2n+1):before{display:none}}
+@media(min-width:761px){.tools-section .skill-list .skill-head{display:flex!important;flex-direction:column;align-self:stretch}.tools-section .skill-list .skill-key{margin-top:auto;padding-top:12px}}
