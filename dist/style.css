@@ -865,3 +865,7 @@ main .hero-revised p.cover-role.role-definitions{translate:4px 0;font-size:calc(
 
 /* 지금 단계 산출물 위 구분선: 노란색 대신 진한 회색 */
 #method .method-step.is-active dl{border-top-color:#9a9a9a}
+
+/* 지금 단계 영문 단계명: 조금 진하게 */
+#method .ms-phase{transition:color .3s,-webkit-text-fill-color .3s}
+#method .method-step.is-active .ms-phase{color:#555!important;-webkit-text-fill-color:#555}
