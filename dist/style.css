@@ -597,3 +597,21 @@ main .hero-revised p.cover-role.role-definitions{translate:4px 0;font-size:calc(
 .product-stories{--section-accent:#ffd600!important}
 .agent-scope{--section-accent:#00c853!important}
 .tools-section .resume-title .kicker:before,.tools-section .resume-title h2:after{background:var(--section-accent)!important}
+
+/* 보유 기술 A+B: 구분 아래 한 줄 설명(작은 회색), 화면 최소 높이 해제(표 높이만큼만 차지해 아래 빈 공간 제거) */
+.tools-section.immersive-panel{min-height:0!important;padding-bottom:90px}
+.tools-section .skill-row{grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);column-gap:48px;align-items:start;padding:24px 0}
+.tools-section .skill-head{display:flex;flex-direction:column;gap:4px}
+.tools-section .skill-paren{font-weight:400;color:#888}
+.tools-section .skill-desc{font-size:15px;line-height:1.5;color:#888}
+.tools-section .skill-items{color:#444}
+@media(max-width:760px){.tools-section .skill-row{grid-template-columns:1fr;row-gap:8px}}
+
+/* 보유 기술: 설명 칸 480px 고정·기술 칸 넓게, 도구 이름 중간에서 줄이 끊기지 않게 */
+.tools-section .skill-row{grid-template-columns:480px minmax(0,1fr)}
+.tools-section .skill-items .nw{white-space:nowrap}
+@media(max-width:1366px){.tools-section .skill-row{grid-template-columns:420px minmax(0,1fr);column-gap:40px}}
+@media(max-width:760px){.tools-section .skill-row{grid-template-columns:1fr}}
+.tools-section .skill-row{grid-template-columns:440px minmax(0,1fr)}
+@media(max-width:1366px){.tools-section .skill-row{grid-template-columns:400px minmax(0,1fr)}}
+@media(max-width:760px){.tools-section .skill-row{grid-template-columns:1fr}}
