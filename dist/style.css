@@ -735,3 +735,24 @@ main .hero-revised p.cover-role.role-definitions{translate:4px 0;font-size:calc(
 
 /* 성과 흐름 마지막 결과: 배경·테두리 없이 강조색 글자만, 크기는 앞 단계와 같게 */
 #overseas .ov-chain-row strong{font-size:16px;font-weight:600;color:var(--section-accent);padding:0;border:0;border-radius:0;background:none}
+
+/* AX 설계·개발 과정: 5단계를 모두 펼친 가로 카드(번호·연결선 위, 제목·설명·산출물·도구) */
+#method .method-steps{list-style:none;margin:64px 0 0;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:28px;position:relative}
+#method .method-steps:before{content:'';position:absolute;left:0;right:0;top:9px;height:1px;background:#d4d4d4}
+#method .method-step{position:relative;margin:0;padding:0}
+#method .ms-head{display:flex;align-items:center;gap:10px;height:19px;margin-bottom:26px}
+#method .ms-dot{display:block;width:9px;height:9px;border-radius:50%;background:#111;box-shadow:0 0 0 5px #f7f7f7;flex:none}
+#method .ms-num{font-size:14px;font-weight:700;color:#111;letter-spacing:.02em;background:#f7f7f7;padding-right:6px}
+#method .ms-phase{font-size:11.5px;letter-spacing:.12em;color:#999;background:#f7f7f7;padding-right:8px}
+#method .method-step h3{font-size:20px;font-weight:700;color:#111;margin:0 0 12px;letter-spacing:-.01em}
+#method .ms-desc{font-size:15px;line-height:1.65;color:#555;min-height:4.95em}
+#method .method-step dl{margin:22px 0 0;padding-top:18px;border-top:1px solid #e4e4e4;display:grid;gap:14px}
+#method .method-step dl div{margin:0}
+#method .method-step dt{font-size:12px;color:#999;margin:0 0 4px}
+#method .method-step dd{margin:0;font-size:14.5px;line-height:1.55;color:#333}
+@media(max-width:1100px){#method .method-steps{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:48px}#method .method-steps:before{display:none}}
+@media(max-width:760px){#method .method-steps{grid-template-columns:1fr;row-gap:36px;margin-top:40px}#method .ms-desc{min-height:0}}
+/* 단계 머리(점·번호·영문)는 배경으로 연결선을 가려 글자 사이로 선이 비치지 않게 */
+#method .ms-head{display:inline-flex;background:#f7f7f7;padding-right:12px}
+#method .ms-num,#method .ms-phase{padding-right:0}
+#method .ms-head{display:flex;width:max-content;height:19px;line-height:19px}
