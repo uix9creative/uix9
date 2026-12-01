@@ -632,3 +632,7 @@ main .hero-revised p.cover-role.role-definitions{translate:4px 0;font-size:calc(
 .tools-section .skill-head{padding-left:18px;padding-right:32px}
 @media(max-width:1366px){.tools-section .skill-row{grid-template-columns:52px 420px minmax(0,1fr)}.tools-section .skill-head{padding-right:28px}}
 @media(max-width:760px){.tools-section .skill-row{grid-template-columns:44px minmax(0,1fr)}.tools-section .skill-head{padding:0 0 0 14px}}
+/* 보유 기술 아이콘: 색·타일 없이 검은 선 아이콘만 */
+.tools-section .skill-icon,.tools-section .skill-icon-ux,.tools-section .skill-icon-ax,.tools-section .skill-icon-dev,.tools-section .skill-icon-pm{--c:#111;background:none!important;box-shadow:none!important;color:#111;width:52px;height:auto;place-items:start center;margin-top:0}
+.tools-section .skill-icon svg{width:30px;height:30px}
+@media(max-width:760px){.tools-section .skill-icon{width:44px}.tools-section .skill-icon svg{width:26px;height:26px}}
