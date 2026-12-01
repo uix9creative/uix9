@@ -721,3 +721,12 @@ main .hero-revised p.cover-role.role-definitions{translate:4px 0;font-size:calc(
 #overseas .cert-process>i.ov-eq{color:#d1d4dc}
 #overseas .ov-facts .ov-wide{grid-column:1/-1}
 #overseas .ov-facts{max-width:560px}
+
+/* 해외 경험: 흐름도 아래 성과 선순환 한 줄(마지막 결과 강조) */
+#overseas .ov-chain{margin-top:30px;padding-top:22px;border-top:1px solid rgba(255,255,255,.12)}
+#overseas .ov-chain-label{display:block;font-size:12.5px;letter-spacing:.06em;color:#8b8e96;margin-bottom:10px}
+#overseas .ov-chain-row{display:flex;flex-wrap:wrap;align-items:center;gap:10px 12px}
+#overseas .ov-chain-row span{font-size:16px;color:#d6d8dc;font-weight:500}
+#overseas .ov-chain-row strong{font-size:17px;font-weight:700;color:#fff;padding:5px 14px;border:1px solid var(--section-accent);border-radius:999px;background:rgba(255,122,26,.12)}
+#overseas .ov-chain-row .ov-arrow{display:flex;color:#8e94a1;width:24px;height:12px}
+#overseas .ov-chain-row .ov-arrow svg{width:24px;height:12px}
