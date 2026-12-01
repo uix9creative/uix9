@@ -17,6 +17,7 @@ function split(){
 // AX리더 위로 빛줄기가 한 번 지나갑니다. 글자 분리를 먼저 원래 글자로 되돌려(색이 같아 눈에 띄지 않음) 글자 모양대로 빛이 지나가게 합니다.
 function shine(){const em=h1&&h1.querySelector('.ax-leader');if(!em||reduced)return;if(em.querySelector('.hc'))em.textContent=em.textContent;em.classList.remove('ax-shine');void em.offsetWidth;em.classList.add('ax-shine');em.addEventListener('animationend',()=>em.classList.remove('ax-shine'),{once:true})}
 async function run(){
+ await new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r))); // 숨김 상태를 한 번 그린 뒤 배경을 서서히 표시
  add('intro-bg');
  try{await Promise.race([document.fonts?.ready,sleep(500)])}catch{}
  split();void h1.offsetWidth;await sleep(120);
