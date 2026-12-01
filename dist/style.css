@@ -536,3 +536,5 @@ main .hero-revised p.cover-role.role-definitions{translate:4px 0;font-size:calc(
 #career .career-record .career-dept,#career .career-record .career-role{color:#444!important}
 /* 주요 프로젝트: 고객사·프로젝트명·역할 글자 크기 17px로 통일 */
 .main-projects .mp-row .mp-client,.main-projects .mp-row .mp-name,.main-projects .mp-row .mp-role{font-size:17px!important}
+/* 주요 프로젝트 역할 색을 고객사와 같은 #666으로 */
+.main-projects .mp-row .mp-role{color:#666!important}
