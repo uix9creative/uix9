@@ -471,7 +471,7 @@ main .hero-revised p.cover-role.role-definitions{translate:4px 0;font-size:calc(
 .hero-revised .ax-leader:before,.hero-revised .ax-leader:after{display:none!important}
 .hero-revised .ax-dot{display:inline-block;width:.2em;height:.2em;margin-left:.1em;border-radius:50%;background:#4088ff;vertical-align:baseline}
 
-/* 첫 진입 연출(hero-intro.js, 같은 창에서 처음 한 번만). 스크립트가 실패해도 6초 뒤 모두 보이도록 안전장치를 둡니다. */
+/* 첫 진입 연출(hero-intro.js, 새로고침할 때마다). 스크립트가 실패해도 6초 뒤 모두 보이도록 안전장치를 둡니다. */
 .hero-intro .hero-revised .folio-header,.hero-intro .hero-revised .profile-neural-field,.hero-intro .hero-revised .cover-role,.hero-intro .hero-revised .hero-portrait,.hero-intro .hero-revised .identity-line{opacity:0;animation:heroIntroSafe .01s 6s forwards}
 .hero-intro .hero-revised .hero-statement{visibility:hidden;animation:heroIntroSafe .01s 6s forwards}
 .hero-intro .hero-revised .hero-portrait img{clip-path:inset(100% 0 0 0);scale:1.04;animation:heroIntroSafe .01s 6s forwards}

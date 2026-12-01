@@ -1,5 +1,5 @@
-// 첫 진입 연출(같은 창에서 처음 한 번만): 배경 → 제목 글자가 한 줄씩 흐림에서 선명하게 떠오름 → AX리더 점 → 사진 → 역할·인적 사항.
-// <head>의 짧은 스크립트가 처음 방문일 때만 html에 hero-intro 클래스를 붙여 첫 화면을 숨겨 두며, 스크립트가 실패해도 CSS가 5초 뒤 모두 보이게 합니다.
+// 첫 진입 연출(새로고침할 때마다): 배경 → 제목 글자가 한 줄씩 흐림에서 선명하게 떠오름 → AX리더 점 → 사진 → 역할·인적 사항.
+// <head>의 짧은 스크립트가 html에 hero-intro 클래스를 붙여 첫 화면을 숨겨 두며, 스크립트가 실패해도 CSS가 5초 뒤 모두 보이게 합니다.
 const root=document.documentElement;
 const h1=document.querySelector('.hero-revised .hero-statement');
 const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -17,7 +17,6 @@ function split(){
 // AX리더 위로 빛줄기가 한 번 지나갑니다. 글자 분리를 먼저 원래 글자로 되돌려(색이 같아 눈에 띄지 않음) 글자 모양대로 빛이 지나가게 합니다.
 function shine(){const em=h1&&h1.querySelector('.ax-leader');if(!em||reduced)return;if(em.querySelector('.hc'))em.textContent=em.textContent;em.classList.remove('ax-shine');void em.offsetWidth;em.classList.add('ax-shine');em.addEventListener('animationend',()=>em.classList.remove('ax-shine'),{once:true})}
 async function run(){
- try{sessionStorage.setItem('heroIntroSeen','1')}catch{}
  add('intro-bg');
  try{await Promise.race([document.fonts?.ready,sleep(500)])}catch{}
  split();void h1.offsetWidth;await sleep(120);
