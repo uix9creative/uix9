@@ -73,5 +73,13 @@ document.querySelectorAll('.mp-toggle').forEach(btn=>{const box=document.getElem
 // 맨 위로 아이콘: 첫 화면(비주얼)을 지나면 나타나고, 누르면 맨 위로 부드럽게 이동합니다.
 (()=>{const b=document.querySelector('.to-top');if(!b)return;let q=false;const u=()=>{q=false;b.classList.toggle('is-on',scrollY>innerHeight*.6)};addEventListener('scroll',()=>{if(!q){q=true;requestAnimationFrame(u)}},{passive:true});u();b.addEventListener('click',e=>{e.preventDefault();scrollTo({top:0,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});history.replaceState(null,'',location.pathname+location.search)})})();
 
-// 보유 기술: 아래 영역 설명에 마우스를 올리거나 포커스하면, 위 도구 벽에서 해당 영역 도구만 또렷하게 표시합니다.
-(()=>{const wall=document.querySelector('.tools-section .skill-wall'),legend=document.querySelector('.tools-section .skill-legend');if(!wall||!legend)return;const set=g=>{wall.classList.toggle('is-focus',!!g);legend.classList.toggle('is-focus',!!g);wall.querySelectorAll('.sw-group').forEach(e=>e.classList.toggle('is-on',e.dataset.g===g));legend.querySelectorAll('li').forEach(e=>e.classList.toggle('is-on',e.dataset.g===g))};legend.querySelectorAll('li').forEach(li=>{li.addEventListener('mouseenter',()=>set(li.dataset.g));li.addEventListener('focus',()=>set(li.dataset.g));li.addEventListener('mouseleave',()=>set(null));li.addEventListener('blur',()=>set(null))});wall.querySelectorAll('.sw-group').forEach(g=>{g.addEventListener('mouseenter',()=>set(g.dataset.g));g.addEventListener('mouseleave',()=>set(null))})})();
+// 보유 기술 도구 벽: 처음에는 전체를 보여 주고, 이후 3.5초마다 위에서부터 한 영역씩 강조합니다(마지막 다음에는 다시 전체 → 처음부터 반복).
+// 도구 줄에 마우스를 올리면 그 영역을 강조한 채 멈추고, 마우스를 내리면 그 영역부터 다시 이어서 진행합니다. 아래 영역 설명에는 효과가 없습니다.
+(()=>{const sec=document.querySelector('.tools-section'),wall=sec&&sec.querySelector('.skill-wall');if(!wall)return;const groups=[...wall.querySelectorAll('.sw-group')];const DUR=3500,reduced=matchMedia('(prefers-reduced-motion: reduce)');let cur=-1,timer=null,visible=false,hover=false;
+const show=i=>{cur=i;wall.classList.toggle('is-focus',i>=0);groups.forEach((g,k)=>g.classList.toggle('is-on',k===i))};
+const stop=()=>{clearTimeout(timer);timer=null};
+const tick=()=>{timer=setTimeout(()=>{show(cur+1<groups.length?cur+1:-1);tick()},DUR)};
+const start=()=>{stop();if(reduced.matches||!visible||hover||document.hidden)return;tick()};
+groups.forEach((g,k)=>{g.addEventListener('mouseenter',()=>{hover=true;stop();show(k)});g.addEventListener('mouseleave',()=>{hover=false;start()})});
+new IntersectionObserver(es=>{const was=visible;visible=es[0].isIntersecting;if(visible&&!was){show(-1);start()}else if(!visible){stop();show(-1)}},{threshold:.3}).observe(sec);
+document.addEventListener('visibilitychange',()=>{if(document.hidden)stop();else start()});reduced.addEventListener('change',()=>{if(reduced.matches){stop();show(-1)}else start()})})();

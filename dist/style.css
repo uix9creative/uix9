@@ -1147,3 +1147,6 @@ section#method{padding-top:75px}
 .tools-section .sw-cat{padding-top:0}
 .tools-section .skill-wall{margin-top:28px}
 .tools-section .skill-legend{margin-top:64px}
+/* 아래 영역 설명은 효과 없음(이전 마우스 오버 흐림 해제) */
+.tools-section .skill-legend.is-focus li:not(.is-on){opacity:1}
+.tools-section .skill-legend li{cursor:auto}
