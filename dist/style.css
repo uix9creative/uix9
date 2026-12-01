@@ -538,3 +538,11 @@ main .hero-revised p.cover-role.role-definitions{translate:4px 0;font-size:calc(
 .main-projects .mp-row .mp-client,.main-projects .mp-row .mp-name,.main-projects .mp-row .mp-role{font-size:17px!important}
 /* 주요 프로젝트 역할 색을 고객사와 같은 #666으로 */
 .main-projects .mp-row .mp-role{color:#666!important}
+
+/* 섹션 강조색 재지정: 학력 주황, 경력 노랑, 자격증1 초록, 자격증2 남색(어두운 배경에서도 보이도록 밝은 남색) */
+#education{--section-accent:#ff7a1a!important}
+#career{--section-accent:#ffd600!important}
+#certifications{--section-accent:#00c853!important}
+#certifications-2{--section-accent:#3550d4!important}
+#education .resume-title .kicker:before,#career .resume-title .kicker:before,#certifications .resume-title .kicker:before,#certifications-2 .resume-title .kicker:before{background:var(--section-accent)!important}
+#education .resume-title h2:after,#career .resume-title h2:after,#certifications .resume-title h2:after,#certifications-2 .resume-title h2:after{background:var(--section-accent)!important}
