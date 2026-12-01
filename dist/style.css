@@ -558,3 +558,5 @@ main .hero-revised p.cover-role.role-definitions{translate:4px 0;font-size:calc(
 
 /* 경력 9행(SK커뮤니케이션즈 인턴 추가): 행 높이는 유지하고 표 높이를 한 행만큼 늘림 */
 #career .career-record:nth-child(9){animation-range:contain 76% contain 88%}
+/* 자격증 3/3 설명 문단 색을 1·2와 같게(#b3b6bc). 기존 규칙이 1·2만 지정해 전역 p 색(#444)이 적용되던 문제 */
+#certifications-3 .cert-explanation>p{color:#b3b6bc!important}
