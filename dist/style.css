@@ -980,3 +980,15 @@ section#method{padding-top:75px}
 }
 .tools-section .skill-chips{align-items:center}
 .tools-section .skill-chips li.skill-grp{padding:0 2px 0 4px;line-height:30px}
+/* 보유 기술 카드: 아이콘 확대, 태그를 제외한 요소 가운데 정렬, 행 높이는 다섯 열이 공유(구분선 위치 정렬) */
+@media(min-width:761px){
+.tools-section .skill-list{grid-template-rows:repeat(3,auto)}
+.tools-section .skill-list .skill-row{display:grid!important;grid-row:span 3;grid-template-rows:subgrid;row-gap:0;text-align:center}
+.tools-section .skill-list .skill-icon{width:56px!important;height:56px!important;align-self:center!important;justify-self:center}
+.tools-section .skill-list .skill-icon svg{width:52px!important;height:52px!important}
+.tools-section .skill-list .skill-desc{min-height:0;margin-top:12px}
+.tools-section .skill-list .skill-head{margin-top:20px}
+.tools-section .skill-list .skill-items{align-self:start!important;text-align:left}
+}
+@media(min-width:761px) and (max-width:1100px){.tools-section .skill-list{grid-template-rows:none}.tools-section .skill-list .skill-row{grid-template-rows:auto auto 1fr}}
+@media(min-width:761px){.tools-section .skill-list .skill-row{grid-template-columns:minmax(0,1fr)!important}}
