@@ -947,3 +947,6 @@ section#method{padding-top:75px}
 /* 큰 숫자 설명 글자 크기: 위쪽 정보 값(15.5px)과 같게 */
 :is(#overseas,#certifications,#certifications-2,#certifications-3) .ov-kpi b,:is(#overseas,#certifications,#certifications-2,#certifications-3) .ov-kpi>div>span{font-size:15.5px!important}
 :is(#overseas,#certifications,#certifications-2,#certifications-3) .ov-kpi>div>span:before{height:12px;margin:0 12px}
+
+/* 임원 보고 투자 승인 성과: 어두운 배경에서 잘 보이도록 더 밝은 파란색(대비 2.85 → 5.78) */
+#certifications-2{--section-accent:#6b88ff!important}
