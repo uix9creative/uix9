@@ -13,6 +13,8 @@ if(sec&&steps.length&&panel){
  const DUR=4000,reduced=matchMedia('(prefers-reduced-motion: reduce)');let cur=0,timer=null,visible=false,hover=false;
  const title=panel.querySelector('.mpn-title'),stepEl=panel.querySelector('.mpn-step'),list=panel.querySelector('.mpn-points');
  sec.style.setProperty('--ms-dur',DUR+'ms');
+ // 노란 선은 단계 머리(점·번호·영문) 끝에서 바로 채워지기 시작하도록, 머리 폭을 단계마다 재서 넘겨줍니다.
+ const headW=()=>steps.forEach(s=>s.style.setProperty('--ms-head',Math.ceil(s.querySelector('.ms-head').getBoundingClientRect().width)+'px'));headW();addEventListener('resize',headW,{passive:true});document.fonts&&document.fonts.ready.then(headW);
  function show(i){cur=(i+steps.length)%steps.length;steps.forEach((s,k)=>{s.classList.toggle('is-active',k===cur);s.setAttribute('aria-current',k===cur?'step':'false');s.classList.remove('is-run')});void steps[cur].offsetWidth;if(timer)steps[cur].classList.add('is-run');
   panel.classList.add('is-swap');setTimeout(()=>{stepEl.textContent='STEP '+String(cur+1).padStart(2,'0');title.textContent=steps[cur].querySelector('h3').textContent;list.innerHTML=DATA[cur].map(t=>`<li>${t}</li>`).join('');panel.classList.remove('is-swap')},180)}
  function stop(){clearInterval(timer);timer=null;steps.forEach(s=>s.classList.remove('is-run'))}

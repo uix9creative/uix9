@@ -832,3 +832,10 @@ main .hero-revised p.cover-role.role-definitions{translate:4px 0;font-size:calc(
 #method .methodology-heading>p{margin:0 0 10px;white-space:nowrap}
 @media(max-width:1100px){#method .methodology-heading>p{white-space:normal}}
 @media(max-width:760px){#method .methodology-heading{display:block}#method .methodology-heading>p{margin-top:16px}}
+
+/* 단계 글자색은 원래대로(영문 회색·번호 검정), 노란 선은 머리 끝에서 바로 시작 */
+#method .ms-phase,#method .method-step.is-active .ms-phase{background:none!important;color:#999!important;-webkit-text-fill-color:#999;animation:none!important}
+#method .method-step.is-active .ms-num{color:#111}
+#method .method-step:after{left:var(--ms-head,0px)}
+@keyframes msRun{from{width:0}to{width:calc(100% + 28px - var(--ms-head,0px))}}
+@keyframes msRunLast{from{width:0}to{width:calc(100% - var(--ms-head,0px))}}
