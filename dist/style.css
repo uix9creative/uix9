@@ -1081,3 +1081,18 @@ section#method{padding-top:75px}
 @media(min-width:1101px){.tools-section .skill-list .skill-row:not(.is-feature) .skill-head{padding-right:0!important}.tools-section .skill-list .skill-row:not(.is-feature) .skill-name{display:block;padding-right:64px;min-height:52px;display:flex;align-items:center}}
 @media(min-width:1101px){.tools-section .skill-list .skill-row:not(.is-feature) .skill-name{column-gap:.3em;flex-wrap:wrap}}
 #ax-award .ov-chain-row .ov-chain-note{color:#8b8e96;font-weight:400;margin-left:-4px}
+
+/* 대표 프로젝트·AX 수행범위는 당분간 숨김(마크업 보존) */
+.product-stories[hidden],.agent-scope[hidden]{display:none!important}
+/* 푸터가 마지막 검은 화면 위로 올라오도록 */
+.resume-footer{position:relative;z-index:6}
+/* 맨 위로: 화면 오른쪽 아래 고정 아이콘. 배경과 반전(difference)되어 검은 화면에서는 흰색, 흰 화면에서는 검은색으로 보임 */
+.to-top{position:fixed;right:32px;bottom:32px;z-index:60;width:52px;height:52px;border-radius:50%;display:grid;place-items:center;color:#fff;border:1.5px solid #fff;mix-blend-mode:difference;opacity:0;pointer-events:none;transform:translateY(8px);transition:opacity .3s,transform .3s}
+.to-top svg{width:22px;height:22px}
+.to-top.is-on{opacity:1;pointer-events:auto;transform:none}
+.to-top:hover svg{transform:translateY(-2px);transition:transform .2s}
+@media(max-width:760px){.to-top{right:18px;bottom:18px;width:44px;height:44px}}
+/* 마지막 셔터 묶음(AX 프로세스 → 대상)은 뒤에 덮을 화면이 없으므로 여분 높이(110svh)를 없애 푸터가 바로 이어지게 */
+@media(min-width:761px) and (prefers-reduced-motion:no-preference){.resume-foreground>.shutter-stage:has(#ax-award){height:calc(var(--fg-height,100svh) + var(--bg-height,100svh) + var(--dwell,0px))!important}}
+/* 마지막 검은 화면(대상)은 뒤에서 덮는 화면이 없어 이동 없이 푸터로 자연스럽게 이어짐 */
+.shutter-stage>#ax-award.stage-bg{transform:none!important}
