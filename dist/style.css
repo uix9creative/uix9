@@ -500,3 +500,9 @@ main .hero-revised p.cover-role.role-definitions{translate:4px 0;font-size:calc(
 .expertise-education-stage>.education-section{animation:revIn linear both,revOut linear forwards,coverDrift linear forwards;animation-timeline:--eduStage,--eduStage,--eduStage;animation-range:contain 0px contain var(--rev,0px),contain var(--rev,0px) contain 100%,exit 0px exit 100vh}
 .shutter-stage>.stage-bg{animation:revIn linear both,revOut linear forwards,coverDrift linear forwards;animation-timeline:--stage,--stage,--stage;animation-range:contain 0px contain var(--rev,0px),contain var(--rev,0px) contain 100%,exit 0px exit 100vh}}}
 @keyframes coverDrift{from{translate:0 calc(var(--rest,0px) * -.08)}to{translate:0 calc(var(--rest,0px) * -.08 - 8vh)}}
+
+/* AX리더 빛 지나가기(hero-intro.js가 ax-shine을 잠시 붙였다 뗌). 끝 색은 원래 파랑과 같습니다.
+   앞선 background:none!important가 위치값까지 고정하므로, 등록한 사용자 속성 --shine으로 빛 위치를 움직입니다. */
+@property --shine{syntax:'<percentage>';inherits:false;initial-value:-30%}
+.hero-revised .hero-statement .ax-leader.ax-shine{background-image:linear-gradient(105deg,#4088ff calc(var(--shine) - 14%),#dce9ff var(--shine),#4088ff calc(var(--shine) + 14%))!important;background-size:100% 100%!important;-webkit-background-clip:text!important;background-clip:text!important;color:transparent!important;-webkit-text-fill-color:transparent;animation:axShine 1.5s cubic-bezier(.45,0,.25,1) both}
+@keyframes axShine{from{--shine:-30%}to{--shine:130%}}

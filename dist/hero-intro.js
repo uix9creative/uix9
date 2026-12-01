@@ -14,6 +14,8 @@ function split(){
   nodes.forEach(node=>{const frag=document.createDocumentFragment();for(const ch of node.textContent){if(/\s/.test(ch)){frag.append(ch);continue}const s=document.createElement('span');s.className='hc';s.setAttribute('aria-hidden','true');s.style.setProperty('--d',`${li*260+i*45}ms`);s.textContent=ch;frag.append(s);i++}node.replaceWith(frag)});
   const dot=line.querySelector('.ax-dot');if(dot)dot.style.setProperty('--d',`${li*260+i*45+380}ms`)});
 }
+// AX리더 위로 빛줄기가 한 번 지나갑니다. 글자 분리를 먼저 원래 글자로 되돌려(색이 같아 눈에 띄지 않음) 글자 모양대로 빛이 지나가게 합니다.
+function shine(){const em=h1&&h1.querySelector('.ax-leader');if(!em||reduced)return;if(em.querySelector('.hc'))em.textContent=em.textContent;em.classList.remove('ax-shine');void em.offsetWidth;em.classList.add('ax-shine');em.addEventListener('animationend',()=>em.classList.remove('ax-shine'),{once:true})}
 async function run(){
  try{sessionStorage.setItem('heroIntroSeen','1')}catch{}
  add('intro-bg');
@@ -22,6 +24,8 @@ async function run(){
  add('intro-text');
  await sleep(1250);add('intro-portrait');
  await sleep(850);add('intro-role');await sleep(250);add('intro-facts');
- await sleep(1300);finish();
+ await sleep(250);shine();
+ await sleep(1050);finish();
 }
 if(root.classList.contains('hero-intro')){if(reduced||!h1)finish();else run().catch(()=>{add('intro-text');finish()})}
+else if(h1&&!reduced)setTimeout(shine,700); // 재방문: 등장 연출 없이 빛만 한 번
