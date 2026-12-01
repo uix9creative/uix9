@@ -461,3 +461,7 @@ main .hero-revised p.cover-role.role-definitions{translate:4px 0;font-size:calc(
 
 /* 이전 프로젝트 보기 버튼 가운데 정렬 */
 .mp-toggle{display:flex;margin-left:auto;margin-right:auto;width:max-content}
+
+/* 비주얼 스크롤 흐림 제거(이동 시차만 유지) */
+@keyframes heroDrift{from{translate:0 0}to{translate:0 -8vh}}
+.cover.hero-revised{filter:none!important}
