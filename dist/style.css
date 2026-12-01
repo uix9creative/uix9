@@ -488,3 +488,10 @@ main .hero-revised p.cover-role.role-definitions{translate:4px 0;font-size:calc(
 .hero-revised .ax-dot{width:clamp(6px,.245em,13px);height:clamp(6px,.245em,13px);margin-left:clamp(4px,.19em,10px);vertical-align:baseline;position:relative;top:.05em}
 /* 2020년 마지막 행 다음이 .mp-older(접힘·펼침 모두)라 아래 여백이 빠지던 문제: 다른 연도와 같은 26px */
 .mp-row:has(+ .mp-older){padding-bottom:26px}
+
+/* 학력·자격증이 다음 화면에 덮이는 동안에도 비주얼 영역(heroDrift)처럼 8vh만큼 천천히 위로(덮이는 100vh 구간 = 묶음 exit 시작부터 100vh).
+   앞의 두 애니메이션 뒤에 덧붙여, 덮이기 전에는 기존 값이 그대로 유지됩니다. */
+@supports (animation-timeline: scroll()){@media(min-width:761px) and (prefers-reduced-motion:no-preference){
+.expertise-education-stage>.education-section{animation:revIn linear both,revOut linear forwards,coverDrift linear forwards;animation-timeline:--eduStage,--eduStage,--eduStage;animation-range:contain 0px contain var(--rev,0px),contain var(--rev,0px) contain 100%,exit 0px exit 100vh}
+.shutter-stage>.stage-bg{animation:revIn linear both,revOut linear forwards,coverDrift linear forwards;animation-timeline:--stage,--stage,--stage;animation-range:contain 0px contain var(--rev,0px),contain var(--rev,0px) contain 100%,exit 0px exit 100vh}}}
+@keyframes coverDrift{from{translate:0 calc(var(--rest,0px) * -.08)}to{translate:0 calc(var(--rest,0px) * -.08 - 8vh)}}
