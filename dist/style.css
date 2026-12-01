@@ -953,7 +953,4 @@ section#method{padding-top:75px}
 
 /* 수상 성과: 어두운 배경에서 더 잘 보이도록 밝은 보라(대비 5.37 → 6.71) */
 #certifications-3{--section-accent:#b384ff!important}
-/* 흰색 영역 멈춤 구간(경력과 동일): 화면보다 긴 영역은 끝부분이 화면 아래에 닿은 위치에서 멈춰 머문 뒤 걷힘 */
-@media(min-width:761px) and (prefers-reduced-motion:no-preference){
-.shutter-stage>.stage-fg-track>.stage-fg{top:min(0px,calc(100vh - var(--fg-height,100vh)))!important}
-}
+/* 흰색 영역 멈춤 구간(경력과 동일): 영역 위쪽(제목)이 화면 맨 위에 닿은 위치에서 멈춰 머문 뒤, 나머지 내용이 올라가며 다음 화면이 드러남 */
