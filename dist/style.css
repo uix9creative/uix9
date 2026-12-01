@@ -1080,3 +1080,4 @@ section#method{padding-top:75px}
 @media(min-width:1101px){.tools-section.immersive-panel{padding-bottom:64px!important}.tools-section .skill-list{margin-top:max(56px,auto)}}
 @media(min-width:1101px){.tools-section .skill-list .skill-row:not(.is-feature) .skill-head{padding-right:0!important}.tools-section .skill-list .skill-row:not(.is-feature) .skill-name{display:block;padding-right:64px;min-height:52px;display:flex;align-items:center}}
 @media(min-width:1101px){.tools-section .skill-list .skill-row:not(.is-feature) .skill-name{column-gap:.3em;flex-wrap:wrap}}
+#ax-award .ov-chain-row .ov-chain-note{color:#8b8e96;font-weight:400;margin-left:-4px}
