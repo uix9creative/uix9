@@ -1176,3 +1176,8 @@ section#method{padding-top:75px}
 .shutter-stage>.stage-bg,.expertise-education-stage>.education-section{animation:none!important;translate:none!important;transform:translate3d(0,var(--panel-shift,0px),0)!important}
 .shutter-stage>#ax-award.stage-bg{transform:none!important}
 }
+/* 덮일 때 함께 올라가던 효과도 제거: 비주얼·검은 배경 화면 모두 덮이는 동안 제자리에 고정 */
+@media(min-width:761px) and (prefers-reduced-motion:no-preference){
+.shutter-stage>.stage-bg,.expertise-education-stage>.education-section{transform:none!important}
+.cover.hero-revised{animation:none!important;translate:none!important}
+}
