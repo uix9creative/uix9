@@ -520,3 +520,7 @@ main .hero-revised p.cover-role.role-definitions{translate:4px 0;font-size:calc(
 .hero-revised .profile-neural-field{opacity:.35}
 /* 사진을 10px 위로: 하단 선 아래로 잘리던 부분이 10px 더 보여 사진이 10px 길어 보입니다(아래 끝은 선에 그대로 맞닿음) */
 @media(min-width:761px){.hero-revised .hero-portrait img{translate:0 -10px}}
+
+/* 전문 역량 부가 설명: 한 줄, 앞의 "- " 없음 */
+.expertise-item small{min-height:0}
+.expertise-item small>span:before{content:none}
