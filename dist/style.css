@@ -528,3 +528,5 @@ main .hero-revised p.cover-role.role-definitions{translate:4px 0;font-size:calc(
 /* 경력 8행(팬택 인턴 추가): 표 전체 높이(약 547px)는 유지하고 행 위아래 여백만 22px → 17px */
 @media(min-width:1101px){#career .career-record{padding:17px 0}}
 #career .career-record:nth-child(8){animation-range:contain 67% contain 79%}
+/* 경력 회사명 22px → 20px */
+#career .career-record h3{font-size:20px!important}
