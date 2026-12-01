@@ -1023,5 +1023,6 @@ section#method{padding-top:75px}
 /* 모든 화면 단위 영역에 최소 높이 100%(화면 높이) 공통 적용: 내용이 짧은 화면도 멈춤·전환이 자연스럽게 */
 @media(min-width:761px){.immersive-panel,.tools-section.immersive-panel,#method.ax-methodology,.agent-scope{min-height:100vh!important;box-sizing:border-box}}
 
-/* 흰색 영역이 덮을 때 뒤의 검은(학력 포함) 영역이 눈에 띄게 천천히 올라가도록: 이동량 8vh → 25vh (스크롤 속도의 약 25%) */
-@keyframes coverDrift{from{translate:0 calc(var(--rest,0px) * -.08)}to{translate:0 calc(var(--rest,0px) * -.08 - 25vh)}}
+/* 다음 화면이 덮을 때 뒤 화면이 천천히 올라가는 속도: 비주얼·검은 영역(학력 포함) 모두 15%로 통일(이전 8%) */
+@keyframes coverDrift{from{translate:0 calc(var(--rest,0px) * -.08)}to{translate:0 calc(var(--rest,0px) * -.08 - 15vh)}}
+@keyframes heroDrift{from{translate:0 0}to{translate:0 -15vh}}
