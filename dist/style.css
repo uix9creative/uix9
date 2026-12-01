@@ -1096,3 +1096,8 @@ section#method{padding-top:75px}
 @media(min-width:761px) and (prefers-reduced-motion:no-preference){.resume-foreground>.shutter-stage:has(#ax-award){height:calc(var(--fg-height,100svh) + var(--bg-height,100svh) + var(--dwell,0px))!important}}
 /* 마지막 검은 화면(대상)은 뒤에서 덮는 화면이 없어 이동 없이 푸터로 자연스럽게 이어짐 */
 .shutter-stage>#ax-award.stage-bg{transform:none!important}
+/* 맨 위로: 원 크기만 축소(52 → 44px), 화살표 위 가로선, 70% 투명도 */
+.to-top{width:44px;height:44px}
+.to-top.is-on{opacity:.7}
+.to-top.is-on:hover{opacity:1}
+@media(max-width:760px){.to-top{width:40px;height:40px}}
