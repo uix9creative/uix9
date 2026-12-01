@@ -10,7 +10,7 @@ if(sec&&steps.length&&panel){
   ['Figma에서 IA·서비스 플로우·화면 정책을 정의하고, 화면 디자인까지 직접 수행합니다.','업로드·데이터 진단·AI 보완·Task 분석·전환 과제 추천 화면을 화면설계서 v0.3으로 구체화합니다.','AI 보완 결과의 근거 강도·신뢰도·확인 필요 상태를 사용자가 판단할 수 있도록 화면을 설계합니다.'],
   ['HTML/JavaScript·Electron 데스크톱 앱과 Python 데이터 처리를 구현하고, AI API를 직접 연동합니다.','분석 모델과 검증 모델의 역할을 분리하고, 충돌·모순이 있는 결과는 자동 반영하지 않도록 검증 단계를 설계합니다.','PoC에서 그룹핑 평가 18.5% → 88.2% 개선과 자동 테스트 2,783건 통과를 확인합니다.'],
   ['Docker로 실행 환경을 구성하고, GitHub와 Render로 실제 서비스를 배포합니다.','배포 초기에는 Datadog으로 오류·응답 시간·사용 로그를 모니터링하고, 발견된 장애와 성능 문제를 우선 수정해 서비스를 안정화합니다.','안정화 이후에는 사용자 피드백과 운영 지표로 기능 개선 과제를 정하고, 개선 릴리스를 반복합니다.']];
- const DUR=3500,reduced=matchMedia('(prefers-reduced-motion: reduce)');let cur=0,timer=null,visible=false,hover=false;
+ const DUR=2500,reduced=matchMedia('(prefers-reduced-motion: reduce)');let cur=0,timer=null,visible=false,hover=false;
  const title=panel.querySelector('.mpn-title'),stepEl=panel.querySelector('.mpn-step'),list=panel.querySelector('.mpn-points');
  sec.style.setProperty('--ms-dur',DUR+'ms');
  // 노란 선은 단계 머리(점·번호·영문) 끝에서 바로 채워지기 시작하도록, 머리 폭을 단계마다 재서 넘겨줍니다.
