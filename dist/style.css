@@ -574,7 +574,7 @@ main .hero-revised p.cover-role.role-definitions{translate:4px 0;font-size:calc(
 
 /* 경력 인턴: 표 오른쪽 아래에 작은 글씨 한 줄(총경력 계산에는 포함하지 않음). 표 행은 인턴 추가 전 높이(78px)로 */
 @media(min-width:1101px){#career .career-record{padding:23.5px 0}}
-#career .career-intern-note{margin:14px 0 0;text-align:right;font-size:13px;line-height:1.5;color:#999!important}
+#career .career-intern-note{margin:14px 0 0;text-align:right;font-size:15px;line-height:1.5;color:#999!important}
 @supports (animation-timeline: scroll()){@media(min-width:761px) and (prefers-reduced-motion:no-preference){
 #career .career-intern-note{animation:rowIn linear both;animation-timeline:--hold;animation-range:contain 68% contain 80%}}}
 
