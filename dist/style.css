@@ -465,3 +465,8 @@ main .hero-revised p.cover-role.role-definitions{translate:4px 0;font-size:calc(
 /* 비주얼 스크롤 흐림 제거(이동 시차만 유지) */
 @keyframes heroDrift{from{translate:0 0}to{translate:0 -8vh}}
 .cover.hero-revised{filter:none!important}
+
+/* 비주얼 문구: AX리더 밑 강조선 제거, "입니다." 대신 파란 점 */
+.hero-revised .ax-leader{text-decoration:none!important;background:none!important;box-shadow:none!important}
+.hero-revised .ax-leader:before,.hero-revised .ax-leader:after{display:none!important}
+.hero-revised .ax-dot{display:inline-block;width:.2em;height:.2em;margin-left:.1em;border-radius:50%;background:#4088ff;vertical-align:baseline}
