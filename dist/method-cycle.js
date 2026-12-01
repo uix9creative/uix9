@@ -1,16 +1,16 @@
-// AX 설계·개발 과정: 01~05 단계를 4.5초마다 차례로 강조하고, 아래 상세 영역에 해당 단계의 적용 사례를 바꿔 보여줍니다(반복).
+// AX 설계·개발 과정: 01~05 단계를 4초마다 차례로 강조하고, 아래 상세 영역에 해당 단계의 적용 사례를 바꿔 보여줍니다(반복).
 // 시간 순서로 진행합니다. 단계에 마우스를 올리면 그 단계 내용으로 바뀌며 멈추고, 마우스를 빼면 그 단계부터 다시 진행합니다.
 // 화면에 보일 때만 돌고, 동작 줄이기 설정에서는 자동으로 돌지 않습니다.
 // 적용 사례 문구는 페이지 안 AIOps 사례 자료(PoC 결과 포함)에 있는 사실만 사용합니다.
 const sec=document.querySelector('#method'),steps=[...document.querySelectorAll('#method .method-step')],panel=document.querySelector('#method .method-panel');
 if(sec&&steps.length&&panel){
  const DATA=[
-  ['현업 인터뷰로 현행 업무와 불편을 파악하고, 자동화 후보와 판단 기준을 정리했습니다.','운영 Task 2,552건과 참고 문서 111개를 분석 대상으로 삼았습니다.'],
-  ['업로드·검사 → 분류·정형화 → 데이터 진단 → 매핑·보완 → 전환 진단의 5단계 처리 흐름을 정의했습니다.','문서 근거 → 운영 기준 → 대화·메일 정황 → 유사 업무 통계 순의 근거 우선순위 정책을 세웠습니다.','업무 분류체계를 1,589종에서 178종으로 정규화했습니다(PoC).'],
-  ['화면설계서 v0.3을 작성했습니다. IA와 업로드·데이터 진단·AI 보완·Task 분석·전환 과제 추천 화면을 포함합니다.','Figma에서 IA·서비스 플로우·정책·화면 디자인을 직접 수행했습니다.'],
-  ['HTML/JS·Electron 데스크톱 앱과 Python 데이터 처리를 구현하고, 분석·생성·검증 모델을 분리해 AI API를 연동했습니다.','그룹핑 평가를 18.5%에서 88.2%로 개선하고, 자동 테스트 2,783건을 통과했습니다(PoC).'],
-  ['PoC 1회 처리시간 9분 40초, LLM 사용비용 약 $0.23을 측정했습니다.','상위 10개 과제·자동화율 80%를 가정해 연간 19.4 M/M 절감 가능성을 추정했습니다.']];
- const DUR=4500,reduced=matchMedia('(prefers-reduced-motion: reduce)');let cur=0,timer=null,visible=false,hover=false;
+  ['현업 인터뷰로 현행 운영 업무의 흐름과 반복 작업, 불편 요인을 파악합니다.','운영 Task 2,552건과 참고 문서 111개를 분석 대상으로 정리하고, 자동화 후보와 판단 기준을 정의합니다.'],
+  ['업로드·검사 → 분류·정형화 → 데이터 진단 → 매핑·보완 → 전환 진단으로 이어지는 5단계 처리 흐름과 단계별 입력·출력을 정의합니다.','문서 근거 → 운영 기준 → 대화·메일 정황 → 유사 업무 통계 순으로 근거 우선순위를 두고, 근거 유형별 신뢰도 기준과 반영 조건을 설계합니다.','업무 분류체계를 1,589종에서 178종으로 정규화해 진단 기준 데이터를 정비합니다(PoC).'],
+  ['Figma에서 IA·서비스 플로우·화면 정책을 정의하고, 화면 디자인까지 직접 수행합니다.','업로드·데이터 진단·AI 보완·Task 분석·전환 과제 추천 화면을 화면설계서 v0.3으로 구체화합니다.','AI 보완 결과의 근거 강도·신뢰도·확인 필요 상태를 사용자가 판단할 수 있도록 화면을 설계합니다.'],
+  ['HTML/JavaScript·Electron 데스크톱 앱과 Python 데이터 처리를 구현하고, AI API를 직접 연동합니다.','분석 모델과 검증 모델의 역할을 분리하고, 충돌·모순이 있는 결과는 자동 반영하지 않도록 검증 단계를 설계합니다.','PoC에서 그룹핑 평가 18.5% → 88.2% 개선과 자동 테스트 2,783건 통과를 확인합니다.'],
+  ['PoC 기준 1회 처리시간(9분 40초)과 LLM 사용비용(약 $0.23)을 측정해 운영 비용을 검토합니다.','상위 10개 과제·자동화율 80%를 가정해 연간 19.4 M/M의 절감 가능성을 추정하고, 구축 공수와 비교해 우선 과제를 선정합니다.']];
+ const DUR=4000,reduced=matchMedia('(prefers-reduced-motion: reduce)');let cur=0,timer=null,visible=false,hover=false;
  const title=panel.querySelector('.mpn-title'),stepEl=panel.querySelector('.mpn-step'),list=panel.querySelector('.mpn-points');
  sec.style.setProperty('--ms-dur',DUR+'ms');
  function show(i){cur=(i+steps.length)%steps.length;steps.forEach((s,k)=>{s.classList.toggle('is-active',k===cur);s.setAttribute('aria-current',k===cur?'step':'false');s.classList.remove('is-run')});void steps[cur].offsetWidth;if(timer)steps[cur].classList.add('is-run');
@@ -18,7 +18,7 @@ if(sec&&steps.length&&panel){
  function stop(){clearInterval(timer);timer=null;steps.forEach(s=>s.classList.remove('is-run'))}
  function start(){stop();if(reduced.matches||!visible||hover)return;timer=setInterval(()=>show(cur+1),DUR);void steps[cur].offsetWidth;steps[cur].classList.add('is-run')}
   steps.forEach((s,k)=>{s.addEventListener('mouseenter',()=>{hover=true;stop();show(k)});s.addEventListener('mouseleave',()=>{hover=false;start()})});
- new IntersectionObserver(es=>{const was=visible;visible=es[0].isIntersecting;if(visible&&!was){show(0);start()}else if(!visible)stop()},{threshold:.35}).observe(sec);
+ new IntersectionObserver(es=>{const was=visible;visible=es[0].isIntersecting;if(visible&&!was){show(0);start()}else if(!visible)stop()},{threshold:.15}).observe(sec);
  document.addEventListener('visibilitychange',()=>{if(document.hidden)stop();else start()});reduced.addEventListener('change',start);
  sec.classList.add('is-cycle');show(0);
 }

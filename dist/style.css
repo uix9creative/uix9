@@ -813,3 +813,17 @@ main .hero-revised p.cover-role.role-definitions{translate:4px 0;font-size:calc(
 #method .method-step h3{background-image:linear-gradient(transparent 58%,rgba(255,214,0,.55) 58%,rgba(255,214,0,.55) 92%,transparent 92%)}
 #method .method-step.is-active h3{background-size:100% 100%}
 #method .method-step h3+.ms-desc{margin-top:12px}
+
+/* 영문 단계명(DIAGNOSE 등): 지금 단계는 연결선과 같은 시간 동안 왼쪽부터 노란색(진한 금색)으로 채워짐, 멈춘 상태에서는 전부 금색 */
+#method .ms-phase{background-image:linear-gradient(90deg,#b58f00 50%,#999 50%);background-size:200% 100%;background-position:100% 0;-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;transition:background-position .4s ease}
+#method .method-step.is-active .ms-phase{background-position:0 0}
+#method .method-step.is-active.is-run .ms-phase{animation:msText var(--ms-dur,4000ms) linear forwards}
+@keyframes msText{from{background-position:100% 0}to{background-position:0 0}}
+#method .method-step.is-active .ms-num{color:#b58f00}
+
+/* 상세 박스 글머리 점: 첫 줄 글자 세로 중심에 맞춤(16px·줄높이 1.6 → 줄 중심 0.8em) */
+#method .mpn-points li:before{top:calc(.8em - 3.5px)}
+/* 상세 박스 높이 고정(가장 긴 02 기준)으로 단계가 바뀔 때 아래 내용이 들썩이지 않게 */
+#method .method-panel{min-height:216px;align-items:center}
+@media(max-width:1280px){#method .method-panel{min-height:240px}}
+@media(max-width:760px){#method .method-panel{min-height:0}}
