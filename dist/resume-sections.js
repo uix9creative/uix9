@@ -48,9 +48,9 @@ if(stage&&expertise){const education=document.querySelector('#education');const 
  {sec:'#expertise',type:'cover',items:'.resume-title>.kicker,.resume-title>h2,.expertise-item'},
  {sec:'#education',type:'reveal',fg:'#expertise',items:'.resume-title>.kicker,.resume-title>h2,.degree-tag,.degree-school h3,.degree-inline,.degree-extra,.degree-definition-label,.degree-explanation>p,.engineering-process>div,.engineering-process>i'},
  {sec:'#career',type:'cover',slow:true,native:true,items:'.resume-title>.kicker,.resume-title>h2,.career-record'},
- {sec:'#certifications',type:'reveal',fg:'#career',items:'.resume-title>.kicker,.resume-title>h2,.cert-tag,.cert-name h3,.cert-inline,.cert-definition-label,.cert-explanation>p,.cert-process>div,.cert-process>i'},
- {sec:'#certifications-2',type:'reveal',fg:'#project-records',items:'.resume-title>.kicker,.resume-title>h2,.cert-tag,.cert-name h3,.cert-inline,.cert-definition-label,.cert-explanation>p,.cert-process>div,.cert-process>i'},
- {sec:'#certifications-3',type:'reveal',fg:'#awards',items:'.resume-title>.kicker,.resume-title>h2,.cert-tag,.cert-name h3,.cert-inline,.cert-definition-label,.cert-explanation>p,.cert-process>div,.cert-process>i'},
+ {sec:'#certifications',type:'reveal',fg:'#career',items:'.resume-title>.kicker,.resume-title>h2,.cert-tag,.cert-name h3,.cert-inline,.ov-facts>div,.ov-kpi,.cert-definition-label,.cert-explanation>p,.cert-process>div,.cert-process>i,.ov-chain'},
+ {sec:'#certifications-2',type:'reveal',fg:'#project-records',items:'.resume-title>.kicker,.resume-title>h2,.cert-tag,.cert-name h3,.cert-inline,.ov-facts>div,.ov-kpi,.cert-definition-label,.cert-explanation>p,.cert-process>div,.cert-process>i,.ov-chain'},
+ {sec:'#certifications-3',type:'reveal',fg:'#awards',items:'.resume-title>.kicker,.resume-title>h2,.cert-tag,.cert-name h3,.cert-inline,.ov-facts>div,.ov-kpi,.cert-definition-label,.cert-explanation>p,.cert-process>div,.cert-process>i,.ov-chain'},
  {sec:'#overseas',type:'reveal',fg:'.tools-section',items:'.resume-title>.kicker,.resume-title>h2,.cert-tag,.cert-name h3,.cert-inline,.ov-facts>div,.ov-kpi,.cert-definition-label,.cert-explanation>p,.cert-process>div,.cert-process>i,.ov-chain'},
  ];
 const list=defs.map(d=>({...d,el:document.querySelector(d.sec),fgEl:d.fg?document.querySelector(d.fg):null,shown:null})).filter(d=>d.el);
