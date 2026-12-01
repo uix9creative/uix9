@@ -954,3 +954,29 @@ section#method{padding-top:75px}
 /* 수상 성과: 어두운 배경에서 더 잘 보이도록 밝은 보라(대비 5.37 → 6.71) */
 #certifications-3{--section-accent:#b384ff!important}
 /* 흰색 영역 멈춤 구간(경력과 동일): 영역 위쪽(제목)이 화면 맨 위에 닿은 위치에서 멈춰 머문 뒤, 나머지 내용이 올라가며 다음 화면이 드러남 */
+
+/* 보유 기술: 세로 표 대신 가로 5열 카드(아이콘 → 이름 → 설명 → 도구 태그) */
+.tools-section .skill-chips{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px 6px}
+.tools-section .skill-chips li{font-size:14px;line-height:1;color:#333;padding:8px 11px;border:1px solid #dcdcdc;border-radius:999px;background:#fff;white-space:nowrap}
+.tools-section .skill-chips li.skill-grp{border:0;background:none;padding:8px 2px 8px 0;color:#888;font-size:13px}
+.tools-section .skill-chips li.skill-sub{background:#f1f1f1;border-color:#f1f1f1}
+@media(min-width:761px){
+.tools-section .skill-list{display:grid!important;grid-template-columns:repeat(5,minmax(0,1fr));column-gap:28px;row-gap:48px;border-top:0!important}
+.tools-section .skill-list .skill-row{display:flex!important;flex-direction:column;align-items:stretch;gap:0;padding:28px 0 0!important;margin:0!important;border:0!important;border-top:1px solid #111!important;min-height:0}
+.tools-section .skill-list .skill-icon{margin:0!important;width:38px!important;height:38px!important;align-self:flex-start!important;display:grid;place-items:center}
+.tools-section .skill-list .skill-icon svg{width:34px!important;height:34px!important}
+.tools-section .skill-list .skill-head{padding:0!important;margin-top:22px;display:block}
+.tools-section .skill-list .skill-name{display:block;font-size:20px;line-height:1.4}
+.tools-section .skill-list .skill-paren{display:block}
+.tools-section .skill-list .skill-desc{display:block;margin-top:10px;font-size:14.5px;line-height:1.6;min-height:4.8em}
+.tools-section .skill-list .skill-items{margin-top:22px!important;padding-top:22px;border-top:1px solid #e4e4e4;align-self:stretch!important}
+}
+@media(min-width:761px) and (max-width:1100px){.tools-section .skill-list{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:760px){.tools-section .skill-chips{margin-top:12px}}
+@media(min-width:761px){
+.tools-section .skill-list .skill-paren{display:inline}
+.tools-section .skill-list{border-bottom:0!important;padding-bottom:0!important}
+.tools-section .skill-list:after,.tools-section .skill-list:before{display:none!important}
+}
+.tools-section .skill-chips{align-items:center}
+.tools-section .skill-chips li.skill-grp{padding:0 2px 0 4px;line-height:30px}
