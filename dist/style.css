@@ -720,3 +720,4 @@ main .hero-revised p.cover-role.role-definitions{translate:4px 0;font-size:calc(
 #overseas .cert-process>i.ov-arrow{color:#8e94a1}
 #overseas .cert-process>i.ov-eq{color:#d1d4dc}
 #overseas .ov-facts .ov-wide{grid-column:1/-1}
+#overseas .ov-facts{max-width:560px}
