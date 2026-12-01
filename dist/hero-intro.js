@@ -1,11 +1,11 @@
-// 첫 진입 연출(새로고침할 때마다): 배경 → 제목 글자가 한 줄씩 흐림에서 선명하게 떠오름 → AX리더 점 → 사진 → 역할·인적 사항.
+// 첫 진입 연출(새로고침할 때마다): 상단 이름 → 제목 글자가 한 줄씩 흐림에서 선명하게 떠오름 → AX리더 점 → 사진 → 역할·인적 사항 → 배경 선.
 // <head>의 짧은 스크립트가 html에 hero-intro 클래스를 붙여 첫 화면을 숨겨 두며, 스크립트가 실패해도 CSS가 5초 뒤 모두 보이게 합니다.
 const root=document.documentElement;
 const h1=document.querySelector('.hero-revised .hero-statement');
 const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const sleep=ms=>new Promise(r=>setTimeout(r,ms));
 const add=c=>root.classList.add(c);
-function finish(){root.classList.remove('hero-intro','intro-bg','intro-text','intro-portrait','intro-role','intro-facts')}
+function finish(){root.classList.remove('hero-intro','intro-bg','intro-text','intro-portrait','intro-role','intro-facts','intro-bgfade')}
 // 제목 글자를 한 글자씩 감쌉니다(공백은 그대로). 화면 낭독기는 aria-label의 원문을 읽습니다.
 function split(){
  h1.setAttribute('aria-label',[...h1.children].filter(e=>e.tagName==='SPAN').map(e=>e.textContent.trim()).join(' '));
@@ -25,7 +25,8 @@ async function run(){
  await sleep(1250);add('intro-portrait');
  await sleep(850);add('intro-role');await sleep(250);add('intro-facts');
  await sleep(250);shine();
- await sleep(1050);finish();
+ await sleep(450);add('intro-bgfade'); // 모든 연출이 끝난 뒤 배경 선을 서서히
+ await sleep(2300);finish();
 }
 // 빛은 이후 6초마다 반복합니다(비주얼 영역이 화면에 보이고 탭이 활성일 때만).
 function loop(){if(!h1||reduced)return;const hero=h1.closest('.hero-revised');setInterval(()=>{if(document.hidden)return;const r=hero.getBoundingClientRect();if(r.bottom>innerHeight*.3&&r.top<innerHeight*.5)shine()},6000)}

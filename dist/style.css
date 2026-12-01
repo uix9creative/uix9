@@ -479,9 +479,10 @@ main .hero-revised p.cover-role.role-definitions{translate:4px 0;font-size:calc(
 @keyframes heroIntroPhotoSafe{to{filter:grayscale(1) blur(0) drop-shadow(-16px 15px 22px rgba(0,0,0,.35));scale:1}}
 @keyframes heroIntroSafe{to{opacity:1;visibility:visible;clip-path:inset(0 0 0 0);scale:1}}
 .hero-intro .hero-revised .folio-header{transition:opacity .9s ease}
-/* 배경 선: 첫 화면부터(스크립트 실행을 기다리지 않고) 0에서 원래 밝기(.45)까지 2.6초에 걸쳐 서서히 */
-.hero-intro .hero-revised .profile-neural-field{animation:heroBgIn 2.6s cubic-bezier(.3,0,.3,1) both}
-@keyframes heroBgIn{from{opacity:0}}
+/* 배경 선: 다른 연출이 모두 끝난 뒤(intro-bgfade) 0에서 원래 밝기(.45)까지 2.2초에 걸쳐 서서히. 스크립트가 실패해도 9초 뒤 표시 */
+.hero-intro:not(.intro-bgfade) .hero-revised .profile-neural-field{opacity:0;animation:heroBgSafe .01s 9s forwards}
+@keyframes heroBgSafe{to{opacity:.45}}
+.hero-intro .hero-revised .profile-neural-field{transition:opacity 2.2s cubic-bezier(.3,0,.3,1)}
 .hero-intro .hero-revised .cover-role,.hero-intro .hero-revised .identity-line{transition:opacity .8s ease}
 .hero-intro .hero-revised .hero-portrait{transition:opacity .8s ease-out}
 .hero-intro .hero-revised .hero-portrait img{transition:filter 1.7s cubic-bezier(.35,0,.25,1),scale 1.9s cubic-bezier(.35,0,.25,1)}
