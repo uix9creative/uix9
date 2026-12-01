@@ -1129,3 +1129,16 @@ section#method{padding-top:75px}
 @media(max-width:760px){.tools-section .sw-group{grid-template-columns:1fr}.tools-section .sw-cat{margin-bottom:2px}}
 .tools-section .skill-wall{font-size:clamp(24px,2.3vw,36px)}
 .tools-section .sw-tool{margin-right:.2em}
+/* 도구 벽 v6.1: 영역 이름을 오른쪽 글자 윗선에 맞춤, 글자 크기 소폭 확대, 위·아래 간격 축소 */
+.tools-section .skill-wall{margin-top:44px;font-size:clamp(25px,2.45vw,38px)}
+.tools-section .sw-group{align-items:start}
+.tools-section .sw-cat{font-size:15.5px;line-height:1.2;padding-top:.62em}
+.tools-section .skill-legend{margin-top:56px;padding-top:0}
+.tools-section .skill-wall{margin-top:12px;font-size:clamp(24px,2.36vw,37px)}
+.tools-section .skill-legend{margin-top:48px}
+.tools-section .sw-group{grid-template-columns:136px minmax(0,1fr)}
+.tools-section .sw-tool{margin-right:.16em}
+@media(max-width:760px){.tools-section .sw-group{grid-template-columns:1fr}}
+.tools-section .sw-group{grid-template-columns:164px minmax(0,1fr)}
+.tools-section .skill-wall{font-size:clamp(24px,2.32vw,37px);letter-spacing:-.03em}
+@media(max-width:760px){.tools-section .sw-group{grid-template-columns:1fr}}
