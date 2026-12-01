@@ -560,3 +560,10 @@ main .hero-revised p.cover-role.role-definitions{translate:4px 0;font-size:calc(
 #career .career-record:nth-child(9){animation-range:contain 76% contain 88%}
 /* 자격증 3/3 설명 문단 색을 1·2와 같게(#b3b6bc). 기존 규칙이 1·2만 지정해 전역 p 색(#444)이 적용되던 문제 */
 #certifications-3 .cert-explanation>p{color:#b3b6bc!important}
+
+/* 주요 프로젝트·수상/강의/교육: 행이 화면 아래에서 조금 더 올라온 뒤 천천히(약 화면 1/4 스크롤 동안) 떠오르도록 범위를 넓힘
+   → 스크롤에 따라 위 행부터 차례로 나타나 경력처럼 순차 등장으로 보입니다. */
+@supports (animation-timeline: view()){@media(min-width:761px) and (prefers-reduced-motion:no-preference){
+#project-records .mp-row,#awards .mp-row{animation:rowIn linear both;animation-timeline:view();animation-range:entry 30% cover 30%}
+#project-records .resume-title>*,#awards .resume-title>*{animation:rowIn linear both;animation-timeline:view();animation-range:entry 40% cover 32%}
+#project-records .mp-toggle,#awards .mp-toggle{animation:rowIn linear both;animation-timeline:view();animation-range:entry 30% cover 30%}}}
