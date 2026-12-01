@@ -1225,3 +1225,8 @@ section#project-records.sec-clamp,section#awards.sec-clamp,section#career.sec-cl
 .is-open>.sec-less{display:flex;align-items:center;gap:6px;margin:56px auto 0;padding:8px 4px;border:0;background:none;color:#111;font:600 16px/1 'Pretendard Variable',Pretendard,sans-serif;cursor:pointer}
 .is-open>.sec-less:hover{text-decoration:underline;text-underline-offset:5px}
 .sec-less svg{width:16px;height:16px}
+/* 접기 아래 여백 축소, 더보기 버튼·그라데이션 시작 위치를 24px 아래로 */
+section.is-open{padding-bottom:56px!important}
+.sec-clamp>.sec-more{bottom:72px}
+.sec-clamp:after{height:356px}
+section#awards.immersive-panel.is-open,section#project-records.immersive-panel.is-open,section.immersive-panel.is-open{padding-bottom:56px!important}
