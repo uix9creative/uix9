@@ -7,7 +7,7 @@
 // 첫 화면이 보일 때만 움직이고, 동작 줄이기 설정에서는 정적인 격자만 그립니다.
 const host=document.querySelector('.hero-profile'),canvas=document.querySelector('.hero-dot-grid');
 if(host&&canvas){const ctx=canvas.getContext('2d');const reduced=matchMedia('(prefers-reduced-motion: reduce)');
- const GAP=16,BASE=.05,PEAK=.45,R=290,PUSH=40,PUSH_A=30,RIP=380,ANCHOR=false,LETTER=.3,K=.11,DAMP=.8,AGENTS=4,STEP_MS=150;
+ const GAP=16,BASE=.05,PEAK=.45,R=290,PUSH=40,PUSH_A=30,RIP=380,ANCHOR=false,LETTER=.46,K=.11,DAMP=.8,AGENTS=4,STEP_MS=150;
  let w=0,h=0,cols=0,rows=0,ox=0,oy=0,mx=-9999,my=-9999,active=false,raf=0,visible=true,dots=[],heat=new Float32Array(0),agents=[],ripples=[],nextRipple=0,last=0;
  const idx=(i,j)=>j*cols+i;
  const portraitAnchor=()=>{const pt=host.querySelector('.hero-portrait img');if(!pt||!pt.naturalWidth)return null;const c=canvas.getBoundingClientRect(),r=pt.getBoundingClientRect(),sc=Math.min(r.width/pt.naturalWidth,r.height/pt.naturalHeight),iw=pt.naturalWidth*sc,ih=pt.naturalHeight*sc;return {x:r.left-c.left+r.width/2,y:r.top-c.top+r.height-ih*.62,r:Math.max(iw,ih*.55)*.95}};
@@ -15,15 +15,15 @@ if(host&&canvas){const ctx=canvas.getContext('2d');const reduced=matchMedia('(pr
   agents=Array.from({length:AGENTS},()=>({i:Math.floor(Math.random()*cols),j:Math.floor(Math.random()*rows),di:Math.random()<.5?1:-1,dj:0,t:Math.random()*STEP_MS}))};
  // 사진 왼쪽 빈 공간에서 인물과 겹치도록 큰 "AX" 글자를 점으로 표현(글자 안의 점만 조금 더 밝게). 인물에 가려진 부분은 사진 뒤에 있는 것처럼 보입니다.
  const markLetters=()=>{const pt=host.querySelector('.hero-portrait img');for(const d of dots)d.l=0;if(!pt||!pt.naturalWidth||!w)return;const c=canvas.getBoundingClientRect(),r=pt.getBoundingClientRect(),sc=Math.min(r.width/pt.naturalWidth,r.height/pt.naturalHeight),ih=pt.naturalHeight*sc;
-  const size=Math.round(Math.min(340,ih*.5)),cx=r.left-c.left+r.width/2,cy=r.top-c.top+r.height-ih*.55;const off=document.createElement('canvas');off.width=Math.ceil(w);off.height=Math.ceil(h);const o=off.getContext('2d');
-  o.font=`800 ${size}px 'Pretendard Variable',Pretendard,sans-serif`;o.textBaseline='middle';o.textAlign='right';o.fillStyle='#fff';o.fillText('AX',cx+size*.12,cy);const img=o.getImageData(0,0,off.width,off.height).data;
+  const size=Math.round(Math.min(340,ih*.5)),cx=r.left-c.left+r.width/2,cy=r.top-c.top+r.height-ih*.62;const off=document.createElement('canvas');off.width=Math.ceil(w);off.height=Math.ceil(h);const o=off.getContext('2d');
+  o.font=`800 ${size}px 'Pretendard Variable',Pretendard,sans-serif`;o.textBaseline='middle';o.textAlign='right';o.fillStyle='#fff';o.fillText('AX',cx-size*.06,cy);const img=o.getImageData(0,0,off.width,off.height).data;
   for(const d of dots){const x=Math.round(d.x),y=Math.round(d.y);if(x>=0&&y>=0&&x<off.width&&y<off.height)d.l=img[(y*off.width+x)*4+3]>128?1:0}};
  const DIRS=[[1,0],[-1,0],[0,1],[0,-1]];
  const moveAgent=a=>{if(Math.random()<.28){const turn=DIRS.filter(d=>d[0]!==-a.di||d[1]!==-a.dj);[a.di,a.dj]=turn[Math.floor(Math.random()*turn.length)]}
   a.i+=a.di;a.j+=a.dj;if(a.i<0||a.i>=cols){a.di*=-1;a.i=Math.max(0,Math.min(cols-1,a.i))}if(a.j<0||a.j>=rows){a.dj*=-1;a.j=Math.max(0,Math.min(rows-1,a.j))}heat[idx(a.i,a.j)]=1};
  const mask=()=>{const pt=host.querySelector('.hero-portrait img');if(!pt||!pt.complete||!pt.naturalWidth)return;const c=canvas.getBoundingClientRect(),r=pt.getBoundingClientRect(),sc=Math.min(r.width/pt.naturalWidth,r.height/pt.naturalHeight),iw=pt.naturalWidth*sc,ih=pt.naturalHeight*sc;ctx.save();ctx.globalCompositeOperation='destination-out';ctx.drawImage(pt,r.left-c.left+(r.width-iw)/2,r.top-c.top+r.height-ih,iw,ih);ctx.restore()};
  const draw=()=>{ctx.clearRect(0,0,w,h);for(let n=0;n<dots.length;n++){const d=dots[n],m=Math.min(1,Math.hypot(d.dx,d.dy)/PUSH),q=heat[n];
-   const a=BASE+LETTER*d.l+(PEAK-BASE)*m+.5*q,r=.8+.4*d.l+1.1*m+.9*q;
+   const a=BASE+LETTER*d.l+(PEAK-BASE)*m+.5*q,r=.8+.6*d.l+1.1*m+.9*q;
    const cr=Math.round(255-115*q),cg=Math.round(255-75*q);ctx.fillStyle=`rgba(${cr},${cg},255,${Math.min(1,a).toFixed(3)})`;ctx.beginPath();ctx.arc(d.x+d.dx,d.y+d.dy,r,0,6.2832);ctx.fill()}mask()};
  const frame=now=>{raf=0;const dt=Math.min(64,now-(last||now));last=now;
   if(!reduced.matches){
