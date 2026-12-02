@@ -1614,3 +1614,13 @@ section#awards .mp-row .mp-paren{font-size:18px!important}
 /* 안내 문구: 아이콘은 영역 색으로 채운 원 + 흰 느낌표. 위치는 표 맨 윗줄 위 16px(제목 블록 아래로 26px = 제목→표 간격 42 − 16) */
 #project-records .resume-title>.mp-hint{bottom:-26px!important}
 #project-records .resume-title>.mp-hint svg{width:16px;height:16px;color:var(--section-accent)}
+/* 안내 문구 물결 강조(project-hint.js): 아이콘이 먼저 살짝 커졌다 돌아오고, 글자가 왼쪽부터 차례로 3px 튀어 오르며 영역 색으로 물들었다 돌아옴 */
+#project-records .mp-hint .mh-c{display:inline-block;white-space:pre}
+#project-records .mp-hint.is-wave svg{animation:mhIcon .5s cubic-bezier(.3,1.6,.5,1)}
+#project-records .mp-hint.is-wave .mh-c{animation:mhChar .42s ease-in-out calc(var(--i) * var(--mh-step,32ms)) both}
+@keyframes mhIcon{40%{transform:scale(1.25)}}
+@keyframes mhChar{45%{transform:translateY(-3px);color:var(--section-accent)}}
+/* 물결이 끝나면 상세가 있는 행의 화살표가 오른쪽으로 두 번 툭툭 */
+#project-records .mp-row.has-page.is-nudge:after{animation:mhNudge .7s ease-in-out}
+@keyframes mhNudge{25%{transform:translateX(5px)}50%{transform:translateX(0)}75%{transform:translateX(5px)}}
+@media(prefers-reduced-motion:reduce){#project-records .mp-hint *,#project-records .mp-row.has-page:after{animation:none!important}}
