@@ -1234,3 +1234,17 @@ section#awards.immersive-panel.is-open,section#project-records.immersive-panel.i
 .tools-section .sw-group{grid-template-columns:184px minmax(0,1fr)}
 @media(max-width:760px){.tools-section .sw-group{grid-template-columns:1fr}}
 @media(min-width:761px) and (max-width:1400px){.tools-section .skill-wall{font-size:2.18vw}}
+
+/* AX 프로세스 진행 표시 강화(B안): 지금 단계 칸을 흰 카드로 띄우고(레이아웃 변화 없이 그림자 확장으로 표시), 나머지 단계 내용은 흐리게, 진행선 4px */
+#method .method-step{border-radius:4px;transition:background-color .35s ease,box-shadow .35s ease}
+#method .method-step.is-active{background:#fff;box-shadow:0 0 0 18px #fff,0 0 0 19px #e6e6e6,0 18px 40px 18px rgba(0,0,0,.05)}
+#method .method-step.is-active .ms-dot{box-shadow:0 0 0 4px #fff,0 0 0 6px #ffd600}
+#method .method-step>h3,#method .method-step>.ms-desc,#method .method-step>dl{transition:opacity .35s ease}
+#method.is-cycle .method-step:not(.is-active)>h3,#method.is-cycle .method-step:not(.is-active)>.ms-desc,#method.is-cycle .method-step:not(.is-active)>dl{opacity:.45}
+#method .method-step:after{height:4px;margin-top:-1.5px}
+/* 단계 설명 아래 사용 도구(라벨 없이 옅은 회색) */
+#method .ms-desc .ms-tools{display:block;margin-top:10px;font-size:13.5px;line-height:1.5;color:#a3a3a3;font-weight:400}
+#method .method-step.is-active .ms-desc .ms-tools{color:#8a8a8a}
+section#method.is-cycle .method-step:not(.is-active)>h3,section#method.is-cycle .method-step:not(.is-active)>.ms-desc,section#method.is-cycle .method-step:not(.is-active)>dl{opacity:.5!important}
+#method .method-step.is-active .ms-head{background:#fff}
+#method .ms-head{transition:background-color .35s ease}
