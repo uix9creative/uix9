@@ -1463,3 +1463,5 @@ section#career.sec-clamp:after{height:260px}
 .hero-revised .hero-dot-grid{opacity:1}
 /* 첫 화면 첫 줄 "18년 UX 경험으로," 색을 조금 어둡게(흰색 → 연회색) */
 .hero-revised .hero-statement .intro-light,.hero-revised .hero-statement .intro-light *{color:#b4b7bd!important}
+/* AX 경진대회 대상: 건배 장면 유리잔이 밝아 막을 더 어둡게(왼쪽 0.9 → 0.94, 오른쪽 0.5 → 0.72) */
+#ax-award .cert-film-shade{background:linear-gradient(90deg,rgba(10,11,14,.94),rgba(10,11,14,.72))!important}
