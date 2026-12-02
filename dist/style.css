@@ -1292,3 +1292,6 @@ section#method.is-cycle .method-step:not(.is-active)>h3,section#method.is-cycle 
 /* 메뉴 2단: 성과(검은 화면) 항목은 들여쓰기 */
 .dot-nav li.is-sub a{padding-left:9px}
 .dot-nav-mark{transition:width .22s cubic-bezier(.2,.7,.2,1),height .22s cubic-bezier(.2,.7,.2,1),top .3s ease,left .3s ease,background-color .3s ease}
+/* 지금 화면 색 막대: 위아래로 미끄러지지 않고 제자리에서 그려지고 지워짐 */
+.dot-nav-mark{transition:width .32s cubic-bezier(.3,.7,.2,1),height .22s ease,background-color .2s ease}
+.dot-nav-mark.is-ghost{transition:width .3s cubic-bezier(.5,0,.75,0)}
