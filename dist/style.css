@@ -1448,3 +1448,5 @@ section#career.sec-clamp:after{height:260px}
 #project-records .main-projects>.mp-row:first-child::before,#awards .main-projects>.mp-row:first-child::before{background:#111!important}
 /* 경력 기간: 숫자 폭 고정(tabular-nums) 해제 */
 #career .career-record time,#career .career-record time *{font-variant-numeric:normal!important}
+/* 내용은 화면에 다 들어가지만 아래 여백 때문에 화면보다 길어진 화면: 높이를 화면(100%)에 맞춤 */
+@media(min-width:761px) and (prefers-reduced-motion:no-preference){section.sec-fit{height:100svh!important;min-height:0!important;max-height:100svh!important;overflow:hidden!important}}
