@@ -1311,3 +1311,5 @@ section#method.is-cycle .method-step:not(.is-active)>h3,section#method.is-cycle 
 #career .resume-title>.kicker,#career .resume-title>h2,#career .career-record,#career .career-intern-note{animation:none!important}
 /* 수상·자격·강의·교육: 자격증 아이콘을 수상 트로피와 같은 노란색(#f5b800)으로 */
 #awards .mp-row.is-cert .mp-name:before{background:#f5b800!important}
+/* 강조 숫자 옆 보조 단어(예: 37% 증가): 단위와 같은 크기, 흰색 */
+.ov-kpi strong .kpi-word{font-size:.5em;font-style:normal;color:#fff;margin-left:8px}
