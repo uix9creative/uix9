@@ -1378,5 +1378,5 @@ section#method.is-cycle .method-step:not(.is-active)>h3,section#method.is-cycle 
 #certifications .lead-title .lead-steps{margin-top:34px;gap:10px!important}
 #certifications .lead-title{margin-bottom:24px!important}
 /* 리더십 사례 번호: 사례 제목 앞(01.) · 다음 사례 버튼(02.)에 녹색 번호 */
-#certifications .cert-name h3 .lead-no{color:var(--section-accent,#00c853);font-weight:600;margin-right:10px}
+#certifications .cert-name h3 .lead-no{color:#fff;font-weight:600;margin-right:10px}
 #certifications .lead-next .lead-no{font-style:normal;font-size:13px;font-weight:600;color:var(--section-accent,#00c853);margin-right:-2px}
