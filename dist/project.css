@@ -1,22 +1,26 @@
 /* 상세 프로젝트 페이지 공통 스타일 — docs/DESIGN_GUIDE.md 7장(상세 페이지) 기준
    색: 목록 영역(주요 프로젝트)의 영역 색 --c-5(파랑)를 --section-accent로 사용
-   글자: 단계(12·13·14·15·16·17·20·22·30·48·84px)만 사용, 최소 12px
+   글자: 단계(12·13·14·15·16·17·20·22·30·42·48px)만 사용, 최소 12px
    배치: 본문과 같은 좌우 여백(화면 폭의 5%, 내용 최대 1500px 가운데 정렬), 왼쪽 제목 열 300px + 오른쪽 내용 */
 :root{--c-main:#4088ff;--c-1:#ff2d20;--c-2:#ff7a1a;--c-3:#ffde00;--c-4:#00c853;--c-5:#0057ff;--c-6:#6b88ff;--c-7:#8a2be2;--c-8:#b384ff;
 --paper:#f7f7f7;--ink:#111;--body:#333;--muted:#727272;--line:#dedede;--dark:#101113;--gutter:5%}
 /* 본문과 같은 좌우 여백: 1700px 미만은 화면 폭의 5%, 이상은 내용 폭 1500px 가운데 정렬 */
 @media(min-width:1700px){:root{--gutter:max(5%,calc((100vw - 1500px) / 2))}}
 *{box-sizing:border-box}
-html{scroll-behavior:smooth;scroll-padding-top:88px}
+html{scroll-padding-top:88px}
 body{margin:0;background:var(--paper);color:var(--ink);font:400 16px/1.75 'Pretendard Variable',Pretendard,system-ui,sans-serif;word-break:keep-all;-webkit-font-smoothing:antialiased}
 a{color:inherit;text-decoration:none}
 img{display:block;max-width:100%}
 .pj{--section-accent:var(--c-5)}
 
 /* 상단 막대 */
-.pj-bar{position:sticky;top:0;z-index:20;display:flex;align-items:center;justify-content:space-between;height:64px;padding:0 var(--gutter);background:rgba(247,247,247,.92);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid transparent;transition:border-color .2s}
-.pj-bar.is-scrolled{border-bottom-color:var(--line)}
-.pj-brand{font-size:14px;font-weight:600;color:var(--ink)}
+.pj-bar{position:sticky;top:0;z-index:20;display:flex;align-items:center;justify-content:space-between;height:64px;padding:0 var(--gutter);background:rgba(247,247,247,.86);backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px)}
+/* 왼쪽 문구: 처음엔 '프로젝트 상세', 제목이 위로 지나가면 프로젝트 제목으로 바뀜(겹쳐 두고 투명도로 전환) */
+.pj-brand{position:relative;display:grid;font-size:15px;font-weight:600;color:var(--ink)}
+.pj-brand>span{grid-area:1/1;transition:opacity .25s ease,translate .25s ease}
+.pj-brand .pj-brand-title{opacity:0;translate:0 6px}
+.pj-bar.is-titled .pj-brand-label{opacity:0;translate:0 -6px}
+.pj-bar.is-titled .pj-brand-title{opacity:1;translate:0 0}
 .pj-back{display:inline-flex;align-items:center;gap:8px;font-size:14px;font-weight:500;color:var(--body)}
 .pj-back:hover{color:var(--ink);text-decoration:underline;text-underline-offset:4px}
 .pj-back svg{width:16px;height:16px}
@@ -31,14 +35,14 @@ img{display:block;max-width:100%}
 .pj-lead{max-width:860px;margin:20px 0 0;font-size:20px;line-height:1.65;color:var(--body);letter-spacing:-.02em}
 .pj-meta{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0 28px;margin:56px 0 0;padding:0;border-top:1px solid var(--ink)}
 .pj-meta div{padding:18px 0 0}
-.pj-meta dt{font-size:13px;color:var(--muted)}
-.pj-meta dd{margin:4px 0 0;font-size:17px;font-weight:600;line-height:1.5}
+.pj-meta dt{font-size:15px;color:var(--muted)}
+.pj-meta dd{margin:6px 0 0;font-size:17px;font-weight:600;line-height:1.5}
 
 /* 핵심 수치 */
 .pj-kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0 28px;margin:72px var(--gutter) 0;padding:40px 0 44px;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
-.pj-kpi strong{display:block;font-size:84px;font-weight:700;line-height:1;letter-spacing:-.05em;white-space:nowrap}
-.pj-kpi strong small{margin-left:4px;font-size:42px;font-weight:700;color:var(--section-accent);letter-spacing:-.03em}
-.pj-kpi b{display:block;margin-top:18px;font-size:17px;font-weight:600}
+.pj-kpi strong{display:block;font-size:42px;font-weight:700;line-height:1.1;letter-spacing:-.04em;white-space:nowrap}
+.pj-kpi strong small{margin-left:3px;font-size:20px;font-weight:700;color:var(--section-accent);letter-spacing:-.03em}
+.pj-kpi b{display:block;margin-top:14px;font-size:17px;font-weight:600}
 .pj-kpi span{display:block;margin-top:2px;font-size:14px;color:var(--muted)}
 
 /* 본문 구역: 왼쪽 제목 열 + 오른쪽 내용 */
@@ -115,8 +119,8 @@ img{display:block;max-width:100%}
 .pj-award small{display:block;font-size:13px;color:#8b8e96}
 .pj-award b{display:block;margin-top:6px;font-size:22px;font-weight:600;letter-spacing:-.03em}
 .pj-award p{margin:8px 0 0;font-size:15px;line-height:1.7;color:#c3c6cc}
-.pj-award strong{font-size:84px;font-weight:700;line-height:1;letter-spacing:-.05em}
-.pj-award strong small{display:inline;margin-left:4px;font-size:42px;color:var(--c-main)}
+.pj-award strong{font-size:42px;font-weight:700;line-height:1;letter-spacing:-.04em}
+.pj-award strong small{display:inline;margin-left:3px;font-size:20px;color:var(--c-main)}
 .pj-after{margin:24px 0 0;font-size:15px;color:var(--body)}
 .pj-after b{color:var(--section-accent);font-weight:600}
 
@@ -137,8 +141,8 @@ img{display:block;max-width:100%}
 .js .rv.on{opacity:1;translate:0 0}}
 
 /* 반응형: 깨지지 않을 정도만(세부 조정은 전체 작업 후) */
-@media(max-width:1100px){.pj-sec{grid-template-columns:1fr;gap:24px 0}.pj-sec-head{position:static}.pj-flow{grid-template-columns:repeat(2,minmax(0,1fr))}.pj-flow>li:after{display:none}.pj-kpis,.pj-meta{grid-template-columns:repeat(2,minmax(0,1fr));gap:28px}.pj-kpi strong{font-size:48px}.pj-kpi strong small{font-size:30px}}
-@media(max-width:760px){:root{--gutter:20px}.pj-title{font-size:30px}.pj-lead{font-size:17px}.pj-flow,.pj-issues,.pj-checks,.pj-gal,.pj-gal.is-3,.pj-results{grid-template-columns:1fr}.pj-steps li{grid-template-columns:40px minmax(0,1fr)}.pj-steps li p{grid-column:2}.pj-award{grid-template-columns:1fr}.pj-award strong{font-size:48px}.pj-results li+li{padding-top:20px}}
+@media(max-width:1100px){.pj-sec{grid-template-columns:1fr;gap:24px 0}.pj-sec-head{position:static}.pj-flow{grid-template-columns:repeat(2,minmax(0,1fr))}.pj-flow>li:after{display:none}.pj-kpis,.pj-meta{grid-template-columns:repeat(2,minmax(0,1fr));gap:28px}}
+@media(max-width:760px){:root{--gutter:20px}.pj-title{font-size:30px}.pj-lead{font-size:17px}.pj-flow,.pj-issues,.pj-checks,.pj-gal,.pj-gal.is-3,.pj-results{grid-template-columns:1fr}.pj-steps li{grid-template-columns:40px minmax(0,1fr)}.pj-steps li p{grid-column:2}.pj-award{grid-template-columns:1fr}.pj-results li+li{padding-top:20px}}
 .pj-gal-label-2{margin-top:56px}
 /* 팝업 안에서 열렸을 때: 상단 막대 오른쪽은 '닫기' */
 .is-embed .pj-back{flex-direction:row;font-weight:600;color:var(--ink)}
