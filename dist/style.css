@@ -1640,3 +1640,5 @@ section#career .career-records>.career-record:first-child{padding-top:25px!impor
 /* 기술 스택 아래 설명: 제목 17 → 18px, 설명 행간 1.6 → 1.45, 색 #444 → #727272(보조 글자) */
 section#tech-stack .skill-legend .skill-name,section#tech-stack .skill-legend .skill-name *{font-size:18px!important}
 section#tech-stack .skill-legend .skill-desc{line-height:1.45!important;color:#727272!important}
+/* 기술 스택 도구명: 칸 너비에 꽉 차도록 fit-type.js가 계산한 크기(--sw-fs) 사용(1101px 이상) */
+@media(min-width:1101px){section#tech-stack .sw-tool{font-size:var(--sw-fs,34px)!important}}
