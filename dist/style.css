@@ -1418,3 +1418,7 @@ section.is-open .mp-row,section.is-open .mp-toggle,section.is-open .resume-title
 /* 경력: 행 높이 75 → 69px, 인턴 경력 위 여백 56 → 40px. 접힌 상태에서도 "인턴 경력" 소제목이 그라데이션 사이로 살짝 보이게 */
 #career .career-record{padding-top:18.5px!important;padding-bottom:18.5px!important}
 #career .career-intern{margin-top:40px}
+/* 경력: 행 높이 69 → 63px (접힌 상태에서 "인턴 경력"이 더 위로 올라와 보이게) */
+#career .career-record{padding-top:15.5px!important;padding-bottom:15.5px!important}
+/* 경력 접힘: 그라데이션을 260px로 줄여, 브라우저 높이가 낮아도(예: 820px) "인턴 경력"이 살짝 보이게 */
+section#career.sec-clamp:after{height:260px}
