@@ -1,0 +1,16 @@
+// 상세 프로젝트 페이지 공통 동작
+// 1) 등장 효과: .rv 요소가 화면 88% 지점까지 올라오면 아래 40px에서 떠오릅니다. 같은 순간에 들어온 요소는 75ms 간격으로 차례로 재생합니다(본문 페이지와 같은 값).
+// 2) 상단 막대: 스크롤하면 아래 구분선을 보여 줍니다.
+// 3) 화면 확대: 갤러리 이미지를 누르면 원본 크기로 크게 보여 주고, Esc·바깥 클릭·닫기 버튼으로 닫습니다.
+(()=>{const root=document.documentElement;root.classList.add('js');
+ const reduced=matchMedia('(prefers-reduced-motion: reduce)'),wide=matchMedia('(min-width: 761px)');
+ const els=[...document.querySelectorAll('.rv')];let next=0;
+ const show=list=>{const now=performance.now();if(next<now)next=now;list.forEach(e=>{const d=Math.min(next-now,900);e.style.setProperty('--rv-d',Math.round(d)+'ms');e.classList.add('on');next=now+d+75})};
+ if(reduced.matches||!wide.matches||!('IntersectionObserver'in window)){els.forEach(e=>e.classList.add('on'))}
+ else{const io=new IntersectionObserver(es=>{const hit=es.filter(x=>x.isIntersecting).map(x=>x.target).sort((a,b)=>a.getBoundingClientRect().top-b.getBoundingClientRect().top);hit.forEach(e=>io.unobserve(e));if(hit.length)show(hit)},{rootMargin:'0px 0px -12% 0px'});els.forEach(e=>io.observe(e))}
+ const bar=document.querySelector('.pj-bar');const onScroll=()=>bar&&bar.classList.toggle('is-scrolled',scrollY>8);addEventListener('scroll',onScroll,{passive:true});onScroll();
+ const dlg=document.querySelector('.pj-zoom');if(dlg){const img=dlg.querySelector('img');let from=null;
+  document.querySelectorAll('.pj-shot button').forEach(b=>b.addEventListener('click',()=>{const i=b.querySelector('img');img.src=i.currentSrc||i.src;img.alt=i.alt;from=b;dlg.showModal()}));
+  dlg.addEventListener('click',e=>{if(e.target===dlg||e.target.closest('.pj-zoom-close'))dlg.close()});
+  dlg.addEventListener('close',()=>{img.removeAttribute('src');from&&from.focus()})}
+})();

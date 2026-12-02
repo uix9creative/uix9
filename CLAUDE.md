@@ -46,4 +46,4 @@ python3 scripts/check_static.py
 node scripts/check_design.js   # 로컬 서버(4173) 실행 상태에서
 ```
 
-미사용 JS·이미지·영상은 2026-11-30에 정리했습니다(git 이력으로 복원 가능). `aiops.html`·`incident.html`은 예전 링크용 이동 페이지라 유지합니다. `style.css`에는 삭제된 파일과 관련된 이전 셀렉터(예: `.education-cad`)가 남아 있으며, 8항에 따라 화면 검증 후 정리합니다. `docs/CHANGE_HISTORY_LEGACY.md`는 과거 기록이며 현재 사양이 아닙니다.
+미사용 JS·이미지·영상은 2026-11-30에 정리했습니다(git 이력으로 복원 가능). `aiops.html`은 상세 페이지 `project-aiops.html`로, `incident.html`은 본문으로 이동하는 예전 링크용 페이지라 유지합니다. 상세 프로젝트 페이지는 `project-*.html`(공통 `project.css`·`project.js`)이며 `docs/DESIGN_GUIDE.md` 7장을 따릅니다. `style.css`에는 삭제된 파일과 관련된 이전 셀렉터(예: `.education-cad`)가 남아 있으며, 8항에 따라 화면 검증 후 정리합니다. `docs/CHANGE_HISTORY_LEGACY.md`는 과거 기록이며 현재 사양이 아닙니다.

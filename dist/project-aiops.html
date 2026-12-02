@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AIOps 전환 진단 AI Agent — KIM SEUNG HYUN</title>
+<meta name="description" content="SK텔레콤 AIOps 전환 진단 AI Agent: 업무 데이터 정형화·진단부터 전환 과제 추천까지 AX 설계·개발·검증 사례.">
+<meta name="theme-color" content="#f7f7f7">
+<link rel="icon" href="assets/favicon.svg">
+<link rel="stylesheet" href="fonts/pretendard/pretendardvariable-dynamic-subset.css?v=20261202082242">
+<link rel="stylesheet" href="project.css?v=20261202082242">
+</head>
+<body class="pj">
+<header class="pj-bar">
+ <a class="pj-brand" href="index.html">KIM SEUNG HYUN</a>
+ <a class="pj-back" href="index.html#project-records"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg>주요 프로젝트 목록</a>
+</header>
+
+<main>
+ <section class="pj-head">
+  <p class="pj-kicker rv">Project · AX</p>
+  <h1 class="pj-title rv">AIOps 전환 진단 AI Agent</h1>
+  <p class="pj-lead rv">SK텔레콤 운영 조직의 업무 데이터를 정형화·진단하고, AI로 전환할 업무와 Agent 후보를 추천하는 AI Agent를 설계부터 개발·검증까지 직접 수행했습니다.</p>
+  <dl class="pj-meta rv">
+   <div><dt>고객사</dt><dd>SK텔레콤</dd></div>
+   <div><dt>기간</dt><dd>2026</dd></div>
+   <div><dt>역할</dt><dd>AX 설계 및 개발·검증</dd></div>
+   <div><dt>성과</dt><dd>사내 AX 경진대회 대상</dd></div>
+  </dl>
+ </section>
+
+ <section class="pj-kpis" aria-label="핵심 수치">
+  <div class="pj-kpi rv"><strong>2,552<small>건</small></strong><b>분석한 운영 Task</b><span>참고 문서 111개 함께 분석</span></div>
+  <div class="pj-kpi rv"><strong>178<small>종</small></strong><b>업무 분류체계 정규화</b><span>1,589종 → 178종 (PoC)</span></div>
+  <div class="pj-kpi rv"><strong>88.2<small>%</small></strong><b>그룹핑 평가</b><span>18.5%에서 개선 (PoC)</span></div>
+  <div class="pj-kpi rv"><strong>97<small>점</small></strong><b>사내 AX 경진대회 대상</b><span>173건 중 선정 · 전체 평균 82점</span></div>
+ </section>
+
+ <section class="pj-sec" id="issue">
+  <header class="pj-sec-head rv"><span class="pj-num">01</span><h2>과제</h2><p>AI 전환에 앞서 데이터와 판단 기준부터 정리해야 했습니다.</p></header>
+  <div class="pj-body">
+   <p class="rv">운영 업무 기록(Task)·참고 문서·대화와 메일 등 판단 근거가 서로 다른 형식으로 존재했고, 업무 분류체계는 <strong>1,589종</strong>에 달했습니다. 어떤 업무를 AI로 전환할지 정하려면 먼저 데이터를 정형화하고 공통 진단 기준을 세워야 했습니다.</p>
+   <div class="pj-issues">
+    <div class="pj-issue rv"><b>데이터 정형화</b><p>형식이 다른 업무 데이터를 같은 구조로 정리하고, 필수 항목과 논리 오류를 진단할 기준이 필요했습니다.</p></div>
+    <div class="pj-issue rv"><b>근거 있는 전환 판단</b><p>AI가 보완한 값과 추천 결과를 사용자가 믿고 판단할 수 있도록 근거와 신뢰도를 함께 보여 줘야 했습니다.</p></div>
+   </div>
+  </div>
+ </section>
+
+ <section class="pj-sec" id="role">
+  <header class="pj-sec-head rv"><span class="pj-num">02</span><h2>수행 역할</h2><p>진단부터 설계·화면·개발·배포까지 AX 전 과정을 직접 맡았습니다.</p></header>
+  <div class="pj-body">
+   <ol class="pj-steps">
+    <li class="rv"><i>01</i><b>데이터 분석·진단<small>DATA ANALYSIS</small></b><p>현업 인터뷰로 현행 운영 업무의 흐름과 반복 작업, 불편 요인을 파악했습니다. 운영 Task 2,552건과 참고 문서 111개를 분석해 자동화 후보와 판단 기준을 정의했습니다.<span>현행 업무 흐름 · 전환 후보 · 우선순위</span></p></li>
+    <li class="rv"><i>02</i><b>프로세스·Agent 설계<small>DESIGN</small></b><p>5단계 처리 흐름과 단계별 입력·출력을 정의하고, 근거 유형별 우선순위와 신뢰도 기준을 설계했습니다. 업무 분류체계를 1,589종에서 178종으로 정규화했습니다(PoC).<span>처리 프로세스 · 데이터 구조 · Agent 시나리오</span></p></li>
+    <li class="rv"><i>03</i><b>UX·UI 설계<small>PROTOTYPE</small></b><p>Figma로 IA·서비스 플로우·화면 정책을 정의하고 화면 디자인까지 수행했습니다. 업로드·데이터 진단·AI 보완·Task 분석·전환 과제 추천 화면을 화면설계서 v0.3으로 구체화했습니다.<span>IA · 화면 설계 · 프로토타입</span></p></li>
+    <li class="rv"><i>04</i><b>Agent 개발·검증<small>DEVELOPMENT</small></b><p>HTML/JavaScript·Electron 데스크톱 앱과 Python 데이터 처리를 구현하고 AI API를 직접 연동했습니다. 분석 모델과 검증 모델의 역할을 나누고 자동 테스트로 결과를 검증했습니다.<span>Claude Code · Codex · Kiro</span></p></li>
+    <li class="rv"><i>05</i><b>배포·운영 개선<small>OPERATIONS</small></b><p>Docker로 실행 환경을 구성하고 GitHub와 Render로 배포했습니다. Datadog으로 오류·응답 시간·사용 로그를 모니터링하며 안정화와 기능 개선을 반복했습니다.<span>Docker · Render · GitHub · Datadog</span></p></li>
+   </ol>
+  </div>
+ </section>
+
+ <section class="pj-sec" id="flow">
+  <header class="pj-sec-head rv"><span class="pj-num">03</span><h2>처리 구조</h2><p>업로드부터 전환 진단까지 5단계로 데이터를 다듬고 판단합니다.</p></header>
+  <div class="pj-body">
+   <ol class="pj-flow">
+    <li class="rv"><em>STEP 1</em><b>업로드·검사</b><ul><li>업무 데이터 업로드</li><li>위험 요소 검사</li><li>개인정보 검사·마스킹</li></ul></li>
+    <li class="rv"><em>STEP 2</em><b>분류·정형화</b><ul><li>파일 유형 자동 분류</li><li>AI 업무 데이터 정형화</li></ul></li>
+    <li class="rv"><em>STEP 3</em><b>데이터 진단</b><ul><li>필수 항목·보완 범위 점검</li><li>논리 규칙 검사</li><li>데이터 충분성 판정</li></ul></li>
+    <li class="rv"><em>STEP 4</em><b>매핑·보완</b><ul><li>AI 업무 데이터 보완</li><li>근거 우선순위·신뢰도 기준의 보완값 자동 반영</li></ul></li>
+    <li class="rv"><em>STEP 5</em><b>전환 진단</b><ul><li>AI 업무별 시간 단축 Task 분석</li><li>AIOps 전환 과제 추천</li><li>Agent 후보·PoC 업무 선정</li></ul></li>
+   </ol>
+   <p class="pj-flow-note rv">단계와 정책 명칭은 화면설계서 v0.3 기준입니다.</p>
+  </div>
+ </section>
+
+ <section class="pj-sec" id="logic">
+  <header class="pj-sec-head rv"><span class="pj-num">04</span><h2>판단 설계</h2><p>AI 결과를 그대로 믿지 않도록 근거와 검증 단계를 설계했습니다.</p></header>
+  <div class="pj-body">
+   <p class="rv">AI가 값을 보완할 때 어떤 근거를 먼저 믿을지 순서를 정하고, 근거 유형마다 신뢰도 기준과 반영 조건을 두었습니다.</p>
+   <ol class="pj-chain rv"><li><span>문서 근거</span></li><li><span>운영 기준</span></li><li><span>대화·메일 정황</span></li><li><span>유사 업무 통계</span></li></ol>
+   <p class="pj-chain-cap rv">근거 우선순위 (왼쪽이 가장 우선)</p>
+   <div class="pj-checks">
+    <div class="pj-check rv"><b>분석과 검증 분리</b><p>분석 모델과 검증 모델의 역할을 나눠, 한 모델의 결과를 다른 모델이 다시 확인하도록 했습니다.</p></div>
+    <div class="pj-check rv"><b>충돌은 자동 반영 금지</b><p>근거끼리 충돌하거나 모순이 있는 결과는 자동으로 반영하지 않도록 검증 단계를 두었습니다.</p></div>
+    <div class="pj-check rv"><b>사람이 판단할 수 있는 화면</b><p>보완 결과마다 근거 강도·신뢰도·확인 필요 상태를 보여 줘 사용자가 직접 판단할 수 있게 했습니다.</p></div>
+   </div>
+  </div>
+ </section>
+
+ <section class="pj-sec" id="screens">
+  <header class="pj-sec-head rv"><span class="pj-num">05</span><h2>화면 설계</h2><p>화면설계서 v0.3 발췌입니다. 이미지를 누르면 크게 볼 수 있습니다.</p></header>
+  <div class="pj-body">
+   <p class="pj-gal-label rv">화면</p>
+   <div class="pj-gal">
+    <figure class="pj-shot rv"><button type="button" aria-label="IA 화면 구조 크게 보기"><img src="assets/source-5.webp" alt="AIOps 전환 진단 Agent IA 화면 구조" loading="lazy" width="1921" height="1080"></button><figcaption>IA · 화면 구조<span>Step 1~5 시작 화면과 메뉴 구조</span></figcaption></figure>
+    <figure class="pj-shot rv"><button type="button" aria-label="업무 데이터 업로드 화면 크게 보기"><img src="assets/source-29.webp" alt="S1-1 업무 데이터 업로드 화면 설계" loading="lazy" width="1921" height="1080"></button><figcaption>S1-1 업무 데이터 업로드<span>파일 업로드·검사 흐름</span></figcaption></figure>
+    <figure class="pj-shot rv"><button type="button" aria-label="기준 업무 데이터 진단 화면 크게 보기"><img src="assets/source-42.webp" alt="S3-1 기준 업무 데이터 진단 화면 설계" loading="lazy" width="1921" height="1080"></button><figcaption>S3-1 기준 업무 데이터 진단<span>필수 항목·논리 오류 진단 결과</span></figcaption></figure>
+    <figure class="pj-shot rv"><button type="button" aria-label="AI 업무 데이터 보완 화면 크게 보기"><img src="assets/source-49.webp" alt="S4-2 AI 업무 데이터 보완 화면 설계" loading="lazy" width="1921" height="1080"></button><figcaption>S4-2 AI 업무 데이터 보완<span>근거 강도·신뢰도·확인 필요 표시</span></figcaption></figure>
+    <figure class="pj-shot rv"><button type="button" aria-label="AI 업무별 시간 단축 Task 분석 화면 크게 보기"><img src="assets/source-61.webp" alt="S5-3 AI 업무별 시간 단축 Task 분석 화면 설계" loading="lazy" width="1921" height="1080"></button><figcaption>S5-3 시간 단축 Task 분석<span>AI 업무별 시간 단축 효과 분석</span></figcaption></figure>
+    <figure class="pj-shot rv"><button type="button" aria-label="AIOps 전환 과제 추천 화면 크게 보기"><img src="assets/source-64.webp" alt="S5-4 AIOps 전환 과제 추천 화면 설계" loading="lazy" width="1921" height="1080"></button><figcaption>S5-4 AIOps 전환 과제 추천<span>Agent 후보와 PoC 업무 추천</span></figcaption></figure>
+   </div>
+   <p class="pj-gal-label pj-gal-label-2 rv">정책 정의</p>
+   <div class="pj-gal is-3">
+    <figure class="pj-shot rv"><button type="button" aria-label="보안 검사 정책 크게 보기"><img src="assets/source-37.webp" alt="POL-SEC 보안 검사 정책" loading="lazy" width="1921" height="1080"></button><figcaption>POL-SEC 보안 검사<span>위험 요소·개인정보 마스킹</span></figcaption></figure>
+    <figure class="pj-shot rv"><button type="button" aria-label="기준 데이터 진단 정책 크게 보기"><img src="assets/source-45.webp" alt="POL-QA 기준 데이터 진단 정책" loading="lazy" width="1921" height="1080"></button><figcaption>POL-QA 기준 데이터 진단<span>필수 항목·논리 규칙·충분성</span></figcaption></figure>
+    <figure class="pj-shot rv"><button type="button" aria-label="보완값 생성 자동 반영 정책 크게 보기"><img src="assets/source-52.webp" alt="POL-FILL 보완값 생성·자동 반영 정책" loading="lazy" width="1921" height="1080"></button><figcaption>POL-FILL 보완값 자동 반영<span>근거별 신뢰도와 반영 조건</span></figcaption></figure>
+   </div>
+   <a class="pj-pdf rv" href="assets/aiops-design-excerpts.pdf" target="_blank" rel="noopener">화면설계서 발췌 PDF 보기<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></a>
+  </div>
+ </section>
+
+ <section class="pj-sec" id="result">
+  <header class="pj-sec-head rv"><span class="pj-num">06</span><h2>결과</h2><p>PoC로 효과를 확인하고 사내 AX 경진대회에서 대상을 받았습니다.</p></header>
+  <div class="pj-body">
+   <ul class="pj-results">
+    <li class="rv"><strong>18.5% → <em>88.2%</em></strong><b>그룹핑 평가 개선</b><span>PoC 기준</span></li>
+    <li class="rv"><strong><em>2,783</em>건</strong><b>자동 테스트 통과</b><span>PoC 검증</span></li>
+    <li class="rv"><strong>1,589 → <em>178</em>종</strong><b>업무 분류체계 정규화</b><span>진단 기준 데이터 정비</span></li>
+   </ul>
+   <div class="pj-award rv">
+    <div><small>SK텔레콤 사내 AX 경진대회 · 2026년 2분기 (2026.08)</small><b>대상 수상 — 173건 중 우수작 20건, 그중 대상</b><p>AX 전환을 위한 사전 데이터 정형화를 통해 업무 효율성과 조직 생산성을 제고한 우수 사례로 평가받았습니다.</p></div>
+    <strong>97<small>점</small></strong>
+   </div>
+   <p class="pj-after rv">후속 활동 — <b>2026년 3분기 SK텔레콤 사내 AX 경진대회 심사위원</b>으로 선정되었습니다.</p>
+  </div>
+ </section>
+</main>
+
+<footer class="pj-foot">
+ <a href="index.html#project-records">← 주요 프로젝트 목록</a>
+ <span>KIM SEUNG HYUN · AX / DX / UX / PM</span>
+</footer>
+
+<dialog class="pj-zoom" aria-label="화면 크게 보기"><button type="button" class="pj-zoom-close" aria-label="닫기">×</button><img alt=""></dialog>
+<script src="project.js?v=20261202082242"></script>
+</body>
+</html>

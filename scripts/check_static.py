@@ -22,10 +22,14 @@ class Check(HTMLParser):
         assert self.stack and self.stack[-1] == tag, f"Unexpected closing tag: {tag}"
         self.stack.pop()
 
-check = Check()
-check.feed((ROOT / 'index.html').read_text())
-assert not check.stack, check.stack
-for ref in check.refs:
+pages = ['index.html'] + sorted(x.name for x in ROOT.glob('project-*.html'))
+refs = []
+for page in pages:
+    check = Check()
+    check.feed((ROOT / page).read_text())
+    assert not check.stack, (page, check.stack)
+    refs += check.refs
+for ref in refs:
     if ref.startswith(('http:', 'https:', '#', 'mailto:', 'data:')):
         continue
     path = ref.split('?')[0].split('#')[0]
@@ -35,4 +39,4 @@ assert len({r['id'] for r in records}) == len(records), 'Duplicate project IDs'
 assert all(r['month'] is None or 1 <= r['month'] <= 12 for r in records)
 assert all(set(r['tags']) <= {'PM/PL', 'AX/DX', 'UI/UX'} for r in records)
 assert sum(bool(r['featured']) for r in records) > 0
-print(f'PASS: HTML nesting, unique IDs, local references, {len(records)} project records')
+print(f'PASS: HTML nesting, unique IDs, local references ({len(pages)} pages), {len(records)} project records')
