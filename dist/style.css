@@ -1295,3 +1295,6 @@ section#method.is-cycle .method-step:not(.is-active)>h3,section#method.is-cycle 
 /* 지금 화면 색 막대: 위아래로 미끄러지지 않고 제자리에서 그려지고 지워짐 */
 .dot-nav-mark{transition:width .32s cubic-bezier(.3,.7,.2,1),height .22s ease,background-color .2s ease}
 .dot-nav-mark.is-ghost{transition:width .3s cubic-bezier(.5,0,.75,0)}
+
+/* nav swap: old bar erases quickly (ease-out), new bar draws after a short handoff delay */
+.dot-nav-mark.is-ghost{transition:width .2s cubic-bezier(.25,.6,.3,1)!important}
