@@ -1298,3 +1298,8 @@ section#method.is-cycle .method-step:not(.is-active)>h3,section#method.is-cycle 
 
 /* nav swap: old bar erases quickly (ease-out), new bar draws after a short handoff delay */
 .dot-nav-mark.is-ghost{transition:width .2s cubic-bezier(.25,.6,.3,1)!important}
+/* 푸터: 이름 옆 소문자·한글 이름 삭제, 저작권 문구는 우측 끝으로, 소개 문구는 조금 더 밝게 */
+.resume-footer{justify-content:space-between!important}
+.resume-footer .footer-bottom{margin-left:auto!important;text-align:right}
+.resume-footer p{color:#6b6b6b!important}
+@media(max-width:760px){.resume-footer .footer-bottom{margin-left:0!important;text-align:left}}
