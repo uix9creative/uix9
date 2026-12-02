@@ -13,6 +13,8 @@
  if(embed){root.classList.add('is-embed');
   document.querySelectorAll('.pj-x,.pj-list').forEach(a=>a.addEventListener('click',closeMsg));
   addEventListener('keydown',e=>{if(e.key==='Escape'&&!document.querySelector('.pj-zoom[open]'))closeMsg(e)})}
+ // 기간: data-period-from(YYYY.MM)부터 오늘이 속한 달까지 자동 표시 (예: 2026.05 – 2026.12)
+ document.querySelectorAll('[data-period-from]').forEach(el=>{const d=new Date(),now=d.getFullYear()+'.'+String(d.getMonth()+1).padStart(2,'0');el.textContent=el.dataset.periodFrom+' – '+now});
  // 등장 효과
  const reduced=matchMedia('(prefers-reduced-motion: reduce)'),wide=matchMedia('(min-width: 761px)');
  const els=[...document.querySelectorAll('.rv')];let next=0,io=null;

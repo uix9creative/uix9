@@ -19,7 +19,7 @@
   {
     "id": 1,
     "year": 2026,
-    "month": null,
+    "month": 5,
     "company": "SK텔레콤",
     "client": "SK텔레콤",
     "title": "AIOps 전환진단·업무자동화 Agent 7종",
