@@ -3,6 +3,12 @@
 // 2) 상단 막대: 스크롤하면 아래 구분선을 보여 줍니다.
 // 3) 화면 확대: 갤러리 이미지를 누르면 원본 크기로 크게 보여 주고, Esc·바깥 클릭·닫기 버튼으로 닫습니다.
 (()=>{const root=document.documentElement;root.classList.add('js');
+ // 4) 본문의 전체 화면 팝업 안에서 열렸을 때(?embed=1): '목록' 링크를 '닫기'로 바꾸고, 누르거나 Esc를 누르면 팝업을 닫도록 부모 페이지에 알립니다.
+ const embed=window.parent!==window&&new URLSearchParams(location.search).has('embed');
+ if(embed){root.classList.add('is-embed');const closeMsg=e=>{if(e)e.preventDefault();parent.postMessage('pj-close','*')};
+  const back=document.querySelector('.pj-back');if(back){back.innerHTML='닫기<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>';back.setAttribute('role','button');back.addEventListener('click',closeMsg)}
+  document.querySelectorAll('.pj-foot a[href^="index.html"],.pj-brand').forEach(a=>a.addEventListener('click',closeMsg));
+  addEventListener('keydown',e=>{if(e.key==='Escape'&&!document.querySelector('.pj-zoom[open]'))closeMsg(e)})}
  const reduced=matchMedia('(prefers-reduced-motion: reduce)'),wide=matchMedia('(min-width: 761px)');
  const els=[...document.querySelectorAll('.rv')];let next=0;
  const show=list=>{const now=performance.now();if(next<now)next=now;list.forEach(e=>{const d=Math.min(next-now,900);e.style.setProperty('--rv-d',Math.round(d)+'ms');e.classList.add('on');next=now+d+75})};

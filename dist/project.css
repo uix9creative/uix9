@@ -137,3 +137,6 @@ img{display:block;max-width:100%}
 @media(max-width:1100px){.pj-sec{grid-template-columns:1fr;gap:24px 0}.pj-sec-head{position:static}.pj-flow{grid-template-columns:repeat(2,minmax(0,1fr))}.pj-flow>li:after{display:none}.pj-kpis,.pj-meta{grid-template-columns:repeat(2,minmax(0,1fr));gap:28px}.pj-kpi strong{font-size:48px}.pj-kpi strong small{font-size:30px}}
 @media(max-width:760px){:root{--gutter:20px}.pj-title{font-size:30px}.pj-lead{font-size:17px}.pj-flow,.pj-issues,.pj-checks,.pj-gal,.pj-gal.is-3,.pj-results{grid-template-columns:1fr}.pj-steps li{grid-template-columns:40px minmax(0,1fr)}.pj-steps li p{grid-column:2}.pj-award{grid-template-columns:1fr}.pj-award strong{font-size:48px}.pj-results li+li{padding-top:20px}}
 .pj-gal-label-2{margin-top:56px}
+/* 팝업 안에서 열렸을 때: 상단 막대 오른쪽은 '닫기' */
+.is-embed .pj-back{flex-direction:row;font-weight:600;color:var(--ink)}
+.is-embed .pj-back svg{width:18px;height:18px}
