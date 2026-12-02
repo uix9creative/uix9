@@ -1441,6 +1441,6 @@ section#career.sec-clamp:after{height:260px}
 /* 회사 구분: 칩 대신 일반 텍스트(팀 열과 같은 크기, 회색) */
 #career .career-record>.career-type{border:0!important;border-radius:0!important;padding:0!important;font-size:inherit!important;line-height:inherit!important;color:#777!important;align-self:auto}
 /* 경력: 표 맨 윗줄을 검은색으로(경력·인턴 표 공통) */
-#career .career-records>.career-record:first-child{border-top-color:#111!important}
+#career .career-records>.career-record:first-child{border-top-color:var(--section-accent,#ffde00)!important}
 /* 경력: 칸 안 줄바꿈 금지(브라우저 글꼴 차이로 긴 담당 문구가 두 줄이 되어 행 높이가 달라지는 것 방지) */
 @media(min-width:1280px){#career .career-record>*{white-space:nowrap}}
