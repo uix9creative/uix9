@@ -1471,3 +1471,5 @@ section#career.sec-clamp:after{height:260px}
 #awards .mp-row.is-cert .mp-name:before{-webkit-mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill-rule='evenodd' d='M12 1.5a7 7 0 1 1 0 14a7 7 0 1 1 0-14zm3.7 5.2-1.2-1.2-3.5 3.5-1.6-1.6-1.2 1.2 2.8 2.8z'/%3E%3Cpath d='M8 15.6 6.8 22.5 12 20l5.2 2.5L16 15.6a8.4 8.4 0 0 1-8 0z'/%3E%3C/svg%3E")!important;mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill-rule='evenodd' d='M12 1.5a7 7 0 1 1 0 14a7 7 0 1 1 0-14zm3.7 5.2-1.2-1.2-3.5 3.5-1.6-1.6-1.2 1.2 2.8 2.8z'/%3E%3Cpath d='M8 15.6 6.8 22.5 12 20l5.2 2.5L16 15.6a8.4 8.4 0 0 1-8 0z'/%3E%3C/svg%3E")!important}
 /* 수상·자격 아이콘 16 → 19px (글자 가운데에 맞춰 세로 위치 보정) */
 #awards .mp-row.is-award .mp-name:before,#awards .mp-row.is-cert .mp-name:before{width:19px!important;height:19px!important;vertical-align:-3.5px!important;margin-right:7px!important}
+/* 수상·자격·강의·교육: 연도–구분–내용 간격을 각각 24px씩 넓혀 내용을 오른쪽 기관 열 쪽으로(연도 130→154, 구분 56→80, 기관 열 위치는 그대로) */
+@media(min-width:761px){#awards .mp-row{grid-template-columns:154px 80px minmax(0,1fr) 248px!important}}
