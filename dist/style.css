@@ -168,7 +168,7 @@ main .hero-revised p.cover-role.role-definitions{translate:4px 0;font-size:calc(
 /* Prevent blurred neighboring layers from bleeding across the shutter edge. */
 .expertise-education-stage{clip-path:inset(0)}.expertise-education-stage>.education-section{clip-path:inset(0)}.expertise-education-stage>.expertise-overview{background:#f7f7f7;background-image:none;box-shadow:none;filter:none;mask-image:none;clip-path:inset(0)}.expertise-overview:before,.expertise-overview:after{display:none}
 /* Reading interval after the shutter: education holds while the diagram assembles. */
-.expertise-education-stage{height:calc(var(--shutter-height,100svh) + var(--education-height,100svh) + 110svh)}
+.expertise-education-stage{height:calc(var(--shutter-height,100svh) + var(--education-height,100svh) + 115svh)}
 .expertise-education-stage>.education-section{padding-top:100px;padding-bottom:80px;isolation:isolate;overflow:hidden}
 .degree-inline{display:flex;align-items:baseline;flex-wrap:wrap;gap:10px 0;color:#a3a5ac;font-size:.9rem;line-height:1.6;margin-top:20px}.degree-inline>*{font-size:inherit!important;margin:0!important;padding:0 13px;border-left:1px solid #555;line-height:inherit!important;color:inherit!important}.degree-inline>:first-child{padding-left:0;border-left:0}.degree-inline strong{font-weight:700}.degree-definition-label{font-size:.95rem;font-weight:600;color:#d0d1d5;margin-bottom:10px}.education-section .degree-explanation p{font-size:.95rem;color:#a7a9b0!important;line-height:1.8}
 .engineering-process{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:35px}.engineering-process>div{border:1px solid #6c717d;border-radius:50%;width:125px;height:125px;min-height:0;flex:0 0 125px;padding:16px 7px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;will-change:opacity,transform}.engineering-process b{font-size:.85rem;color:#d1d4dc}.engineering-process span{font-size:.65rem;color:#8e94a1}.engineering-process>i,.engineering-process>i:nth-of-type(2){display:block;flex:1;height:1px;background:#50545d;min-width:6px}.education-film{position:absolute;inset:0;z-index:-2;overflow:hidden;pointer-events:none;opacity:.24}.education-film iframe{position:absolute;top:50%;left:50%;width:max(100%,177.78svh);height:max(100%,56.25vw);transform:translate(-50%,-50%);border:0;pointer-events:none}.education-film-shade{position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(10,11,14,.9),rgba(10,11,14,.5));pointer-events:none}
@@ -269,7 +269,7 @@ main .hero-revised p.cover-role.role-definitions{translate:4px 0;font-size:calc(
 
 /* 셔터 묶음: 위 화면이 걷히며 아래 화면이 드러남 → 묶음 끝에서 고정 → 다음 화면이 덮음 */
 @media(min-width:761px) and (prefers-reduced-motion:no-preference){
-.resume-foreground>.shutter-stage{position:sticky;top:var(--stage-top,0px);height:calc(var(--fg-height,100svh) + var(--bg-height,100svh) + var(--dwell,0px) + 110svh);isolation:isolate;background:#f7f7f7}
+.resume-foreground>.shutter-stage{position:sticky;top:var(--stage-top,0px);height:calc(var(--fg-height,100svh) + var(--bg-height,100svh) + var(--dwell,0px) + 115svh);isolation:isolate;background:#f7f7f7}
 .shutter-stage>.stage-fg{position:absolute!important;top:0!important;left:0;right:0;z-index:2;transform:translate3d(0,var(--fg-hold,0px),0)!important;filter:none!important}
 .shutter-stage>.stage-bg{position:sticky!important;top:0!important;z-index:1;transform:translate3d(0,calc(var(--stage-shift,0px) + var(--panel-shift,0px)),0)}}
 @media(max-width:760px),(prefers-reduced-motion:reduce){.shutter-stage{position:relative;height:auto}
@@ -1159,7 +1159,7 @@ section#method{padding-top:75px}
 .tools-section .skill-wall.is-focus .sw-group:not(.is-on){filter:opacity(.16)}
 .tools-section .skill-legend.is-focus li:not(.is-on){filter:opacity(.3)}
 /* AX 경진대회 대상: 다른 검은 화면처럼 다 드러난 뒤 한 화면 높이만큼 멈춰 있다가 푸터로 넘어가도록(여분 높이 100svh, 이후 이동 없음) */
-@media(min-width:761px) and (prefers-reduced-motion:no-preference){.resume-foreground>.shutter-stage:has(#ax-award){height:calc(var(--fg-height,100svh) + var(--bg-height,100svh) + var(--dwell,0px) + 100svh)!important}}
+@media(min-width:761px) and (prefers-reduced-motion:no-preference){.resume-foreground>.shutter-stage:has(#ax-award){height:calc(var(--fg-height,100svh) + var(--bg-height,100svh) + var(--dwell,0px) + 115svh)!important}}
 @supports (animation-timeline: scroll()){@media(min-width:761px) and (prefers-reduced-motion:no-preference){.shutter-stage>#ax-award.stage-bg{animation:revIn linear both!important;animation-timeline:--stage!important;animation-range:contain 0px contain var(--rev,0px)!important}}}
 
 /* 전문 역량 멈춤 구간(다른 흰 화면과 동일): 제목이 화면 위에 닿은 상태로 화면 높이 120%만큼 머문 뒤 학력이 드러남 */
@@ -1167,7 +1167,7 @@ section#method{padding-top:75px}
 @media(min-width:761px) and (prefers-reduced-motion:no-preference){
 .expertise-education-stage>.ex-track{position:absolute;top:0;left:0;right:0;height:calc(var(--shutter-height,100svh) + var(--ex-dwell,0px));z-index:2}
 .expertise-education-stage>.ex-track>.expertise-overview{position:sticky!important;top:0!important;inset:auto;width:100%;background:#f7f7f7;clip-path:inset(0)}
-.expertise-education-stage{height:calc(var(--shutter-height,100svh) + var(--education-height,100svh) + 110svh + var(--ex-dwell,0px))!important}
+.expertise-education-stage{height:calc(var(--shutter-height,100svh) + var(--education-height,100svh) + 115svh + var(--ex-dwell,0px))!important}
 }
 
 /* 검은 배경 화면(학력·성과·해외·대상)이 드러날 때 천천히 올라오던 시차 효과 제거: 드러나는 동안에는 제자리에 고정.
@@ -1311,3 +1311,6 @@ section#method.is-cycle .method-step:not(.is-active)>h3,section#method.is-cycle 
 #career .resume-title>.kicker,#career .resume-title>h2,#career .career-record,#career .career-intern-note{animation:none!important}
 /* 수상·자격·강의·교육: 자격증 아이콘을 수상 트로피와 같은 노란색(#f5b800)으로 */
 #awards .mp-row.is-cert .mp-name:before{background:#f5b800!important}
+/* 경력: 행 높이 4px 감소(위아래 여백 23.5→21.5px)로 하단 여유 확보, 인턴 문구 조금 더 진하게 */
+#career .career-record{padding-top:21.5px!important;padding-bottom:21.5px!important}
+#career .career-intern-note{color:#7d7d7d!important}
