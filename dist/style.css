@@ -1408,3 +1408,7 @@ section#method.is-cycle .method-step:not(.is-active)>h3,section#method.is-cycle 
 /* 경력: 인턴 경력 소제목 + 같은 스타일의 표 (처음에는 더보기로 가려짐: data-clamp) */
 #career .career-intern{margin-top:56px}
 #career .career-sub{margin:0 0 14px;font-size:18px;font-weight:600;line-height:1.4;color:#111}
+/* 조직 및 팀 리더십: 탭-사례 제목 간격 +8px(30 → 38px), 사례 제목 +2px(30.24 → 32.24px, 영문 직책 크기는 유지) */
+#certifications .lead-title{margin-bottom:38px!important}
+#certifications .lead-case .cert-name h3{font-size:32.24px!important}
+#certifications .lead-case .cert-name h3 .cert-en{font-size:15.12px!important}
