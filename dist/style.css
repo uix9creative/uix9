@@ -1257,3 +1257,6 @@ section#method.is-cycle .method-step:not(.is-active)>h3,section#method.is-cycle 
 @keyframes msRun{from{width:0}to{width:calc(100% + 28px - var(--ms-head,0px))}}
 /* 진행선은 지금 단계 칸의 오른쪽 끝에서 멈춤 */
 @keyframes msRun{from{width:0}to{width:calc(100% - var(--ms-head,0px))}}
+/* 진행선 배경(회색 선)도 각 단계 칸 안에서만: 칸 사이 간격에는 선 없음 */
+#method .method-step:before{right:0!important}
+#method .method-steps:before{display:none!important}
