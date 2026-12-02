@@ -118,6 +118,9 @@ addEventListener('resize',()=>{update();paint();fitLab()},{passive:true});setTim
 
 // 조직 및 팀 리더십 사례 탭: 기본은 01 삼성생명이고, 탭(01 삼성생명 · 02 트라이패스 · 03 이파트)을 누르면 같은 자리에서 내용만 바뀝니다.
 // 스크롤 머무는 거리는 다른 화면과 같습니다. 키보드 좌우 방향키로도 바꿀 수 있고, 모바일·동작 줄이기에서는 사례를 세로로 모두 보여 줍니다(CSS).
-(()=>{const sec=document.getElementById('certifications');if(!sec)return;const cases=[...sec.querySelectorAll('.lead-cases>.lead-case')],steps=[...sec.querySelectorAll('.lead-steps button')];if(cases.length<2)return;
-const set=k=>{cases.forEach((c,i)=>{c.classList.toggle('is-on',i===k);if(i===k)c.removeAttribute('aria-hidden');else c.setAttribute('aria-hidden','true')});steps.forEach((b,i)=>{b.classList.toggle('is-on',i===k);b.setAttribute('aria-selected',String(i===k));b.tabIndex=i===k?0:-1})};
-steps.forEach((b,i)=>{b.addEventListener('click',()=>set(i));b.addEventListener('keydown',e=>{if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();const n=(i+(e.key==='ArrowRight'?1:steps.length-1))%steps.length;steps[n].focus();set(n)}})});set(0)})();
+(()=>{const sec=document.getElementById('certifications');if(!sec)return;const cases=[...sec.querySelectorAll('.lead-cases>.lead-case')],steps=[...sec.querySelectorAll('.lead-steps button')],bar=sec.querySelector('.lead-steps');if(cases.length<2)return;let cur=0;
+// 선택된 탭 아래만 비워 둔 녹색 기준선: 선택 탭의 좌우 위치를 --l/--r로 넘깁니다.
+const line=()=>{const b=steps[cur];if(!bar||!b)return;bar.style.setProperty('--l',b.offsetLeft+'px');bar.style.setProperty('--r',(b.offsetLeft+b.offsetWidth)+'px')};
+const set=k=>{cur=k;cases.forEach((c,i)=>{c.classList.toggle('is-on',i===k);if(i===k)c.removeAttribute('aria-hidden');else c.setAttribute('aria-hidden','true')});steps.forEach((b,i)=>{b.classList.toggle('is-on',i===k);b.setAttribute('aria-selected',String(i===k));b.tabIndex=i===k?0:-1});line()};
+steps.forEach((b,i)=>{b.addEventListener('click',()=>set(i));b.addEventListener('keydown',e=>{if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();const n=(i+(e.key==='ArrowRight'?1:steps.length-1))%steps.length;steps[n].focus();set(n)}})});
+addEventListener('resize',line,{passive:true});if(document.fonts&&document.fonts.ready)document.fonts.ready.then(line);set(0)})();

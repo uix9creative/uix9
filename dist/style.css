@@ -1372,3 +1372,12 @@ section#method.is-cycle .method-step:not(.is-active)>h3,section#method.is-cycle 
 #certifications .cert-name h3 .lead-no{color:#fff;font-weight:600;margin-right:10px}
 /* 탭과 사례 제목 사이 간격 +10px (24 → 34px) */
 #certifications .lead-title{margin-bottom:34px!important}
+/* 리더십 탭: 네모 탭이 붙어 있고, 선택 탭은 녹색 직선(위·좌·우)으로 열려 아래 녹색 기준선(본문 상단)과 이어짐.
+   기준선은 탭 줄 전체 폭에 그리되 선택 탭 아래(--l~--r)만 비움. 비선택 탭은 회색 직선 테두리(아래 없음) */
+#certifications .lead-title .lead-steps{position:relative;display:flex!important;width:100%;gap:0!important;margin-top:34px;background:linear-gradient(90deg,var(--section-accent,#00c853) 0 var(--l,0px),transparent var(--l,0px) var(--r,0px),var(--section-accent,#00c853) var(--r,0px) 100%) left bottom/100% 1px no-repeat}
+#certifications .lead-steps button{border-radius:0;border:1px solid rgba(255,255,255,.22);border-bottom-color:transparent;margin-bottom:0}
+#certifications .lead-steps button+button{margin-left:-1px}
+#certifications .lead-steps button:hover{background:rgba(255,255,255,.06)}
+#certifications .lead-steps button.is-on{position:relative;z-index:1;border-color:var(--section-accent,#00c853);border-bottom-color:transparent;background:rgba(0,200,83,.12)}
+/* 탭 기준선과 사례 제목 사이 30px (34 → 30) */
+#certifications .lead-title{margin-bottom:30px!important}
