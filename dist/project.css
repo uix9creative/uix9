@@ -1,9 +1,11 @@
 /* 상세 프로젝트 페이지 공통 스타일 — docs/DESIGN_GUIDE.md 7장(상세 페이지) 기준
    색: 목록 영역(주요 프로젝트)의 영역 색 --c-5(파랑)를 --section-accent로 사용
    글자: 단계(12·13·14·15·16·17·20·22·30·48·84px)만 사용, 최소 12px
-   배치: 1440 기준 좌우 72px, 왼쪽 제목 열 300px + 오른쪽 내용 */
+   배치: 본문과 같은 좌우 여백(화면 폭의 5%, 내용 최대 1500px 가운데 정렬), 왼쪽 제목 열 300px + 오른쪽 내용 */
 :root{--c-main:#4088ff;--c-1:#ff2d20;--c-2:#ff7a1a;--c-3:#ffde00;--c-4:#00c853;--c-5:#0057ff;--c-6:#6b88ff;--c-7:#8a2be2;--c-8:#b384ff;
---paper:#f7f7f7;--ink:#111;--body:#333;--muted:#727272;--line:#dedede;--dark:#101113;--gutter:72px}
+--paper:#f7f7f7;--ink:#111;--body:#333;--muted:#727272;--line:#dedede;--dark:#101113;--gutter:5%}
+/* 본문과 같은 좌우 여백: 1700px 미만은 화면 폭의 5%, 이상은 내용 폭 1500px 가운데 정렬 */
+@media(min-width:1700px){:root{--gutter:max(5%,calc((100vw - 1500px) / 2))}}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth;scroll-padding-top:88px}
 body{margin:0;background:var(--paper);color:var(--ink);font:400 16px/1.75 'Pretendard Variable',Pretendard,system-ui,sans-serif;word-break:keep-all;-webkit-font-smoothing:antialiased}
@@ -14,7 +16,7 @@ img{display:block;max-width:100%}
 /* 상단 막대 */
 .pj-bar{position:sticky;top:0;z-index:20;display:flex;align-items:center;justify-content:space-between;height:64px;padding:0 var(--gutter);background:rgba(247,247,247,.92);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid transparent;transition:border-color .2s}
 .pj-bar.is-scrolled{border-bottom-color:var(--line)}
-.pj-brand{font-size:14px;font-weight:700;letter-spacing:.02em}
+.pj-brand{font-size:14px;font-weight:600;color:var(--ink)}
 .pj-back{display:inline-flex;align-items:center;gap:8px;font-size:14px;font-weight:500;color:var(--body)}
 .pj-back:hover{color:var(--ink);text-decoration:underline;text-underline-offset:4px}
 .pj-back svg{width:16px;height:16px}
@@ -23,8 +25,9 @@ img{display:block;max-width:100%}
 .pj-head{padding:80px var(--gutter) 0}
 .pj-kicker{display:flex;align-items:center;gap:12px;margin:0;font-size:12px;font-weight:500;line-height:1.8;letter-spacing:.08em;color:#555;text-transform:uppercase}
 .pj-kicker:before{content:'';width:18px;height:2px;background:var(--section-accent)}
-.pj-title{margin:16px 0 0;font-size:48px;font-weight:500;line-height:1.4;letter-spacing:-.06em}
-.pj-title:after{content:'';display:inline-block;width:13px;height:13px;margin-left:10px;border-radius:50%;background:var(--section-accent);vertical-align:.08em}
+.pj-title{display:flex;align-items:baseline;margin:16px 0 0;font-size:48px;font-weight:500;line-height:1.4;letter-spacing:-.06em}
+/* 제목 끝 점: 본문 영역 제목과 같은 방식(baseline 정렬 + 아래쪽 .28em, 13px) */
+.pj-title:after{content:'';flex-shrink:0;align-self:flex-end;width:13px;height:13px;margin:0 0 .28em 10px;border-radius:50%;background:var(--section-accent)}
 .pj-lead{max-width:860px;margin:20px 0 0;font-size:20px;line-height:1.65;color:var(--body);letter-spacing:-.02em}
 .pj-meta{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0 28px;margin:56px 0 0;padding:0;border-top:1px solid var(--ink)}
 .pj-meta div{padding:18px 0 0}
