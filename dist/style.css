@@ -1447,3 +1447,5 @@ section#career.sec-clamp:after{height:260px}
 /* 모든 표의 맨 윗줄 검은색: 주요 프로젝트·수상/자격/강의/교육(첫 행 위 선), 전문 역량(첫 줄 2칸 위 선) */
 #project-records .main-projects>.mp-row:first-child::before,#awards .main-projects>.mp-row:first-child::before{background:#111!important}
 #expertise .expertise-six-grid>.expertise-item:nth-child(-n+2){border-top-color:#111!important}
+/* 경력 기간: 숫자 폭 고정(tabular-nums) 해제 */
+#career .career-record time,#career .career-record time *{font-variant-numeric:normal!important}
