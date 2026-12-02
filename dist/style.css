@@ -1441,6 +1441,14 @@ section#career.sec-clamp:after{height:260px}
 /* 회사 구분: 칩 대신 일반 텍스트(팀 열과 같은 크기, 회색) */
 #career .career-record>.career-type{border:0!important;border-radius:0!important;padding:0!important;font-size:inherit!important;line-height:inherit!important;color:#777!important;align-self:auto}
 /* 경력: 표 맨 윗줄을 검은색으로(경력·인턴 표 공통) */
-#career .career-records>.career-record:first-child{border-top-color:var(--section-accent,#ffde00)!important}
+#career .career-records>.career-record:first-child{border-top-color:#111!important}
 /* 경력: 칸 안 줄바꿈 금지(브라우저 글꼴 차이로 긴 담당 문구가 두 줄이 되어 행 높이가 달라지는 것 방지) */
 @media(min-width:1280px){#career .career-record>*{white-space:nowrap}}
+/* 경력: 더보기 없이 한 화면에(경력 7행 + 인턴 2행). 행 62 → 54px, 인턴 블록 여백 축소, 아래 여백 40px */
+#career .career-record{padding-top:11.5px!important;padding-bottom:11.5px!important}
+#career .career-intern{margin-top:28px}
+#career .career-sub{margin-bottom:8px}
+section#career{padding-bottom:40px!important}
+/* 모든 표의 맨 윗줄 검은색: 주요 프로젝트·수상/자격/강의/교육(첫 행 위 선), 전문 역량(첫 줄 2칸 위 선) */
+#project-records .main-projects>.mp-row:first-child::before,#awards .main-projects>.mp-row:first-child::before{background:#111!important}
+#expertise .expertise-six-grid>.expertise-item:nth-child(-n+2){border-top-color:#111!important}
