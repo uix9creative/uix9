@@ -126,3 +126,6 @@ steps.forEach((b,i)=>{b.addEventListener('click',()=>set(i));b.addEventListener(
 // 탭 너비 통일: 모든 탭을 굵게 했을 때의 가장 긴 탭 폭 + 여유 16px로 맞춰(글꼴 차이로 줄바꿈되지 않게), 선택(굵게)해도 탭 크기가 변하지 않게 합니다.
 const fit=()=>{if(!bar)return;bar.style.removeProperty('--tab-w');steps.forEach(b=>b.style.fontWeight='600');const w=Math.ceil(Math.max(...steps.map(b=>Math.max(b.getBoundingClientRect().width,b.scrollWidth))))+16;steps.forEach(b=>b.style.fontWeight='');bar.style.setProperty('--tab-w',w+'px');line()};
 addEventListener('resize',fit,{passive:true});addEventListener('load',fit);if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fit);set(0);fit()})();
+
+// 현재 재직 중인 경력의 근무 기간: 시작월부터 이번 달까지(시작월·이번 달 포함) 개월 수를 계산해 "○년 ○개월"로 표시합니다.
+(()=>{document.querySelectorAll('[data-live-since]').forEach(el=>{const [y,m]=el.dataset.liveSince.split('.').map(Number),d=new Date(),n=(d.getFullYear()-y)*12+(d.getMonth()+1-m)+1;if(!(n>0))return;const yy=Math.floor(n/12),mm=n%12;el.textContent=[yy?yy+'년':'',mm?mm+'개월':''].filter(Boolean).join(' ')})})();

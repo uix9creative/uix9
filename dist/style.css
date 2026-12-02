@@ -1422,3 +1422,6 @@ section.is-open .mp-row,section.is-open .mp-toggle,section.is-open .resume-title
 #career .career-record{padding-top:15.5px!important;padding-bottom:15.5px!important}
 /* 경력 접힘: 그라데이션을 260px로 줄여, 브라우저 높이가 낮아도(예: 820px) "인턴 경력"이 살짝 보이게 */
 section#career.sec-clamp:after{height:260px}
+/* 경력: 기간 옆 근무 기간(회색), 팀·직책은 검은색 */
+#career .career-record time .career-dur{margin-left:10px;color:#999;font-size:.9em}
+#career .career-record .career-dept,#career .career-record .career-role{color:#111!important}
