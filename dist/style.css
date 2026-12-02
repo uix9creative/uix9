@@ -1303,3 +1303,5 @@ section#method.is-cycle .method-step:not(.is-active)>h3,section#method.is-cycle 
 .resume-footer .footer-bottom{margin-left:auto!important;text-align:right}
 .resume-footer p{color:#6b6b6b!important}
 @media(max-width:760px){.resume-footer .footer-bottom{margin-left:0!important;text-align:left}}
+/* 푸터 높이 = 맨 위로 버튼 아래 여백(32) + 버튼(44) + 위 여백(32): 맨 아래에서 버튼이 푸터 세로 중앙에 옴 */
+@media(min-width:761px){.resume-footer{height:108px!important;min-height:0!important;padding-top:0!important;padding-bottom:0!important;align-items:center!important}}
