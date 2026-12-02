@@ -1573,3 +1573,6 @@ html{scrollbar-gutter:stable}
 @keyframes pjOut{from{opacity:1}to{opacity:0}}
 dialog.pj-overlay{animation-duration:.28s!important;animation-timing-function:ease!important}
 dialog.pj-overlay.is-out{animation-duration:.24s!important}
+/* 상세 팝업: 열고 닫을 때 효과 없음(즉시) */
+dialog.pj-overlay,dialog.pj-overlay::backdrop,dialog.pj-overlay.is-out,dialog.pj-overlay.is-out::backdrop{animation:none!important}
+dialog.pj-overlay.is-loading,dialog.pj-overlay.is-loading::backdrop{visibility:hidden}
