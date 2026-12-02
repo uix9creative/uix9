@@ -1309,3 +1309,5 @@ section#method.is-cycle .method-step:not(.is-active)>h3,section#method.is-cycle 
 @media(max-width:1699px){.resume-footer .footer-bottom{display:none!important}}
 /* 경력: 머무는 동안 스크롤로 행이 나타나던 방식 대신, 다른 화면처럼 화면에 들어오는 순서대로 제목 → 행이 떠오름(seq-reveal의 rr) */
 #career .resume-title>.kicker,#career .resume-title>h2,#career .career-record,#career .career-intern-note{animation:none!important}
+/* 수상·자격·강의·교육: 자격증 아이콘을 수상 트로피와 같은 노란색(#f5b800)으로 */
+#awards .mp-row.is-cert .mp-name:before{background:#f5b800!important}
