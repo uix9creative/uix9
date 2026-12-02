@@ -116,14 +116,8 @@ addEventListener('scroll',()=>{if(lock){settle();return}if(!q){q=true;requestAni
 const fitLab=()=>{const c=document.querySelector('#career .resume-title')||document.querySelector('.resume-title');if(!c)return;const left=nav.getBoundingClientRect().left+30+14;nav.style.setProperty('--lab-max',Math.max(48,Math.round(c.getBoundingClientRect().left-left-10))+'px')};fitLab();
 addEventListener('resize',()=>{update();paint();fitLab()},{passive:true});setTimeout(()=>{update();paint()},300);update()})();
 
-// 조직 및 팀 리더십 사례 전환: 학력처럼 완전히 드러난 뒤 머무는 구간을 사례 수만큼(115% × 2) 늘리고,
-// 앞쪽 절반은 01 대기업 Unit장, 뒤쪽 절반은 02 스타트업 본부장을 보여 줍니다. 단계 표시를 누르면 해당 사례 위치로 스크롤합니다.
-// 모바일·동작 줄이기에서는 두 사례를 세로로 모두 보여 줍니다(CSS).
-(()=>{const sec=document.getElementById('certifications');if(!sec)return;const cases=[...sec.querySelectorAll('.lead-cases>.lead-case')];if(cases.length<2)return;const st=sec.closest('.shutter-stage'),track=st&&st.querySelector(':scope>.stage-fg-track'),rf=document.querySelector('.resume-foreground');if(!st||!track)return;st.classList.add('has-cases');
-const steps=[...sec.querySelectorAll('.lead-steps button')],HOLD=1.15;let cur=-1,q=false;
-const on=()=>matchMedia('(min-width: 761px)').matches&&!matchMedia('(prefers-reduced-motion: reduce)').matches;
-const set=k=>{if(k===cur)return;cur=k;cases.forEach((c,i)=>{c.classList.toggle('is-on',i===k);if(i===k)c.removeAttribute('aria-hidden');else c.setAttribute('aria-hidden','true')});steps.forEach((b,i)=>{b.classList.toggle('is-on',i===k);b.setAttribute('aria-selected',String(i===k));b.tabIndex=i===k?0:-1})};
-const update=()=>{q=false;if(!on()){cases.forEach(c=>c.removeAttribute('aria-hidden'));cur=-1;return}const p=-st.getBoundingClientRect().top-track.offsetHeight;set(p>=innerHeight*HOLD?1:0)};
-const stageTop=()=>{let top=rf.getBoundingClientRect().top+scrollY;for(let c=rf.firstElementChild;c&&c!==st;c=c.nextElementSibling)top+=c.offsetHeight;return top};
-steps.forEach((b,i)=>{b.addEventListener('click',()=>{if(!on())return;const y=stageTop()+track.offsetHeight+(i?Math.round(innerHeight*HOLD)+40:10);scrollTo({top:y,behavior:'smooth'})});b.addEventListener('keydown',e=>{if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();const n=steps[(i+(e.key==='ArrowRight'?1:steps.length-1))%steps.length];n.focus();n.click()}})});
-addEventListener('scroll',()=>{if(!q){q=true;requestAnimationFrame(update)}},{passive:true});addEventListener('resize',update,{passive:true});update()})();
+// 조직 및 팀 리더십 사례 탭: 기본은 01 삼성생명이고, 탭(01 삼성생명 · 02 트라이패스 · 03 이파트)을 누르면 같은 자리에서 내용만 바뀝니다.
+// 스크롤 머무는 거리는 다른 화면과 같습니다. 키보드 좌우 방향키로도 바꿀 수 있고, 모바일·동작 줄이기에서는 사례를 세로로 모두 보여 줍니다(CSS).
+(()=>{const sec=document.getElementById('certifications');if(!sec)return;const cases=[...sec.querySelectorAll('.lead-cases>.lead-case')],steps=[...sec.querySelectorAll('.lead-steps button')];if(cases.length<2)return;
+const set=k=>{cases.forEach((c,i)=>{c.classList.toggle('is-on',i===k);if(i===k)c.removeAttribute('aria-hidden');else c.setAttribute('aria-hidden','true')});steps.forEach((b,i)=>{b.classList.toggle('is-on',i===k);b.setAttribute('aria-selected',String(i===k));b.tabIndex=i===k?0:-1})};
+steps.forEach((b,i)=>{b.addEventListener('click',()=>set(i));b.addEventListener('keydown',e=>{if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();const n=(i+(e.key==='ArrowRight'?1:steps.length-1))%steps.length;steps[n].focus();set(n)}})});set(0)})();
