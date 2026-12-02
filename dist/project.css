@@ -33,14 +33,14 @@ img{display:block;max-width:100%}
 /* 제목 끝 점: 본문 영역 제목과 같은 방식(baseline 정렬 + 아래쪽 .28em, 13px) */
 .pj-title:after{content:'';flex-shrink:0;align-self:flex-end;width:13px;height:13px;margin:0 0 .28em 10px;border-radius:50%;background:var(--section-accent)}
 .pj-lead{margin:20px 0 0;font-size:20px;line-height:1.65;color:var(--body);letter-spacing:-.02em}
-.pj-meta{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,.9fr) minmax(0,1.1fr) minmax(0,1.2fr);gap:0 28px;margin:56px 0 0;padding:0;border-top:1px solid var(--ink)}
+.pj-meta{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0 28px;margin:56px 0 0;padding:0;border-top:1px solid var(--ink)}
 .pj-meta div{padding:18px 0 0}
 .pj-meta dt{font-size:15px;color:var(--muted)}
 .pj-meta dd{margin:6px 0 0;font-size:20px;font-weight:600;line-height:1.5}
 
 /* 핵심 수치 */
-/* 머리말 정보와 핵심 수치는 같은 칸 비율(뒤쪽 칸이 넓음: 역할·성과 문구가 한 줄에 들어가도록) */
-.pj-kpis{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,.9fr) minmax(0,1.1fr) minmax(0,1.2fr);gap:0 28px;margin:72px var(--gutter) 0;padding:40px 0 44px;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+/* 머리말 정보와 핵심 수치: 네 칸 같은 너비(값 문구는 한 칸에 한 줄로 들어가게 씀) */
+.pj-kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0 28px;margin:72px var(--gutter) 0;padding:40px 0 44px;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
 .pj-kpi strong{display:block;font-size:48px;font-weight:700;line-height:1.1;letter-spacing:-.04em;white-space:nowrap}
 .pj-kpi strong small{margin-left:3px;font-size:22px;font-weight:700;color:var(--section-accent);letter-spacing:-.03em}
 .pj-kpi b{display:block;margin-top:14px;font-size:17px;font-weight:600}
