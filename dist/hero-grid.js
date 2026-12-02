@@ -3,12 +3,13 @@
 //    격자를 따라 흐르던 직선 신호는 AGENTS=0으로 꺼 두었습니다.
 // 2) 사진 왼쪽에 큰 AX 글자가 점으로 은은하게 새겨져 있고, 인물과 겹친 부분은 사진 뒤로 숨습니다.
 //    (ANCHOR=true로 바꾸면) 사진 뒤에 가상의 마우스가 있는 것처럼 인물 둘레로 점들이 은은하게 밀려나 배경과 사진이 이어져 보입니다.
-// 3) 마우스가 다가오면 점들이 스프링처럼 밀려났다가, 떠나면 출렁이며 제자리로 돌아옵니다.
+// 3) 마우스가 다가오면 둘레의 점들이 스프링처럼 밀려나고(가운데 점은 제자리), 마우스 바로 아래 점들은 옅은 푸른 빛으로 커져 가운데가 비어 보이지 않습니다.
+//    떠나면 출렁이며 제자리로 돌아옵니다. 물결은 처음에 진하고 퍼질수록 빠르게 옅어집니다.
 // 첫 화면이 보일 때만 움직이고, 동작 줄이기 설정에서는 정적인 격자만 그립니다.
 const host=document.querySelector('.hero-profile'),canvas=document.querySelector('.hero-dot-grid');
 if(host&&canvas){const ctx=canvas.getContext('2d');const reduced=matchMedia('(prefers-reduced-motion: reduce)');
- const GAP=16,BASE=.05,PEAK=.45,R=290,PUSH=40,PUSH_A=30,RIP=380,ANCHOR=false,LETTER=.3,K=.11,DAMP=.8,AGENTS=0,STEP_MS=150;
- let w=0,h=0,cols=0,rows=0,ox=0,oy=0,mx=-9999,my=-9999,active=false,raf=0,visible=true,dots=[],heat=new Float32Array(0),agents=[],ripples=[],nextRipple=0,last=0;
+ const GAP=16,BASE=.05,PEAK=.32,CORE_R=95,R=290,PUSH=40,PUSH_A=30,RIP=380,ANCHOR=false,LETTER=.3,K=.11,DAMP=.8,AGENTS=0,STEP_MS=150;
+ let core=0,w=0,h=0,cols=0,rows=0,ox=0,oy=0,mx=-9999,my=-9999,active=false,raf=0,visible=true,dots=[],heat=new Float32Array(0),agents=[],ripples=[],nextRipple=0,last=0;
  const idx=(i,j)=>j*cols+i;
  const portraitAnchor=()=>{const pt=host.querySelector('.hero-portrait img');if(!pt||!pt.naturalWidth)return null;const c=canvas.getBoundingClientRect(),r=pt.getBoundingClientRect(),sc=Math.min(r.width/pt.naturalWidth,r.height/pt.naturalHeight),iw=pt.naturalWidth*sc,ih=pt.naturalHeight*sc;return {x:r.left-c.left+r.width/2,y:r.top-c.top+r.height-ih*.62,r:Math.max(iw,ih*.55)*.95}};
  const build=()=>{cols=Math.ceil(w/GAP);rows=Math.ceil(h/GAP);ox=(w-(cols-1)*GAP)/2;oy=(h-(rows-1)*GAP)/2;dots=[];for(let j=0;j<rows;j++)for(let i=0;i<cols;i++)dots.push({x:ox+i*GAP,y:oy+j*GAP,dx:0,dy:0,vx:0,vy:0});heat=new Float32Array(dots.length);markLetters();
@@ -22,20 +23,20 @@ if(host&&canvas){const ctx=canvas.getContext('2d');const reduced=matchMedia('(pr
  const moveAgent=a=>{if(Math.random()<.28){const turn=DIRS.filter(d=>d[0]!==-a.di||d[1]!==-a.dj);[a.di,a.dj]=turn[Math.floor(Math.random()*turn.length)]}
   a.i+=a.di;a.j+=a.dj;if(a.i<0||a.i>=cols){a.di*=-1;a.i=Math.max(0,Math.min(cols-1,a.i))}if(a.j<0||a.j>=rows){a.dj*=-1;a.j=Math.max(0,Math.min(rows-1,a.j))}heat[idx(a.i,a.j)]=1};
  const mask=()=>{const pt=host.querySelector('.hero-portrait img');if(!pt||!pt.complete||!pt.naturalWidth)return;const c=canvas.getBoundingClientRect(),r=pt.getBoundingClientRect(),sc=Math.min(r.width/pt.naturalWidth,r.height/pt.naturalHeight),iw=pt.naturalWidth*sc,ih=pt.naturalHeight*sc;ctx.save();ctx.globalCompositeOperation='destination-out';ctx.drawImage(pt,r.left-c.left+(r.width-iw)/2,r.top-c.top+r.height-ih,iw,ih);ctx.restore()};
- const draw=()=>{ctx.clearRect(0,0,w,h);for(let n=0;n<dots.length;n++){const d=dots[n],m=Math.min(1,Math.hypot(d.dx,d.dy)/PUSH),q=heat[n];
-   const a=BASE+LETTER*d.l+(PEAK-BASE)*m+.5*q,r=.8+.4*d.l+1.1*m+.9*q;
+ const draw=()=>{ctx.clearRect(0,0,w,h);for(let n=0;n<dots.length;n++){const d=dots[n],m=Math.min(1,Math.hypot(d.dx,d.dy)/PUSH),c=core>.01?core*Math.max(0,1-Math.hypot(d.x-mx,d.y-my)/CORE_R)**1.5:0,q=Math.max(heat[n],.55*c);
+   const a=BASE+LETTER*d.l+(PEAK-BASE)*m+.5*heat[n]+.22*c,r=.8+.4*d.l+1.1*m+.9*heat[n]+.8*c;
    const cr=Math.round(255-115*q),cg=Math.round(255-75*q);ctx.fillStyle=`rgba(${cr},${cg},255,${Math.min(1,a).toFixed(3)})`;ctx.beginPath();ctx.arc(d.x+d.dx,d.y+d.dy,r,0,6.2832);ctx.fill()}mask()};
- const frame=now=>{raf=0;const dt=Math.min(64,now-(last||now));last=now;
+ const frame=now=>{raf=0;const dt=Math.min(64,now-(last||now));last=now;core+=((active?1:0)-core)*.1;
   if(!reduced.matches){
    for(const a of agents){a.t+=dt;while(a.t>=STEP_MS){a.t-=STEP_MS;moveAgent(a)}}
    if(now>nextRipple){const L=dots.filter(d=>d.l),src=L.length?L[Math.floor(Math.random()*L.length)]:{x:ox+Math.random()*(w-2*ox),y:oy+Math.random()*(h-2*oy)};ripples.push({x:src.x,y:src.y,r:0});nextRipple=now+5000+Math.random()*3000}
    const decay=Math.pow(.955,dt/16.7);for(let n=0;n<heat.length;n++)heat[n]*=decay;
-   for(const rp of ripples){rp.r+=dt*.2;const amp=.7*(1-rp.r/RIP);if(amp<=0)continue;const i0=Math.max(0,Math.floor((rp.x-rp.r-16-ox)/GAP)),i1=Math.min(cols-1,Math.ceil((rp.x+rp.r+16-ox)/GAP)),j0=Math.max(0,Math.floor((rp.y-rp.r-16-oy)/GAP)),j1=Math.min(rows-1,Math.ceil((rp.y+rp.r+16-oy)/GAP));
+   for(const rp of ripples){rp.r+=dt*.2;const amp=.95*(1-rp.r/RIP)**2;if(amp<=0)continue;const i0=Math.max(0,Math.floor((rp.x-rp.r-16-ox)/GAP)),i1=Math.min(cols-1,Math.ceil((rp.x+rp.r+16-ox)/GAP)),j0=Math.max(0,Math.floor((rp.y-rp.r-16-oy)/GAP)),j1=Math.min(rows-1,Math.ceil((rp.y+rp.r+16-oy)/GAP));
     for(let j=j0;j<=j1;j++)for(let i=i0;i<=i1;i++){const n=idx(i,j),dd=Math.abs(Math.hypot(dots[n].x-rp.x,dots[n].y-rp.y)-rp.r);if(dd<14)heat[n]=Math.min(1,Math.max(heat[n],amp*(1-dd/14)))}}
    ripples=ripples.filter(rp=>rp.r<RIP);
    // 사진 뒤의 가상 마우스: 인물 상반신 쪽을 중심으로 점들이 항상 은은하게 밀려나 있고, 천천히 숨 쉬듯 커졌다 작아집니다.
    const pr=ANCHOR?portraitAnchor():null,breath=.85+.15*Math.sin(now/1500);
-   for(const d of dots){let tx=0,ty=0;if(active){const ex=d.x-mx,ey=d.y-my,dist=Math.hypot(ex,ey);if(dist<R&&dist>.01){const f=PUSH*(1-dist/R)**2;tx=ex/dist*f;ty=ey/dist*f}}
+   for(const d of dots){let tx=0,ty=0;if(active){const ex=d.x-mx,ey=d.y-my,dist=Math.hypot(ex,ey);if(dist<R&&dist>.01){const t=dist/R,sn=Math.sin(Math.PI*t),f=PUSH*1.25*sn*sn*(1-t)**.5;tx=ex/dist*f;ty=ey/dist*f}}
     if(pr){const ex=d.x-pr.x,ey=(d.y-pr.y)*.7,dist=Math.hypot(ex,ey),ra=pr.r*breath;if(dist<ra&&dist>.01){const f=PUSH_A*(1-dist/ra)**1.6;tx+=ex/dist*f;ty+=ey/dist*f/.7*.7}}
     if(tx||ty||d.dx||d.dy||d.vx||d.vy){d.vx=(d.vx+(tx-d.dx)*K)*DAMP;d.vy=(d.vy+(ty-d.dy)*K)*DAMP;d.dx+=d.vx;d.dy+=d.vy;if(!tx&&!ty&&Math.abs(d.dx)<.02&&Math.abs(d.dy)<.02&&Math.abs(d.vx)<.02&&Math.abs(d.vy)<.02){d.dx=d.dy=d.vx=d.vy=0}}}}
   draw();if(visible&&!document.hidden&&!reduced.matches)raf=requestAnimationFrame(frame)};
