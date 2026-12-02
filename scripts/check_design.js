@@ -9,8 +9,10 @@ let fail=0;
 for(const id of ids){await p.evaluate(id=>document.querySelector('.dot-nav a[data-target="'+id+'"]').click(),id);await p.waitForTimeout(2800);
  const r=await p.evaluate(([id,SCALE])=>{const s=document.getElementById(id),h2=s.querySelector('h2'),k=s.querySelector('.kicker');const out=[];
   const kr=k.getBoundingClientRect(),hr=h2.getBoundingClientRect();
-  if(Math.round(kr.left)!==72||Math.round(kr.top)!==80)out.push(`영문 소제목 위치 ${Math.round(kr.left)},${Math.round(kr.top)} (기준 72,80)`);
-  if(Math.round(hr.left)!==72||Math.round(hr.top)!==117)out.push(`제목 위치 ${Math.round(hr.left)},${Math.round(hr.top)} (기준 72,117)`);
+  // 좌우 여백 기준: 내용 폭(스크롤바 자리 제외)의 5% (1700px 이상은 내용 폭 1500px 가운데 정렬). 1440 창에서 스크롤바 자리가 있으면 71, 없으면 72.
+  const cw=document.documentElement.clientWidth,X=Math.round(innerWidth>=1700?Math.max(cw*.05,(innerWidth-1500)/2):cw*.05),near=(a,b)=>Math.abs(Math.round(a)-b)<=1;
+  if(!near(kr.left,X)||!near(kr.top,80))out.push(`영문 소제목 위치 ${Math.round(kr.left)},${Math.round(kr.top)} (기준 ${X},80)`);
+  if(!near(hr.left,X)||!near(hr.top,117))out.push(`제목 위치 ${Math.round(hr.left)},${Math.round(hr.top)} (기준 ${X},117)`);
   if(getComputedStyle(h2).fontSize!=='48px')out.push('제목 크기 '+getComputedStyle(h2).fontSize);
   const t=h2.closest('.resume-title');if(t&&!t.classList.contains('lead-title')){let n=t.nextElementSibling;while(n&&!n.offsetParent)n=n.nextElementSibling;if(n){const g=Math.round(n.getBoundingClientRect().top-hr.bottom);if(g!==42)out.push('제목→본문 간격 '+g+'px (기준 42)')}}
   const bad=new Set();s.querySelectorAll('*').forEach(e=>{if(!e.offsetParent||![...e.childNodes].some(n=>n.nodeType===3&&n.textContent.trim()))return;const f=parseFloat(getComputedStyle(e).fontSize);if(!SCALE.includes(f))bad.add(f+'px「'+e.textContent.trim().slice(0,10)+'」')});
