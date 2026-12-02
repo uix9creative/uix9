@@ -1248,3 +1248,5 @@ section#awards.immersive-panel.is-open,section#project-records.immersive-panel.i
 section#method.is-cycle .method-step:not(.is-active)>h3,section#method.is-cycle .method-step:not(.is-active)>.ms-desc,section#method.is-cycle .method-step:not(.is-active)>dl{opacity:.5!important}
 #method .method-step.is-active .ms-head{background:#fff}
 #method .ms-head{transition:background-color .35s ease}
+/* 진행선이 흰 카드 밖(다음 단계 쪽)으로 나가지 않도록, 칸 오른쪽 끝에서 멈춤 */
+@keyframes msRun{from{width:0}to{width:calc(100% - var(--ms-head,0px))}}
