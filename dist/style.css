@@ -1624,3 +1624,10 @@ section#awards .mp-row .mp-paren{font-size:18px!important}
 #project-records .mp-row.has-page.is-nudge:after{animation:mhNudge .7s ease-in-out}
 @keyframes mhNudge{25%{transform:translateX(5px)}50%{transform:translateX(0)}75%{transform:translateX(5px)}}
 @media(prefers-reduced-motion:reduce){#project-records .mp-hint *,#project-records .mp-row.has-page:after{animation:none!important}}
+
+/* 화살표 위치 보정: 연도 첫 행처럼 위 여백이 큰 행에서도 글자 줄 가운데에 오도록, 화살표를 행이 아닌 '역할' 칸(마지막 칸, 행 오른쪽 끝까지)에 붙임 */
+section#project-records .mp-row.has-page:after{content:none!important}
+section#project-records .mp-row.has-page .mp-role{position:relative}
+section#project-records .mp-row.has-page .mp-role:after{content:'';position:absolute;right:2px;top:50%;width:20px;height:20px;margin-top:-10px;background:#111;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12h14M13 6l6 6-6 6'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12h14M13 6l6 6-6 6'/%3E%3C/svg%3E") center/contain no-repeat;transition:background-color .08s linear,transform .15s ease-out}
+section#project-records .mp-row.has-page:hover .mp-role:after{background:var(--section-accent);transform:translateX(3px)}
+section#project-records .mp-row.has-page.is-nudge .mp-role:after{animation:mhNudge .7s ease-in-out}
