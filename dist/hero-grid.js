@@ -5,7 +5,7 @@
 // 첫 화면이 보일 때만 움직이고, 동작 줄이기 설정에서는 정적인 격자만 그립니다.
 const host=document.querySelector('.hero-profile'),canvas=document.querySelector('.hero-dot-grid');
 if(host&&canvas){const ctx=canvas.getContext('2d');const reduced=matchMedia('(prefers-reduced-motion: reduce)');
- const GAP=16,BASE=.05,PEAK=.45,R=290,PUSH=40,K=.11,DAMP=.8,AGENTS=7,STEP_MS=90;
+ const GAP=16,BASE=.05,PEAK=.45,R=290,PUSH=40,K=.11,DAMP=.8,AGENTS=4,STEP_MS=150;
  let w=0,h=0,cols=0,rows=0,ox=0,oy=0,mx=-9999,my=-9999,active=false,raf=0,visible=true,dots=[],heat=new Float32Array(0),agents=[],ripples=[],nextRipple=0,last=0;
  const idx=(i,j)=>j*cols+i;
  const build=()=>{cols=Math.ceil(w/GAP);rows=Math.ceil(h/GAP);ox=(w-(cols-1)*GAP)/2;oy=(h-(rows-1)*GAP)/2;dots=[];for(let j=0;j<rows;j++)for(let i=0;i<cols;i++)dots.push({x:ox+i*GAP,y:oy+j*GAP,dx:0,dy:0,vx:0,vy:0});heat=new Float32Array(dots.length);
@@ -20,9 +20,9 @@ if(host&&canvas){const ctx=canvas.getContext('2d');const reduced=matchMedia('(pr
  const frame=now=>{raf=0;const dt=Math.min(64,now-(last||now));last=now;
   if(!reduced.matches){
    for(const a of agents){a.t+=dt;while(a.t>=STEP_MS){a.t-=STEP_MS;moveAgent(a)}}
-   if(now>nextRipple){ripples.push({x:ox+Math.random()*(w-2*ox),y:oy+Math.random()*(h-2*oy),r:0});nextRipple=now+3500+Math.random()*3000}
+   if(now>nextRipple){ripples.push({x:ox+Math.random()*(w-2*ox),y:oy+Math.random()*(h-2*oy),r:0});nextRipple=now+1500+Math.random()*1700}
    const decay=Math.pow(.955,dt/16.7);for(let n=0;n<heat.length;n++)heat[n]*=decay;
-   for(const rp of ripples){rp.r+=dt*.14;const amp=.7*(1-rp.r/260);if(amp<=0)continue;const i0=Math.max(0,Math.floor((rp.x-rp.r-12-ox)/GAP)),i1=Math.min(cols-1,Math.ceil((rp.x+rp.r+12-ox)/GAP)),j0=Math.max(0,Math.floor((rp.y-rp.r-12-oy)/GAP)),j1=Math.min(rows-1,Math.ceil((rp.y+rp.r+12-oy)/GAP));
+   for(const rp of ripples){rp.r+=dt*.12;const amp=.7*(1-rp.r/260);if(amp<=0)continue;const i0=Math.max(0,Math.floor((rp.x-rp.r-12-ox)/GAP)),i1=Math.min(cols-1,Math.ceil((rp.x+rp.r+12-ox)/GAP)),j0=Math.max(0,Math.floor((rp.y-rp.r-12-oy)/GAP)),j1=Math.min(rows-1,Math.ceil((rp.y+rp.r+12-oy)/GAP));
     for(let j=j0;j<=j1;j++)for(let i=i0;i<=i1;i++){const n=idx(i,j),dd=Math.abs(Math.hypot(dots[n].x-rp.x,dots[n].y-rp.y)-rp.r);if(dd<10)heat[n]=Math.max(heat[n],amp*(1-dd/10))}}
    ripples=ripples.filter(rp=>rp.r<260);
    for(const d of dots){let tx=0,ty=0;if(active){const ex=d.x-mx,ey=d.y-my,dist=Math.hypot(ex,ey);if(dist<R&&dist>.01){const f=PUSH*(1-dist/R)**2;tx=ex/dist*f;ty=ey/dist*f}}
