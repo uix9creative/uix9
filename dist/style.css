@@ -1405,3 +1405,6 @@ section#method.is-cycle .method-step:not(.is-active)>h3,section#method.is-cycle 
 #certifications .lead-steps button{width:var(--tab-w,auto);justify-content:center;flex:0 0 auto}
 /* 리더십 탭: 어떤 브라우저 글꼴에서도 줄바꿈 금지 */
 #certifications .lead-steps button{white-space:nowrap}
+/* 경력: 인턴 경력 소제목 + 같은 스타일의 표 (처음에는 더보기로 가려짐: data-clamp) */
+#career .career-intern{margin-top:56px}
+#career .career-sub{margin:0 0 14px;font-size:18px;font-weight:600;line-height:1.4;color:#111}
