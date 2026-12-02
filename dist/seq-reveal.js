@@ -25,14 +25,14 @@ addEventListener('scroll',request,{passive:true});addEventListener('resize',requ
 // 주요 프로젝트·수상/강의/교육·보유 기술 행 등장(경력처럼 한 줄씩 아래에서 위로): 행이 화면 88% 지점까지 올라오면 0.65초 동안 떠오르고,
 // 같은 순간에 들어온 행들은 75ms 간격으로 차례로 재생합니다. 화면 아래로 다시 내려가면(위로 스크롤) 숨겨 두었다가 다음에 또 재생합니다.
 // 접혀 있는(보이지 않는) 행은 건너뛰고, 펼치는 순간 화면 안에 있으면 그때 차례로 재생합니다.
-(()=>{const sel='#method .methodology-heading .kicker,#method .methodology-heading h2,#method .methodology-heading>p,#method .method-step,#method .method-panel,#project-records .resume-title>*,#project-records .mp-row,#project-records .mp-toggle,#awards .resume-title>*,#awards .mp-row,#awards .mp-toggle,.tools-section .resume-title>*,.tools-section .sw-group,.tools-section .skill-legend li';
+(()=>{const sel='#career .resume-title>.kicker,#career .resume-title>h2,#career .career-record,#career .career-intern-note,#method .methodology-heading .kicker,#method .methodology-heading h2,#method .methodology-heading>p,#method .method-step,#method .method-panel,#project-records .resume-title>*,#project-records .mp-row,#project-records .mp-toggle,#awards .resume-title>*,#awards .mp-row,#awards .mp-toggle,.tools-section .resume-title>*,.tools-section .sw-group,.tools-section .skill-legend li';
 const els=[...document.querySelectorAll(sel)];if(!els.length)return;let on=null,queued=false,next=0;
 const setup=v=>{on=v;els.forEach(e=>{e.classList.toggle('rr',v);e.classList.remove('rr-on');e.style.removeProperty('--rr-d')})};
 const hide=e=>{e.style.transition='none';e.classList.remove('rr-on');void e.offsetWidth;e.style.transition=''};
 function update(){queued=false;const v=wide.matches&&!reduced.matches;if(v!==on)setup(v);if(!v)return;const h=innerHeight,now=performance.now();if(next<now)next=now;
  for(const e of els){if(!e.offsetParent)continue;const r=e.getBoundingClientRect(),shown=e.classList.contains('rr-on');
   if(!shown&&r.bottom<0){e.style.setProperty('--rr-d','0ms');e.classList.add('rr-on');continue}
-  if(!shown&&r.top<h*.88){const d=Math.min(next-now,900);e.style.setProperty('--rr-d',Math.round(d)+'ms');e.classList.add('rr-on');next=now+d+75}
+  if(!shown&&(r.top<h*.88||r.bottom<h-8)){const d=Math.min(next-now,900);e.style.setProperty('--rr-d',Math.round(d)+'ms');e.classList.add('rr-on');next=now+d+75}
   else if(shown&&r.top>h){hide(e)}}}
 function request(){if(!queued){queued=true;requestAnimationFrame(update)}}
 addEventListener('scroll',request,{passive:true});addEventListener('resize',request,{passive:true});document.addEventListener('click',e=>{if(e.target.closest('.mp-toggle'))setTimeout(request,30)});update()})();

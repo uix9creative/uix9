@@ -1307,3 +1307,5 @@ section#method.is-cycle .method-step:not(.is-active)>h3,section#method.is-cycle 
 @media(min-width:761px){.resume-footer{height:108px!important;min-height:0!important;padding-top:0!important;padding-bottom:0!important;align-items:center!important}}
 /* 화면 폭 1699px 이하: 맨 아래에서 맨 위로 버튼이 저작권 문구를 덮으므로 저작권 문구를 숨김 */
 @media(max-width:1699px){.resume-footer .footer-bottom{display:none!important}}
+/* 경력: 머무는 동안 스크롤로 행이 나타나던 방식 대신, 다른 화면처럼 화면에 들어오는 순서대로 제목 → 행이 떠오름(seq-reveal의 rr) */
+#career .resume-title>.kicker,#career .resume-title>h2,#career .career-record,#career .career-intern-note{animation:none!important}
