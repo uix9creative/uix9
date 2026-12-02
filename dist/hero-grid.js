@@ -30,7 +30,7 @@ if(host&&canvas){const ctx=canvas.getContext('2d');const reduced=matchMedia('(pr
    for(const a of agents){a.t+=dt;while(a.t>=STEP_MS){a.t-=STEP_MS;moveAgent(a)}}
    if(now>nextRipple){const L=dots.filter(d=>d.l),src=L.length?L[Math.floor(Math.random()*L.length)]:{x:ox+Math.random()*(w-2*ox),y:oy+Math.random()*(h-2*oy)};ripples.push({x:src.x,y:src.y,r:0});nextRipple=now+5000+Math.random()*3000}
    const decay=Math.pow(.955,dt/16.7);for(let n=0;n<heat.length;n++)heat[n]*=decay;
-   for(const rp of ripples){rp.r+=dt*.12;const amp=.7*(1-rp.r/RIP);if(amp<=0)continue;const i0=Math.max(0,Math.floor((rp.x-rp.r-16-ox)/GAP)),i1=Math.min(cols-1,Math.ceil((rp.x+rp.r+16-ox)/GAP)),j0=Math.max(0,Math.floor((rp.y-rp.r-16-oy)/GAP)),j1=Math.min(rows-1,Math.ceil((rp.y+rp.r+16-oy)/GAP));
+   for(const rp of ripples){rp.r+=dt*.2;const amp=.7*(1-rp.r/RIP);if(amp<=0)continue;const i0=Math.max(0,Math.floor((rp.x-rp.r-16-ox)/GAP)),i1=Math.min(cols-1,Math.ceil((rp.x+rp.r+16-ox)/GAP)),j0=Math.max(0,Math.floor((rp.y-rp.r-16-oy)/GAP)),j1=Math.min(rows-1,Math.ceil((rp.y+rp.r+16-oy)/GAP));
     for(let j=j0;j<=j1;j++)for(let i=i0;i<=i1;i++){const n=idx(i,j),dd=Math.abs(Math.hypot(dots[n].x-rp.x,dots[n].y-rp.y)-rp.r);if(dd<14)heat[n]=Math.min(1,Math.max(heat[n],amp*(1-dd/14)))}}
    ripples=ripples.filter(rp=>rp.r<RIP);
    // 사진 뒤의 가상 마우스: 인물 상반신 쪽을 중심으로 점들이 항상 은은하게 밀려나 있고, 천천히 숨 쉬듯 커졌다 작아집니다.
