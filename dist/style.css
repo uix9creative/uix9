@@ -1403,3 +1403,5 @@ section#method.is-cycle .method-step:not(.is-active)>h3,section#method.is-cycle 
 #certifications .lead-steps button:hover{border-color:#8a8a8a;border-bottom-color:transparent}
 #certifications .lead-steps button+button:hover{position:relative;z-index:1;box-shadow:-1px 0 0 #8a8a8a}
 #certifications .lead-steps button.is-on,#certifications .lead-steps button.is-on:hover{position:relative;z-index:2;border-color:var(--section-accent,#00c853);border-bottom-color:transparent;box-shadow:none}
+/* 리더십 탭 너비 통일(JS가 --tab-w 계산), 글자는 가운데 정렬 */
+#certifications .lead-steps button{width:var(--tab-w,auto);justify-content:center;flex:0 0 auto}

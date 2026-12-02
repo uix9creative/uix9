@@ -123,4 +123,6 @@ addEventListener('resize',()=>{update();paint();fitLab()},{passive:true});setTim
 const line=()=>{const b=steps[cur];if(!bar||!b)return;bar.style.setProperty('--l',b.offsetLeft+'px');bar.style.setProperty('--r',(b.offsetLeft+b.offsetWidth)+'px')};
 const set=k=>{cur=k;cases.forEach((c,i)=>{c.classList.toggle('is-on',i===k);if(i===k)c.removeAttribute('aria-hidden');else c.setAttribute('aria-hidden','true')});steps.forEach((b,i)=>{b.classList.toggle('is-on',i===k);b.setAttribute('aria-selected',String(i===k));b.tabIndex=i===k?0:-1});line()};
 steps.forEach((b,i)=>{b.addEventListener('click',()=>set(i));b.addEventListener('keydown',e=>{if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();const n=(i+(e.key==='ArrowRight'?1:steps.length-1))%steps.length;steps[n].focus();set(n)}})});
-addEventListener('resize',line,{passive:true});if(document.fonts&&document.fonts.ready)document.fonts.ready.then(line);set(0)})();
+// 탭 너비 통일: 모든 탭을 굵게 했을 때의 가장 긴 탭 폭으로 맞춰, 선택(굵게)해도 탭 크기가 변하지 않게 합니다.
+const fit=()=>{if(!bar)return;bar.style.removeProperty('--tab-w');steps.forEach(b=>b.style.fontWeight='600');const w=Math.ceil(Math.max(...steps.map(b=>b.getBoundingClientRect().width)));steps.forEach(b=>b.style.fontWeight='');bar.style.setProperty('--tab-w',w+'px');line()};
+addEventListener('resize',fit,{passive:true});if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fit);set(0);fit()})();
