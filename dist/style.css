@@ -1611,3 +1611,6 @@ section#awards .mp-row :is(.mp-client,.mp-name,.mp-role){font-size:18px!importan
 section#awards .mp-row .mp-paren{font-size:18px!important}
 /* 수상 표: 글자 18px로 커지면서 오른쪽 기관명이 두 줄이 되지 않도록 마지막 칸 248 → 272px */
 @media(min-width:761px){section#awards .mp-row{grid-template-columns:154px 80px minmax(0,1fr) 272px!important}}
+/* 안내 문구: 아이콘은 영역 색으로 채운 원 + 흰 느낌표. 위치는 표 맨 윗줄 위 16px(제목 블록 아래로 26px = 제목→표 간격 42 − 16) */
+#project-records .resume-title>.mp-hint{bottom:-26px!important}
+#project-records .resume-title>.mp-hint svg{width:16px;height:16px;color:var(--section-accent)}
