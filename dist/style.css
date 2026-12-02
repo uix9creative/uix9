@@ -1368,8 +1368,6 @@ section#method.is-cycle .method-step:not(.is-active)>h3,section#method.is-cycle 
 #certifications .lead-steps button.is-on i{color:var(--section-accent,#00c853)}
 #certifications .lead-title .lead-steps{margin-top:34px;gap:10px!important}
 #certifications .lead-title{margin-bottom:24px!important}
-/* 리더십 사례 번호: 사례 제목 앞(01.) */
-#certifications .cert-name h3 .lead-no{color:#fff;font-weight:600;margin-right:10px}
 /* 탭과 사례 제목 사이 간격 +10px (24 → 34px) */
 #certifications .lead-title{margin-bottom:34px!important}
 /* 리더십 탭: 네모 탭이 붙어 있고, 선택 탭은 녹색 직선(위·좌·우)으로 열려 아래 녹색 기준선(본문 상단)과 이어짐.
