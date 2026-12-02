@@ -1381,3 +1381,6 @@ section#method.is-cycle .method-step:not(.is-active)>h3,section#method.is-cycle 
 #certifications .lead-steps button.is-on{position:relative;z-index:1;border-color:var(--section-accent,#00c853);border-bottom-color:transparent;background:rgba(0,200,83,.12)}
 /* 탭 기준선과 사례 제목 사이 30px (34 → 30) */
 #certifications .lead-title{margin-bottom:30px!important}
+/* 리더십 탭: 선택 탭 배경 없음, 탭 높이 +8px(위아래 여백 10 → 14px) */
+#certifications .lead-steps button{padding-top:14px;padding-bottom:14px}
+#certifications .lead-steps button.is-on{background:none}
