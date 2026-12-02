@@ -1433,3 +1433,5 @@ section#career.sec-clamp:after{height:260px}
 #career .career-record h3 .career-en{margin-top:0!important;padding:0!important}
 #career .career-record h3{gap:0!important}
 #career .career-record h3 .career-en{font-size:15px!important}
+/* 경력: 회사 구분 칩(대기업·스타트업·벤처기업·디지털에이전시), 영문 회사명 오른쪽 */
+#career .career-record h3 .career-type{display:inline-block;align-self:center;margin-left:10px;padding:2px 8px;border:1px solid #d6d6d6;border-radius:30px;font-size:12px;line-height:1.5;font-weight:400;color:#777;letter-spacing:0}
