@@ -1,7 +1,7 @@
 // 디자인 스타일 가이드(docs/DESIGN_GUIDE.md) 자동 점검: 1440×900에서 각 영역의 제목 위치·제목→본문 간격·글자 크기 단계를 확인합니다.
 // 사용: python3 -m http.server 4173 --directory dist 실행 후 node scripts/check_design.js
 const {chromium}=require('playwright');
-const SCALE=[12,13,14,15,16,17,18,20,22,26,30,32,42,48,84];
+const SCALE=[12,13,14,15,16,17,18,20,22,23,26,30,32,42,48,84];
 (async()=>{const b=await chromium.launch();const p=await (await b.newContext({viewport:{width:1440,height:900}})).newPage();
 await p.goto('http://localhost:4173/');await p.waitForTimeout(1500);
 const ids=await p.evaluate(()=>[...document.querySelectorAll('.dot-nav a[data-target]')].map(a=>a.dataset.target).filter(x=>x!=='top'));
