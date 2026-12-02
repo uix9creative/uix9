@@ -89,9 +89,10 @@ const expand=s=>{const before=s.getBoundingClientRect().top,h0=s.offsetHeight;op
  const after=s.getBoundingClientRect().top;if(Math.abs(after-before)>1)scrollBy({top:after-before,behavior:'instant'});
  const full=s.scrollHeight;s.style.setProperty('max-height',h0+'px','important');s.style.setProperty('overflow','hidden','important');void s.offsetHeight;s.style.transition='max-height .7s cubic-bezier(.2,.7,.2,1)';s.style.setProperty('max-height',full+'px','important');
  setTimeout(()=>{s.style.removeProperty('max-height');s.style.removeProperty('overflow');s.style.transition='';dispatchEvent(new Event('resize'));dispatchEvent(new Event('scroll'))},760)};
-const collapse=s=>{const anchor=s.closest('.stage-fg-track')||s,target=Math.round(anchor.getBoundingClientRect().top+scrollY);let fired=false;
- const done=()=>{if(fired)return;fired=true;removeEventListener('scrollend',done);opened.delete(s);s.classList.remove('is-open');older(s,false);setDwell(s,false);check();scrollTo({top:Math.round(anchor.getBoundingClientRect().top+scrollY),behavior:'instant'});dispatchEvent(new Event('resize'));dispatchEvent(new Event('scroll'))};
- if(Math.abs(scrollY-target)<4){done();return}addEventListener('scrollend',done);setTimeout(done,1400);scrollTo({top:target,behavior:'smooth'})};
+// 접기: 부드러운 스크롤·행 등장 효과 없이 즉시 접고, 섹션 맨 위로 바로 이동합니다(다시 나타나는 행은 이미 보인 상태로 고정).
+const collapse=s=>{const anchor=s.closest('.stage-fg-track')||s;s.classList.add('sec-snap');s.querySelectorAll('.rr,.sq-item').forEach(n=>n.classList.add(n.classList.contains('rr')?'rr-on':'sq-on'));
+ opened.delete(s);s.classList.remove('is-open');older(s,false);setDwell(s,false);check();scrollTo({top:Math.round(anchor.getBoundingClientRect().top+scrollY),behavior:'instant'});dispatchEvent(new Event('resize'));dispatchEvent(new Event('scroll'));
+ requestAnimationFrame(()=>requestAnimationFrame(()=>s.classList.remove('sec-snap')))};
 const btnFor=s=>{let b=s.querySelector(':scope>.sec-more');if(!b){b=document.createElement('button');b.type='button';b.className='sec-more';b.innerHTML='더보기'+icon('M6 9l6 6 6-6');b.addEventListener('click',()=>expand(s));s.appendChild(b);const c=document.createElement('button');c.type='button';c.className='sec-less';c.innerHTML='접기'+icon('M6 15l6-6 6 6');c.addEventListener('click',()=>collapse(s));s.appendChild(c)}return b};
 // 더보기 표시 기준: 화면 안에 내용(마지막 요소 + 아래 여유 80px = 맨 위로 버튼 높이 이상)이 다 들어가면 숨기고, 넘칠 때만 가림 + 더보기를 보여 줍니다(브라우저 높이에 따라 자동).
 // 위치는 등장 효과의 이동(translate)이 빠진 배치 기준(offsetTop)으로 재서, 효과 진행 중에도 판단이 바뀌지 않게 합니다.

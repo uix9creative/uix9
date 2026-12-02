@@ -1481,3 +1481,6 @@ section#career.sec-clamp:after{height:260px}
 #awards .mp-row.is-cert .mp-name:before{-webkit-mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 1a7.6 7.6 0 1 1 0 15.2a7.6 7.6 0 1 1 0-15.2zM7.5 16.28A8.9 8.9 0 0 0 16.5 16.28V23l-4.5-2.5L7.5 23z'/%3E%3C/svg%3E")!important;mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 1a7.6 7.6 0 1 1 0 15.2a7.6 7.6 0 1 1 0-15.2zM7.5 16.28A8.9 8.9 0 0 0 16.5 16.28V23l-4.5-2.5L7.5 23z'/%3E%3C/svg%3E")!important}
 #awards .mp-row:not(.is-award):not(.is-cert) .mp-name{padding-left:26px}
 
+
+/* 접기 직후 한 프레임 동안 등장 효과·전환을 끔(즉시 적용) */
+section.sec-snap,section.sec-snap *{transition:none!important;animation:none!important}
