@@ -1369,3 +1369,11 @@ section#method.is-cycle .method-step:not(.is-active)>h3,section#method.is-cycle 
 #certifications .lead-steps button+button{margin-left:0}
 #certifications .lead-steps button:hover{color:#fff;border-color:#888;background:none}
 #certifications .lead-steps button.is-on{color:#fff;font-weight:600;border-color:var(--section-accent,#00c853);background:rgba(0,200,83,.12)}
+/* 리더십 탭: 이전 탭 크기(14px, 여백 10·18px, 번호 포함)에 모서리만 둥근 원형(pill). 선택은 녹색 테두리 + 옅은 녹색 배경 */
+#certifications .lead-steps button{padding:10px 18px;border:1px solid rgba(255,255,255,.22);border-radius:999px;font-size:14px;line-height:1;color:rgba(255,255,255,.55);font-weight:400;gap:8px}
+#certifications .lead-steps button i{font-size:12px;color:rgba(255,255,255,.4)}
+#certifications .lead-steps button:hover{color:#fff;border-color:rgba(255,255,255,.45);background:rgba(255,255,255,.06)}
+#certifications .lead-steps button.is-on{color:#fff;font-weight:600;border-color:var(--section-accent,#00c853);background:rgba(0,200,83,.12)}
+#certifications .lead-steps button.is-on i{color:var(--section-accent,#00c853)}
+#certifications .lead-title .lead-steps{margin-top:34px;gap:10px!important}
+#certifications .lead-title{margin-bottom:24px!important}
