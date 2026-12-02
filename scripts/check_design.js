@@ -18,6 +18,8 @@ for(const id of ids){await p.evaluate(id=>document.querySelector('.dot-nav a[dat
   const t=h2.closest('.resume-title');if(t&&!t.classList.contains('lead-title')){let n=t.nextElementSibling;while(n&&!n.offsetParent)n=n.nextElementSibling;if(n){const g=Math.round(n.getBoundingClientRect().top-hr.bottom);if(g!==42)out.push('제목→본문 간격 '+g+'px (기준 42)')}}
   const bad=new Set();s.querySelectorAll('*').forEach(e=>{if(!e.offsetParent||e.closest('.sw-tools')||![...e.childNodes].some(n=>n.nodeType===3&&n.textContent.trim()))return; /* 기술 스택 도구명은 칸 폭에 맞춘 자동 크기라 제외 */const f=parseFloat(getComputedStyle(e).fontSize);if(!SCALE.includes(f))bad.add(f+'px「'+e.textContent.trim().slice(0,10)+'」')});
   if(bad.size)out.push('단계 밖 글자 크기: '+[...bad].slice(0,6).join(', '));
+  const frac=new Set();s.querySelectorAll('*').forEach(e=>{if(!e.offsetParent||![...e.childNodes].some(n=>n.nodeType===3&&n.textContent.trim()))return;const f=parseFloat(getComputedStyle(e).fontSize);if(Math.abs(f-Math.round(f))>0.001)frac.add(f+'px')});
+  if(frac.size)out.push('소수점 글자 크기(정수여야 함): '+[...frac].join(', '));
   if(!getComputedStyle(s).getPropertyValue('--section-accent').trim())out.push('영역 색(--section-accent) 없음');
   return out},[id,SCALE]);
  if(r.length){fail++;console.log('✗',id,'\n  - '+r.join('\n  - '))}else console.log('✓',id)}

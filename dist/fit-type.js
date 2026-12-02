@@ -6,5 +6,5 @@
  const natural=r=>{const c=r.cloneNode(true);c.style.cssText='position:absolute;left:-9999px;top:0;visibility:hidden;white-space:nowrap;width:auto;display:block';c.querySelectorAll('.sw-tool').forEach(e=>e.style.setProperty('font-size',BASE+'px','important'));r.parentNode.appendChild(c);const w=c.getBoundingClientRect().width;c.remove();return w};
  const fit=()=>{if(innerWidth<=1100){wall.style.removeProperty('--sw-fs');return}
   const avail=Math.min(...rows.map(r=>r.clientWidth));const widest=Math.max(...rows.map(natural));if(!avail||!widest)return;
-  const fs=Math.max(MIN,Math.min(MAX,Math.floor(BASE*avail/widest*10)/10-.2));wall.style.setProperty('--sw-fs',fs+'px')};
+  const fs=Math.max(MIN,Math.min(MAX,Math.floor(BASE*avail/widest-.2)));/* 소수점 없이 정수(내림) */wall.style.setProperty('--sw-fs',fs+'px')};
  fit();addEventListener('resize',fit,{passive:true});document.fonts&&document.fonts.ready.then(fit);addEventListener('load',fit)})();
