@@ -1394,3 +1394,5 @@ section#method.is-cycle .method-step:not(.is-active)>h3,section#method.is-cycle 
 #certifications .lead-steps button.is-on:hover i{color:var(--section-accent,#00c853)}
 #certifications .lead-steps button+button{margin-left:0;border-left-width:0}
 #certifications .lead-steps button+button.is-on{margin-left:-1px;border-left-width:1px}
+/* 리더십 탭: 번호도 글자와 같은 색 전환(0.25s ease) */
+#certifications .lead-steps button i{transition:color .25s ease}
