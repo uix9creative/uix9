@@ -1631,3 +1631,7 @@ section#project-records .mp-row.has-page .mp-role{position:relative}
 section#project-records .mp-row.has-page .mp-role:after{content:'';position:absolute;right:2px;top:50%;width:20px;height:20px;margin-top:-10px;background:#111;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12h14M13 6l6 6-6 6'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12h14M13 6l6 6-6 6'/%3E%3C/svg%3E") center/contain no-repeat;transition:background-color .08s linear,transform .15s ease-out}
 section#project-records .mp-row.has-page:hover .mp-role:after{background:var(--section-accent);transform:translateX(3px)}
 section#project-records .mp-row.has-page.is-nudge .mp-role:after{animation:mhNudge .7s ease-in-out}
+/* 경력 표 행 높이 늘림(답답함 해소): 위아래 여백 15.5 → 21px (인턴 경력 포함) */
+section#career .career-record{padding-top:21px!important;padding-bottom:21px!important}
+/* 첫 행은 진한 검정 윗줄 때문에 글자가 더 붙어 보여 위 여백만 4px 더 줌(시각 보정) */
+section#career .career-records>.career-record:first-child{padding-top:25px!important}
