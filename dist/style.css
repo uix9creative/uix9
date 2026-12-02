@@ -1481,6 +1481,3 @@ section#career.sec-clamp:after{height:260px}
 #awards .mp-row.is-cert .mp-name:before{-webkit-mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 1a7.6 7.6 0 1 1 0 15.2a7.6 7.6 0 1 1 0-15.2zM7.5 16.28A8.9 8.9 0 0 0 16.5 16.28V23l-4.5-2.5L7.5 23z'/%3E%3C/svg%3E")!important;mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 1a7.6 7.6 0 1 1 0 15.2a7.6 7.6 0 1 1 0-15.2zM7.5 16.28A8.9 8.9 0 0 0 16.5 16.28V23l-4.5-2.5L7.5 23z'/%3E%3C/svg%3E")!important}
 #awards .mp-row:not(.is-award):not(.is-cert) .mp-name{padding-left:26px}
 
-/* 강의 아이콘: 발표 화면(스크린+받침), 수상·자격과 같은 크기·색 */
-#awards .mp-row.is-lecture .mp-name:before{content:'';display:inline-block;width:19px;height:19px;margin-right:7px;vertical-align:-3.5px;background:#f5b800;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M3 3h18v12.5H3zM10.8 15.5h2.4v3.5h-2.4zM7 19h10v2.5H7z'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M3 3h18v12.5H3zM10.8 15.5h2.4v3.5h-2.4zM7 19h10v2.5H7z'/%3E%3C/svg%3E") center/contain no-repeat}
-#awards .mp-row.is-lecture .mp-name{padding-left:0!important}
