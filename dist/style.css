@@ -1473,3 +1473,5 @@ section#career.sec-clamp:after{height:260px}
 #awards .mp-row.is-award .mp-name:before,#awards .mp-row.is-cert .mp-name:before{width:19px!important;height:19px!important;vertical-align:-3.5px!important;margin-right:7px!important}
 /* 수상·자격·강의·교육: 연도–구분–내용 간격을 각각 24px씩 넓혀 내용을 오른쪽 기관 열 쪽으로(연도 130→154, 구분 56→80, 기관 열 위치는 그대로) */
 @media(min-width:761px){#awards .mp-row{grid-template-columns:154px 80px minmax(0,1fr) 248px!important}}
+/* 주요 프로젝트: 수상 화면과 같이 연도–회사–내용 간격을 각각 24px씩 넓힘(연도 130→154, 회사 150→174, 오른쪽 역할 열 위치는 그대로) */
+@media(min-width:761px){#project-records .mp-row{grid-template-columns:154px 174px minmax(0,1fr) 200px!important}}
