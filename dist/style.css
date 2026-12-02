@@ -1255,3 +1255,5 @@ section#method.is-cycle .method-step:not(.is-active)>h3,section#method.is-cycle 
 #method .method-step.is-active .ms-head{background:#f7f7f7}
 #method .method-step.is-active .ms-dot{box-shadow:0 0 0 4px #f7f7f7,0 0 0 6px #ffd600}
 @keyframes msRun{from{width:0}to{width:calc(100% + 28px - var(--ms-head,0px))}}
+/* 진행선은 지금 단계 칸의 오른쪽 끝에서 멈춤 */
+@keyframes msRun{from{width:0}to{width:calc(100% - var(--ms-head,0px))}}
