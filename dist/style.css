@@ -1230,3 +1230,7 @@ section.is-open{padding-bottom:56px!important}
 .sec-clamp>.sec-more{bottom:72px}
 .sec-clamp:after{height:356px}
 section#awards.immersive-panel.is-open,section#project-records.immersive-panel.is-open,section.immersive-panel.is-open{padding-bottom:56px!important}
+/* 보유 기술: 영역 이름과 도구 사이 간격 +20px */
+.tools-section .sw-group{grid-template-columns:184px minmax(0,1fr)}
+@media(max-width:760px){.tools-section .sw-group{grid-template-columns:1fr}}
+@media(min-width:761px) and (max-width:1400px){.tools-section .skill-wall{font-size:2.18vw}}
