@@ -1396,3 +1396,10 @@ section#method.is-cycle .method-step:not(.is-active)>h3,section#method.is-cycle 
 #certifications .lead-steps button+button.is-on{margin-left:-1px;border-left-width:1px}
 /* 리더십 탭: 번호도 글자와 같은 색 전환(0.25s ease) */
 #certifications .lead-steps button i{transition:color .25s ease}
+/* 리더십 탭: 비선택 글자 조금 더 밝게(55→72%, 번호 40→58%).
+   테두리를 불투명 회색으로 바꿔 겹쳐도 진해지지 않게 하고, 오버 시 왼쪽 경계선(앞 탭과 공유)도 함께 밝아지도록 그림자로 덧그림 */
+#certifications .lead-steps button{color:rgba(255,255,255,.72);border-color:#474747;border-bottom-color:transparent;transition:color .25s ease,border-color .25s ease,box-shadow .25s ease}
+#certifications .lead-steps button i{color:rgba(255,255,255,.58)}
+#certifications .lead-steps button:hover{border-color:#8a8a8a;border-bottom-color:transparent}
+#certifications .lead-steps button+button:hover{position:relative;z-index:1;box-shadow:-1px 0 0 #8a8a8a}
+#certifications .lead-steps button.is-on,#certifications .lead-steps button.is-on:hover{position:relative;z-index:2;border-color:var(--section-accent,#00c853);border-bottom-color:transparent;box-shadow:none}
