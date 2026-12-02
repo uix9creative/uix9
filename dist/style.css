@@ -1292,3 +1292,7 @@ section#method.is-cycle .method-step:not(.is-active)>h3,section#method.is-cycle 
 /* 메뉴 2단: 성과(검은 화면) 항목은 들여쓰기 */
 .dot-nav li.is-sub a{padding-left:9px}
 .dot-nav-mark{transition:width .22s cubic-bezier(.2,.7,.2,1),height .22s cubic-bezier(.2,.7,.2,1),top .3s ease,left .3s ease,background-color .3s ease}
+/* 마우스를 올린 막대도 그 화면의 강조색으로 표시 */
+.dot-nav a.is-hover i{opacity:0!important}
+.dot-nav-hover{opacity:0;transition:width .22s cubic-bezier(.2,.7,.2,1),height .22s cubic-bezier(.2,.7,.2,1),opacity .15s ease}
+.dot-nav-hover.is-show{opacity:1}
