@@ -1,5 +1,5 @@
 // 첫 화면 배경: 거의 안 보이는 촘촘한 점 격자.
-// 1) 가만히 있을 때: 3~5초마다 AX 글자 안의 한 점에서 옅은 푸른 잔물결이 퍼집니다(AX가 신호를 내보내는 중심).
+// 1) 가만히 있을 때: 5~8초마다 AX 글자 안의 한 점에서 옅은 푸른 잔물결이 퍼집니다(AX가 신호를 내보내는 중심).
 //    격자를 따라 흐르던 직선 신호는 AGENTS=0으로 꺼 두었습니다.
 // 2) 사진 왼쪽에 큰 AX 글자가 점으로 은은하게 새겨져 있고, 인물과 겹친 부분은 사진 뒤로 숨습니다.
 //    (ANCHOR=true로 바꾸면) 사진 뒤에 가상의 마우스가 있는 것처럼 인물 둘레로 점들이 은은하게 밀려나 배경과 사진이 이어져 보입니다.
@@ -28,9 +28,9 @@ if(host&&canvas){const ctx=canvas.getContext('2d');const reduced=matchMedia('(pr
  const frame=now=>{raf=0;const dt=Math.min(64,now-(last||now));last=now;
   if(!reduced.matches){
    for(const a of agents){a.t+=dt;while(a.t>=STEP_MS){a.t-=STEP_MS;moveAgent(a)}}
-   if(now>nextRipple){const L=dots.filter(d=>d.l),src=L.length?L[Math.floor(Math.random()*L.length)]:{x:ox+Math.random()*(w-2*ox),y:oy+Math.random()*(h-2*oy)};ripples.push({x:src.x,y:src.y,r:0});nextRipple=now+3000+Math.random()*2000}
+   if(now>nextRipple){const L=dots.filter(d=>d.l),src=L.length?L[Math.floor(Math.random()*L.length)]:{x:ox+Math.random()*(w-2*ox),y:oy+Math.random()*(h-2*oy)};ripples.push({x:src.x,y:src.y,r:0});nextRipple=now+5000+Math.random()*3000}
    const decay=Math.pow(.955,dt/16.7);for(let n=0;n<heat.length;n++)heat[n]*=decay;
-   for(const rp of ripples){rp.r+=dt*.12;const amp=1.15*(1-rp.r/RIP);if(amp<=0)continue;const i0=Math.max(0,Math.floor((rp.x-rp.r-16-ox)/GAP)),i1=Math.min(cols-1,Math.ceil((rp.x+rp.r+16-ox)/GAP)),j0=Math.max(0,Math.floor((rp.y-rp.r-16-oy)/GAP)),j1=Math.min(rows-1,Math.ceil((rp.y+rp.r+16-oy)/GAP));
+   for(const rp of ripples){rp.r+=dt*.12;const amp=.7*(1-rp.r/RIP);if(amp<=0)continue;const i0=Math.max(0,Math.floor((rp.x-rp.r-16-ox)/GAP)),i1=Math.min(cols-1,Math.ceil((rp.x+rp.r+16-ox)/GAP)),j0=Math.max(0,Math.floor((rp.y-rp.r-16-oy)/GAP)),j1=Math.min(rows-1,Math.ceil((rp.y+rp.r+16-oy)/GAP));
     for(let j=j0;j<=j1;j++)for(let i=i0;i<=i1;i++){const n=idx(i,j),dd=Math.abs(Math.hypot(dots[n].x-rp.x,dots[n].y-rp.y)-rp.r);if(dd<14)heat[n]=Math.min(1,Math.max(heat[n],amp*(1-dd/14)))}}
    ripples=ripples.filter(rp=>rp.r<RIP);
    // 사진 뒤의 가상 마우스: 인물 상반신 쪽을 중심으로 점들이 항상 은은하게 밀려나 있고, 천천히 숨 쉬듯 커졌다 작아집니다.
