@@ -1432,3 +1432,4 @@ section#career.sec-clamp:after{height:260px}
 #career .career-record h3{flex-direction:row!important;align-items:baseline!important;flex-wrap:nowrap!important;white-space:nowrap}
 #career .career-record h3 .career-en{margin-top:0!important;padding:0!important}
 #career .career-record h3{gap:0!important}
+#career .career-record h3 .career-en{font-size:15px!important}
