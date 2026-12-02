@@ -1484,3 +1484,64 @@ section#career.sec-clamp:after{height:260px}
 
 /* 접기 직후 한 프레임 동안 등장 효과·전환을 끔(즉시 적용) */
 section.sec-snap,section.sec-snap *{transition:none!important;animation:none!important}
+
+/* ===== 디자인 스타일 가이드 v1 적용 (docs/DESIGN_GUIDE.md) ===== */
+/* 1) 영역 색: 빨주노초파남보 7색을 메뉴 순서대로 반복. 흰 화면은 기본색, 어두운 화면은 같은 색상의 밝은 톤 */
+:root{--c-red:#ff2d20;--c-orange:#ff7a1a;--c-yellow:#ffde00;--c-green:#00c853;--c-blue:#0057ff;--c-indigo:#4338ca;--c-violet:#8a2be2;
+--c-red-d:#ff5a4f;--c-orange-d:#ff8f3d;--c-yellow-d:#ffde00;--c-green-d:#00d65a;--c-blue-d:#4d8dff;--c-indigo-d:#818cf8;--c-violet-d:#b384ff}
+#expertise{--section-accent:var(--c-red)!important}
+#education{--section-accent:var(--c-orange-d)!important}
+#career{--section-accent:var(--c-yellow)!important}
+#certifications{--section-accent:var(--c-green-d)!important}
+#project-records{--section-accent:var(--c-blue)!important}
+#certifications-2{--section-accent:var(--c-indigo-d)!important}
+#awards{--section-accent:var(--c-violet)!important}
+#certifications-3{--section-accent:var(--c-red-d)!important}
+#tech-stack{--section-accent:var(--c-orange)!important}
+#overseas{--section-accent:var(--c-yellow-d)!important}
+#method{--section-accent:var(--c-green)!important}
+#ax-award{--section-accent:var(--c-blue-d)!important}
+:is(#expertise,#education,#career,#certifications,#project-records,#certifications-2,#awards,#certifications-3,#tech-stack,#overseas,#method,#ax-award) .resume-title .kicker:before,
+:is(#expertise,#education,#career,#certifications,#project-records,#certifications-2,#awards,#certifications-3,#tech-stack,#overseas,#method,#ax-award) :is(.resume-title,.methodology-heading) .kicker:before,
+:is(#expertise,#education,#career,#certifications,#project-records,#certifications-2,#awards,#certifications-3,#tech-stack,#overseas,#method,#ax-award) :is(.resume-title,.methodology-heading) h2:after{background:var(--section-accent)!important}
+#expertise .expertise-number{color:var(--section-accent)!important}
+/* 어두운 성과 화면: 결과 원·연계 성과·숫자 단위는 모두 영역 색에서 파생 */
+:is(#overseas,#certifications,#certifications-2,#certifications-3,#ax-award) .cert-process>.ov-result{border-color:var(--section-accent)!important;background:color-mix(in srgb,var(--section-accent) 8%,transparent)!important}
+:is(#overseas,#certifications,#certifications-2,#certifications-3,#ax-award) .cert-process>.ov-result span{color:color-mix(in srgb,var(--section-accent) 55%,#fff)!important}
+/* AX 프로세스: 노란색 고정값을 영역 색으로 */
+#method .method-step:after{background:var(--section-accent)!important}
+#method .method-step.is-active .ms-dot{background:var(--section-accent)!important;box-shadow:0 0 0 4px #f7f7f7,0 0 0 6px var(--section-accent)!important}
+#method .mpn-points li:before{background:var(--section-accent)!important;box-shadow:none!important}
+#method .method-step h3{background-image:linear-gradient(transparent 58%,color-mix(in srgb,var(--section-accent) 35%,transparent) 58%,color-mix(in srgb,var(--section-accent) 35%,transparent) 92%,transparent 92%)!important}
+#method .method-step.is-active dl{border-top-color:var(--section-accent)!important}
+
+/* 2) 제목 블록 → 본문 간격 42px 통일 */
+:is(#career,#project-records,#awards,#tech-stack) .resume-title{margin-bottom:42px!important}
+#awards .resume-title+.main-projects,#tech-stack .skill-wall{margin-top:0!important}
+
+/* 3) 글자 크기 단계(12·13·14·15·16·17·18·20·22·26·30·32·34·42·48·84px)로 정리 */
+#expertise .expertise-item h3{font-size:26px!important}
+#expertise .expertise-item small,#expertise .expertise-item small span{font-size:13px!important}
+:is(.degree-tag,.cert-tag){font-size:13px!important}
+:is(.degree-school h3,.cert-name h3){font-size:30px!important}
+#certifications .cert-name h3{font-size:32px!important}
+.cert-name h3 .cert-en{font-size:15px!important}
+:is(.degree-inline,.degree-inline>*,.cert-inline,.cert-inline>*,.degree-extra p,.degree-extra p>*){font-size:14px!important}
+:is(.ov-facts dd,.ov-kpi b,.ov-kpi span:not(.ov-kpi strong span)){font-size:15px!important}
+:is(.degree-definition-label,.cert-definition-label,.degree-explanation>p,.cert-explanation>p){font-size:15px!important}
+:is(.engineering-process>div>b,.cert-process>div>b){font-size:14px!important}
+:is(.engineering-process>div>span,.cert-process>div>span){font-size:12px!important;line-height:1.45!important}
+.ov-chain-label{font-size:13px!important}
+#career .career-dur{font-size:14px!important}
+#career .career-sub{font-size:17px!important}
+#tech-stack .sw-cat{font-size:15px!important}
+@media(min-width:1280px){#tech-stack .sw-tool{font-size:32px!important}}
+#method .ms-phase{font-size:12px!important}
+#method :is(.ms-tools,.mpn-case){font-size:14px!important}
+#method .method-step dl dd{font-size:14px!important}
+/* 표 본문 17px 통일(경력 = 주요 프로젝트·수상) */
+#career .career-record>time,#career .career-record>:is(.career-type,.career-dept,.career-role,.career-duty){font-size:17px!important}
+section#certifications .lead-case .cert-name h3{font-size:32px!important}
+section#certifications .lead-case .cert-name h3 .cert-en{font-size:15px!important}
+section:is(#overseas,#certifications,#certifications-2,#certifications-3,#ax-award) .ov-kpi :is(b,div>span){font-size:15px!important}
+section#education .degree-extra :is(p,p>*){font-size:14px!important}
