@@ -1,9 +1,9 @@
 // 첫 화면 배경: 거의 안 보이는 촘촘한 점 격자.
-// 1) 가만히 있을 때: 5~8초마다 AX 글자 안의 한 점에서 옅은 붉은 잔물결(메인 영역 색)이 퍼집니다(AX가 신호를 내보내는 중심).
+// 1) 가만히 있을 때: 5~8초마다 AX 글자 안의 한 점에서 옅은 푸른 잔물결이 퍼집니다(AX가 신호를 내보내는 중심).
 //    격자를 따라 흐르던 직선 신호는 AGENTS=0으로 꺼 두었습니다.
 // 2) 사진 왼쪽에 큰 AX 글자가 점으로 은은하게 새겨져 있고, 인물과 겹친 부분은 사진 뒤로 숨습니다.
 //    (ANCHOR=true로 바꾸면) 사진 뒤에 가상의 마우스가 있는 것처럼 인물 둘레로 점들이 은은하게 밀려나 배경과 사진이 이어져 보입니다.
-// 3) 마우스가 다가오면 둘레의 점들이 스프링처럼 밀려나고(가운데 점은 제자리), 마우스 바로 아래 점들은 옅은 붉은 빛으로 커져 가운데가 비어 보이지 않습니다.
+// 3) 마우스가 다가오면 둘레의 점들이 스프링처럼 밀려나고(가운데 점은 제자리), 마우스 바로 아래 점들은 옅은 푸른 빛으로 커져 가운데가 비어 보이지 않습니다.
 //    떠나면 출렁이며 제자리로 돌아옵니다. 물결은 처음에 진하고 퍼질수록 빠르게 옅어집니다.
 // 4) 처음에는 AX 글자 정가운데에 마우스가 올라가 있는 상태로 보이고, 마우스가 들어오면 그때부터 마우스 위치에 효과가 적용됩니다.
 // 첫 화면이 보일 때만 움직이고, 동작 줄이기 설정에서는 정적인 격자만 그립니다.
@@ -29,7 +29,7 @@ if(host&&canvas){const ctx=canvas.getContext('2d');const reduced=matchMedia('(pr
    // 변화가 없는 점은 한 번에 모아 그려 성능을 아낍니다(점 간격이 촘촘해져 개수가 많기 때문).
    if(m<.01&&hq<.01&&c<.01){const P=d.l?letter:plain,r=d.l?rL:rP;P.moveTo(d.x+d.dx+r,d.y+d.dy);P.arc(d.x+d.dx,d.y+d.dy,r,0,6.2832);continue}
    const q=Math.max(hq,.55*c),a=BASE+LETTER*d.l+(PEAK-BASE)*m+.75*hq+.14*c,r=.7+.4*d.l+.8*m+1.1*hq+.6*c;
-   const cg=Math.round(255-165*q),cb=Math.round(255-175*q);ctx.fillStyle=`rgba(255,${cg},${cb},${Math.min(1,a).toFixed(3)})`;/* 메인 영역 색(빨강 밝은 톤 #ff5a4f) 쪽으로 물듦 */ctx.beginPath();ctx.arc(d.x+d.dx,d.y+d.dy,r,0,6.2832);ctx.fill()}
+   const cr=Math.round(255-115*q),cg=Math.round(255-75*q);ctx.fillStyle=`rgba(${cr},${cg},255,${Math.min(1,a).toFixed(3)})`;ctx.beginPath();ctx.arc(d.x+d.dx,d.y+d.dy,r,0,6.2832);ctx.fill()}
   ctx.fillStyle=`rgba(255,255,255,${BASE})`;ctx.fill(plain);ctx.fillStyle=`rgba(255,255,255,${BASE+LETTER})`;ctx.fill(letter);mask()};
  const frame=now=>{raf=0;const dt=Math.min(64,now-(last||now));last=now;core+=((active?1:0)-core)*.1;
   if(!reduced.matches){
