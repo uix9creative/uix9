@@ -1461,3 +1461,5 @@ section#career.sec-clamp:after{height:260px}
 .hero-intro:not(.intro-bgfade) .hero-revised .hero-dot-grid{opacity:0;animation:heroBgSafe .01s 9s forwards}
 .hero-intro .hero-revised .hero-dot-grid{transition:opacity 1.8s cubic-bezier(.3,0,.3,1)}
 .hero-revised .hero-dot-grid{opacity:1}
+/* 첫 화면 첫 줄 "18년 UX 경험으로," 색을 조금 어둡게(흰색 → 연회색) */
+.hero-revised .hero-statement .intro-light,.hero-revised .hero-statement .intro-light *{color:#b4b7bd!important}
