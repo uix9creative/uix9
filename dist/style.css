@@ -1314,3 +1314,5 @@ section#method.is-cycle .method-step:not(.is-active)>h3,section#method.is-cycle 
 /* 경력: 행 높이 4px 감소(위아래 여백 23.5→21.5px)로 하단 여유 확보, 인턴 문구 조금 더 진하게 */
 #career .career-record{padding-top:21.5px!important;padding-bottom:21.5px!important}
 #career .career-intern-note{color:#7d7d7d!important}
+/* 왼쪽 메뉴명: 11px/600 → 10px/400 */
+.dot-nav span{font-size:10px!important;font-weight:400!important}
