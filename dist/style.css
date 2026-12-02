@@ -1250,3 +1250,8 @@ section#method.is-cycle .method-step:not(.is-active)>h3,section#method.is-cycle 
 #method .ms-head{transition:background-color .35s ease}
 /* 진행선이 흰 카드 밖(다음 단계 쪽)으로 나가지 않도록, 칸 오른쪽 끝에서 멈춤 */
 @keyframes msRun{from{width:0}to{width:calc(100% - var(--ms-head,0px))}}
+/* 흰 카드 강조 제거(과함): 지금 단계는 그대로 두고 나머지 단계만 흐리게. 진행선은 다시 다음 단계 시작점까지 */
+#method .method-step.is-active{background:transparent;box-shadow:none}
+#method .method-step.is-active .ms-head{background:#f7f7f7}
+#method .method-step.is-active .ms-dot{box-shadow:0 0 0 4px #f7f7f7,0 0 0 6px #ffd600}
+@keyframes msRun{from{width:0}to{width:calc(100% + 28px - var(--ms-head,0px))}}
