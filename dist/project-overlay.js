@@ -7,7 +7,7 @@
  // iframe은 열 때마다 새로 만들고 닫을 때 지웁니다(같은 iframe의 주소를 바꾸면 브라우저 방문 기록이 쌓여 뒤로 가기·닫기가 어긋남).
  let frame=null,from=null,pushed=false,closing=false;
  const root=document.documentElement;
- const open=(href,link)=>{from=link;closing=false;frame=document.createElement('iframe');frame.title='프로젝트 상세';frame.src=href+(href.includes('?')?'&':'?')+'embed=1';dlg.appendChild(frame);root.classList.add('pj-lock');dlg.classList.remove('is-out');dlg.showModal();
+ const open=(href,link)=>{from=link;closing=false;frame=document.createElement('iframe');frame.title='프로젝트 상세';frame.src=href+(href.includes('?')?'&':'?')+'embed=1&t='+Date.now();/* 매번 새 주소로 열어 이전 스크롤 위치가 복원되지 않게 함 */dlg.appendChild(frame);root.classList.add('pj-lock');dlg.classList.remove('is-out');dlg.showModal();
   try{history.pushState({pjOverlay:1},'');pushed=true}catch(e){pushed=false}};
  const finish=()=>{if(!dlg.open)return;dlg.classList.add('is-out');setTimeout(()=>{dlg.close();dlg.classList.remove('is-out');frame&&frame.remove();frame=null;root.classList.remove('pj-lock');from&&from.focus({preventScroll:true})},320)};
  // 닫기 요청: 팝업을 열 때 넣어 둔 기록이 있으면 뒤로 가기로 지워(popstate에서 닫힘) 브라우저 뒤로 가기와 동작을 맞춥니다.

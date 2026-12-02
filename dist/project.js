@@ -3,6 +3,8 @@
 // 2) 상단 막대: 스크롤하면 아래 구분선을 보여 줍니다.
 // 3) 화면 확대: 갤러리 이미지를 누르면 원본 크기로 크게 보여 주고, Esc·바깥 클릭·닫기 버튼으로 닫습니다.
 (()=>{const root=document.documentElement;root.classList.add('js');
+ // 0) 다시 열어도 항상 맨 위부터 보이도록 브라우저의 스크롤 위치 복원을 끕니다.
+ try{history.scrollRestoration='manual'}catch(e){}scrollTo(0,0);addEventListener('pageshow',()=>scrollTo(0,0));
  // 4) 본문의 전체 화면 팝업 안에서 열렸을 때(?embed=1): '목록' 링크를 '닫기'로 바꾸고, 누르거나 Esc를 누르면 팝업을 닫도록 부모 페이지에 알립니다.
  const embed=window.parent!==window&&new URLSearchParams(location.search).has('embed');
  if(embed){root.classList.add('is-embed');const closeMsg=e=>{if(e)e.preventDefault();parent.postMessage('pj-close','*')};
