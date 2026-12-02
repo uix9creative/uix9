@@ -1334,3 +1334,8 @@ section#method.is-cycle .method-step:not(.is-active)>h3,section#method.is-cycle 
 .lead-cases>.lead-case:not(.is-on){opacity:0;translate:0 18px;visibility:hidden;pointer-events:none;transition:opacity .28s ease,translate .28s ease,visibility 0s .28s}
 @media(min-width:761px) and (prefers-reduced-motion:no-preference){.resume-foreground>.shutter-stage.has-cases{height:calc(var(--fg-height,100svh) + var(--bg-height,100svh) + var(--dwell,0px) + 230svh)}}
 @media(max-width:760px),(prefers-reduced-motion:reduce){.lead-steps{display:none}.lead-cases{gap:64px}.lead-cases>.lead-case{grid-area:auto;opacity:1!important;translate:none!important;visibility:visible!important;pointer-events:auto!important}}
+/* 리더십 02 주요 성과 아래 보조 문구 */
+#certifications .lead-chain-note{margin:10px 0 0;font-size:14px;line-height:1.5;color:#8b8e96}
+#certifications .lead-case .lead-chain-note{color:#8b8e96!important}
+/* 두 사례의 강조 숫자 위치 통일: 왼쪽 열을 세로로 늘리고 강조 숫자를 아래에 붙임(사례가 바뀌어도 숫자가 들썩이지 않음) */
+@media(min-width:761px){#certifications .lead-case{align-items:stretch}#certifications .lead-case>.cert-profile{display:flex;flex-direction:column}#certifications .lead-case .ov-facts{margin-bottom:30px}#certifications .lead-case .ov-kpi{margin-top:auto!important}}
