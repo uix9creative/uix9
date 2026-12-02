@@ -1589,3 +1589,6 @@ div.pj-overlay iframe{position:absolute;inset:0;width:100%;height:100%;border:0;
 div.pj-overlay iframe.is-on{visibility:visible}
 /* 마우스 오버: 행의 글자(고객사·프로젝트명·역할)와 화살표 모두 영역 색 */
 section#project-records .mp-row.has-page:hover :is(.mp-client,.mp-link,.mp-role){color:var(--section-accent)!important}
+/* 목록 행 마우스 오버 반응을 빠르게(0.2초 → 0.08초) */
+section#project-records .mp-row.has-page :is(.mp-client,.mp-link,.mp-role){transition:color .08s linear!important}
+section#project-records .mp-row.has-page:after{transition:background-color .08s linear,transform .15s ease-out!important}
