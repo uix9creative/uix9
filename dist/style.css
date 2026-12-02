@@ -1455,3 +1455,9 @@ section#career.sec-clamp:after{height:260px}
 /* 푸터: 이름(20px)과 소개 문구(14px)를 글자 아래선(baseline) 기준으로 정렬 — 상자 중앙 정렬 시 작은 글씨가 떠 보이던 문제 */
 .resume-footer>div:first-child{align-items:baseline!important}
 .resume-footer>div:first-child{position:relative;top:2px}
+/* 첫 화면 배경 A안: 옅은 점 격자(hero-grid.js). 글자·사진 뒤, 마우스 이벤트는 첫 화면이 받음 */
+.hero-revised{position:relative}
+.hero-revised .hero-dot-grid{position:absolute;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
+.hero-intro:not(.intro-bgfade) .hero-revised .hero-dot-grid{opacity:0;animation:heroBgSafe .01s 9s forwards}
+.hero-intro .hero-revised .hero-dot-grid{transition:opacity 1.8s cubic-bezier(.3,0,.3,1)}
+.hero-revised .hero-dot-grid{opacity:1}
