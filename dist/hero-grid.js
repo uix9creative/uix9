@@ -8,7 +8,7 @@
 // 첫 화면이 보일 때만 움직이고, 동작 줄이기 설정에서는 정적인 격자만 그립니다.
 const host=document.querySelector('.hero-profile'),canvas=document.querySelector('.hero-dot-grid');
 if(host&&canvas){const ctx=canvas.getContext('2d');const reduced=matchMedia('(prefers-reduced-motion: reduce)');
- const GAP=16,BASE=.05,PEAK=.32,CORE_R=95,R=290,PUSH=40,PUSH_A=30,RIP=380,ANCHOR=false,LETTER=.3,K=.11,DAMP=.8,AGENTS=0,STEP_MS=150;
+ const GAP=16,BASE=.05,PEAK=.22,CORE_R=95,R=290,PUSH=40,PUSH_A=30,RIP=380,ANCHOR=false,LETTER=.3,K=.11,DAMP=.8,AGENTS=0,STEP_MS=150;
  let core=0,w=0,h=0,cols=0,rows=0,ox=0,oy=0,mx=-9999,my=-9999,active=false,raf=0,visible=true,dots=[],heat=new Float32Array(0),agents=[],ripples=[],nextRipple=0,last=0;
  const idx=(i,j)=>j*cols+i;
  const portraitAnchor=()=>{const pt=host.querySelector('.hero-portrait img');if(!pt||!pt.naturalWidth)return null;const c=canvas.getBoundingClientRect(),r=pt.getBoundingClientRect(),sc=Math.min(r.width/pt.naturalWidth,r.height/pt.naturalHeight),iw=pt.naturalWidth*sc,ih=pt.naturalHeight*sc;return {x:r.left-c.left+r.width/2,y:r.top-c.top+r.height-ih*.62,r:Math.max(iw,ih*.55)*.95}};
@@ -24,14 +24,14 @@ if(host&&canvas){const ctx=canvas.getContext('2d');const reduced=matchMedia('(pr
   a.i+=a.di;a.j+=a.dj;if(a.i<0||a.i>=cols){a.di*=-1;a.i=Math.max(0,Math.min(cols-1,a.i))}if(a.j<0||a.j>=rows){a.dj*=-1;a.j=Math.max(0,Math.min(rows-1,a.j))}heat[idx(a.i,a.j)]=1};
  const mask=()=>{const pt=host.querySelector('.hero-portrait img');if(!pt||!pt.complete||!pt.naturalWidth)return;const c=canvas.getBoundingClientRect(),r=pt.getBoundingClientRect(),sc=Math.min(r.width/pt.naturalWidth,r.height/pt.naturalHeight),iw=pt.naturalWidth*sc,ih=pt.naturalHeight*sc;ctx.save();ctx.globalCompositeOperation='destination-out';ctx.drawImage(pt,r.left-c.left+(r.width-iw)/2,r.top-c.top+r.height-ih,iw,ih);ctx.restore()};
  const draw=()=>{ctx.clearRect(0,0,w,h);for(let n=0;n<dots.length;n++){const d=dots[n],m=Math.min(1,Math.hypot(d.dx,d.dy)/PUSH),c=core>.01?core*Math.max(0,1-Math.hypot(d.x-mx,d.y-my)/CORE_R)**1.5:0,q=Math.max(heat[n],.55*c);
-   const a=BASE+LETTER*d.l+(PEAK-BASE)*m+.5*heat[n]+.22*c,r=.8+.4*d.l+1.1*m+.9*heat[n]+.8*c;
+   const a=BASE+LETTER*d.l+(PEAK-BASE)*m+.75*heat[n]+.14*c,r=.8+.4*d.l+.8*m+1.1*heat[n]+.6*c;
    const cr=Math.round(255-115*q),cg=Math.round(255-75*q);ctx.fillStyle=`rgba(${cr},${cg},255,${Math.min(1,a).toFixed(3)})`;ctx.beginPath();ctx.arc(d.x+d.dx,d.y+d.dy,r,0,6.2832);ctx.fill()}mask()};
  const frame=now=>{raf=0;const dt=Math.min(64,now-(last||now));last=now;core+=((active?1:0)-core)*.1;
   if(!reduced.matches){
    for(const a of agents){a.t+=dt;while(a.t>=STEP_MS){a.t-=STEP_MS;moveAgent(a)}}
    if(now>nextRipple){const L=dots.filter(d=>d.l),src=L.length?L[Math.floor(Math.random()*L.length)]:{x:ox+Math.random()*(w-2*ox),y:oy+Math.random()*(h-2*oy)};ripples.push({x:src.x,y:src.y,r:0});nextRipple=now+5000+Math.random()*3000}
    const decay=Math.pow(.955,dt/16.7);for(let n=0;n<heat.length;n++)heat[n]*=decay;
-   for(const rp of ripples){rp.r+=dt*.2;const amp=.95*(1-rp.r/RIP)**2;if(amp<=0)continue;const i0=Math.max(0,Math.floor((rp.x-rp.r-16-ox)/GAP)),i1=Math.min(cols-1,Math.ceil((rp.x+rp.r+16-ox)/GAP)),j0=Math.max(0,Math.floor((rp.y-rp.r-16-oy)/GAP)),j1=Math.min(rows-1,Math.ceil((rp.y+rp.r+16-oy)/GAP));
+   for(const rp of ripples){rp.r+=dt*.2;const amp=(1-rp.r/RIP)**2;if(amp<=0)continue;const i0=Math.max(0,Math.floor((rp.x-rp.r-16-ox)/GAP)),i1=Math.min(cols-1,Math.ceil((rp.x+rp.r+16-ox)/GAP)),j0=Math.max(0,Math.floor((rp.y-rp.r-16-oy)/GAP)),j1=Math.min(rows-1,Math.ceil((rp.y+rp.r+16-oy)/GAP));
     for(let j=j0;j<=j1;j++)for(let i=i0;i<=i1;i++){const n=idx(i,j),dd=Math.abs(Math.hypot(dots[n].x-rp.x,dots[n].y-rp.y)-rp.r);if(dd<14)heat[n]=Math.min(1,Math.max(heat[n],amp*(1-dd/14)))}}
    ripples=ripples.filter(rp=>rp.r<RIP);
    // 사진 뒤의 가상 마우스: 인물 상반신 쪽을 중심으로 점들이 항상 은은하게 밀려나 있고, 천천히 숨 쉬듯 커졌다 작아집니다.
