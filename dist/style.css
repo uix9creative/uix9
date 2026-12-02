@@ -1465,3 +1465,5 @@ section#career.sec-clamp:after{height:260px}
 .hero-revised .hero-statement .intro-light,.hero-revised .hero-statement .intro-light *{color:#b4b7bd!important}
 /* AX 경진대회 대상: 건배 장면 유리잔이 밝아 막을 더 어둡게(왼쪽 0.9 → 0.94, 오른쪽 0.5 → 0.72) */
 #ax-award .cert-film-shade{background:linear-gradient(90deg,rgba(10,11,14,.94),rgba(10,11,14,.72))!important}
+/* 수상·자격·강의·교육: 트로피·자격증 아이콘을 이 화면의 메인 색(보라)으로 */
+#awards .mp-row.is-award .mp-name:before,#awards .mp-row.is-cert .mp-name:before{background:var(--section-accent)!important}
