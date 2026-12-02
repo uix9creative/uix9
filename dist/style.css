@@ -1452,3 +1452,6 @@ section#career.sec-clamp:after{height:260px}
 @media(min-width:761px) and (prefers-reduced-motion:no-preference){section.sec-fit{height:100svh!important;min-height:0!important;max-height:100svh!important;overflow:hidden!important}}
 /* 기술 스택: 마우스를 올리면 강조만 되고 클릭 동작은 없으므로 기본 화살표 커서 유지(글자 선택은 그대로 가능) */
 .tools-section .skill-wall,.tools-section .skill-wall *{cursor:default}
+/* 푸터: 이름(20px)과 소개 문구(14px)를 글자 아래선(baseline) 기준으로 정렬 — 상자 중앙 정렬 시 작은 글씨가 떠 보이던 문제 */
+.resume-footer>div:first-child{align-items:baseline!important}
+.resume-footer>div:first-child{position:relative;top:2px}
