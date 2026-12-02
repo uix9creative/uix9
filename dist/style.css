@@ -1412,3 +1412,6 @@ section#method.is-cycle .method-step:not(.is-active)>h3,section#method.is-cycle 
 #certifications .lead-title{margin-bottom:38px!important}
 #certifications .lead-case .cert-name h3{font-size:32.24px!important}
 #certifications .lead-case .cert-name h3 .cert-en{font-size:15.12px!important}
+/* 더보기로 펼친 화면(공통): 스크롤 등장 효과 없이 모든 내용을 바로 표시 */
+section.is-open .rr,section.is-open .reveal,section.is-open .sq-item{opacity:1!important;translate:none!important;transform:none!important;filter:none!important;transition:none!important}
+section.is-open .mp-row,section.is-open .mp-toggle,section.is-open .resume-title>*,section.is-open .career-record,section.is-open .career-sub{animation:none!important;opacity:1!important;translate:none!important}
