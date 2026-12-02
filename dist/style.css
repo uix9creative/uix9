@@ -1450,3 +1450,5 @@ section#career.sec-clamp:after{height:260px}
 #career .career-record time,#career .career-record time *{font-variant-numeric:normal!important}
 /* 내용은 화면에 다 들어가지만 아래 여백 때문에 화면보다 길어진 화면: 높이를 화면(100%)에 맞춤 */
 @media(min-width:761px) and (prefers-reduced-motion:no-preference){section.sec-fit{height:100svh!important;min-height:0!important;max-height:100svh!important;overflow:hidden!important}}
+/* 기술 스택: 마우스를 올리면 강조만 되고 클릭 동작은 없으므로 기본 화살표 커서 유지(글자 선택은 그대로 가능) */
+.tools-section .skill-wall,.tools-section .skill-wall *{cursor:default}
