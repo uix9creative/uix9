@@ -1336,7 +1336,29 @@ section#method.is-cycle .method-step:not(.is-active)>h3,section#method.is-cycle 
 /* 리더십 02 주요 성과 아래 보조 문구 */
 #certifications .lead-chain-note{margin:10px 0 0;font-size:14px;line-height:1.5;color:#8b8e96}
 #certifications .lead-case .lead-chain-note{color:#8b8e96!important}
-/* 두 사례의 강조 숫자 위치 통일: 왼쪽 열을 세로로 늘리고 강조 숫자를 아래에 붙임(사례가 바뀌어도 숫자가 들썩이지 않음) */
-@media(min-width:761px){#certifications .lead-case{align-items:stretch}#certifications .lead-case>.cert-profile{display:flex;flex-direction:column}#certifications .lead-case .ov-facts{margin-bottom:30px}#certifications .lead-case .ov-kpi{margin-top:auto!important}}
 /* 리더십 제목 옆 리더 경력 합계(경력 화면의 (18년 7개월)과 같은 형식) */
 #certifications .lead-total{display:inline;font-size:1em;font-weight:300;letter-spacing:inherit;color:#fff;margin-left:12px}
+/* 리더십 탭: 제목 아래 묶음 탭(얇은 회색 테두리 하나로 묶고, 선택된 탭만 녹색 테두리 + 옅은 녹색 배경) */
+#certifications .lead-steps{position:static!important;display:inline-flex!important;gap:0!important;margin-top:28px;border:1px solid rgba(255,255,255,.22);border-radius:6px;padding:3px;background:rgba(0,0,0,.18)}
+#certifications .lead-steps button{gap:8px;padding:10px 18px;border-radius:4px;border:1px solid transparent;font-size:14px;color:rgba(255,255,255,.55);transition:color .25s ease,background-color .25s ease,border-color .25s ease}
+#certifications .lead-steps button+button{margin-left:2px}
+#certifications .lead-steps button i{padding-left:0!important;font-size:12px;color:rgba(255,255,255,.4)}
+#certifications .lead-steps button i:before{display:none}
+#certifications .lead-steps button:hover{color:#fff;background:rgba(255,255,255,.06)}
+#certifications .lead-steps button.is-on{color:#fff;font-weight:600;border-color:var(--section-accent,#00c853);background:rgba(0,200,83,.12)}
+#certifications .lead-steps button.is-on i{color:var(--section-accent,#00c853)}
+/* 다음 사례 버튼: 주요 성과 아래 오른쪽, 다음 사례 이름을 보여 줌 */
+#certifications .lead-next{appearance:none;background:none;border:0;padding:6px 0;margin:30px 0 0 auto;display:flex;align-items:center;gap:8px;cursor:pointer;font:400 14px/1.4 'Pretendard Variable',Pretendard,sans-serif;color:rgba(255,255,255,.6);transition:color .25s ease}
+#certifications .lead-next b{font-weight:600;color:#fff}
+#certifications .lead-next svg{width:22px;height:11px;transition:transform .3s cubic-bezier(.3,.7,.2,1)}
+#certifications .lead-next:hover{color:#fff}
+#certifications .lead-next:hover svg{transform:translateX(4px)}
+#certifications .lead-next:focus-visible{outline:1px solid rgba(255,255,255,.6);outline-offset:4px}
+@media(max-width:760px),(prefers-reduced-motion:reduce){#certifications .lead-next{display:none}}
+/* 탭을 제목 아래 줄로: 제목 묶음을 세로 흐름으로 */
+#certifications .lead-title{display:block!important}
+#certifications .lead-title .lead-steps{display:flex!important;width:max-content}
+/* 탭 추가로 늘어난 높이 보정: 제목-탭 22px, 탭-본문 32px, 다음 사례 버튼 위 18px */
+#certifications .lead-title .lead-steps{margin-top:22px}
+#certifications .lead-title{margin-bottom:32px!important}
+#certifications .lead-next{margin-top:18px}
