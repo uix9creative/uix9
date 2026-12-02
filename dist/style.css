@@ -1274,3 +1274,11 @@ section#method.is-cycle .method-step:not(.is-active)>h3,section#method.is-cycle 
 .dot-nav a.is-on i{opacity:1;transform:scale(1.7)}
 .dot-nav a.is-on span{opacity:.9;transform:none}
 @media(max-width:760px){.dot-nav{display:none}}
+
+/* 내비게이션 v2: 가로로 긴 얇은 막대, 지금 화면 기준으로 멀수록 옅게, 마우스 오버 시 물결처럼 굵어짐, 화면명은 오버한 항목만 글자로 표시 */
+.dot-nav ol{gap:0}
+.dot-nav a{height:18px}
+.dot-nav i{width:var(--bw,14px);height:var(--bh,1.5px);margin:0 8px 0 0;border-radius:2px;opacity:var(--bo,.4);transform:none!important;transition:width .22s cubic-bezier(.2,.7,.2,1),height .22s cubic-bezier(.2,.7,.2,1),opacity .3s ease}
+.dot-nav span{background:none;padding:0;color:#fff;font-weight:600;font-size:12px;opacity:0!important;transform:translateX(-4px)}
+.dot-nav a.is-hover span{opacity:.95!important;transform:none}
+.dot-nav a.is-on i,.dot-nav a:hover i,.dot-nav a:focus-visible i{opacity:var(--bo,1)}
