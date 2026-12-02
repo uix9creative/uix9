@@ -1384,3 +1384,6 @@ section#method.is-cycle .method-step:not(.is-active)>h3,section#method.is-cycle 
 /* 리더십 탭: 선택 탭 배경 없음, 탭 높이 +8px(위아래 여백 10 → 14px) */
 #certifications .lead-steps button{padding-top:14px;padding-bottom:14px}
 #certifications .lead-steps button.is-on{background:none}
+/* 리더십 탭: 마우스 오버 배경 없음, 높이 +4px(위아래 16px), 좌우 여백 +8px(26px) */
+#certifications .lead-steps button{padding:16px 26px}
+#certifications .lead-steps button:hover{background:none}
