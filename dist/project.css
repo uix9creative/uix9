@@ -50,8 +50,8 @@ img{display:block;max-width:100%}
 .pj-sec{display:grid;grid-template-columns:300px minmax(0,1fr);gap:0 56px;padding:96px var(--gutter) 0}
 .pj-sec-head{align-self:start;position:sticky;top:104px}
 .pj-num{display:block;font-size:14px;line-height:20px;font-weight:700;color:var(--section-accent);letter-spacing:.04em}
-/* 오른쪽 내용의 시작선을 왼쪽 구역 제목(번호 아래) 윗선에 맞춤: 번호 20px + 간격 8px */
-.pj-body{padding-top:28px}
+/* 오른쪽 내용의 시작선을 왼쪽 구역 설명(제목 아래 회색 글) 윗선에 맞춤: 번호 20 + 간격 8 + 제목 42(30px×1.4) + 간격 12 = 82px */
+.pj-body{padding-top:82px}
 .pj-sec-head h2{margin:8px 0 0;font-size:30px;font-weight:600;line-height:1.4;letter-spacing:-.05em}
 .pj-sec-head p{margin:12px 0 0;font-size:15px;line-height:1.7;color:var(--muted)}
 .pj-body>p{margin:0 0 16px;font-size:17px;line-height:1.8;color:var(--body)}
