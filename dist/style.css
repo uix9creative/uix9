@@ -1486,21 +1486,28 @@ section#career.sec-clamp:after{height:260px}
 section.sec-snap,section.sec-snap *{transition:none!important;animation:none!important}
 
 /* ===== 디자인 스타일 가이드 v1 적용 (docs/DESIGN_GUIDE.md) ===== */
-/* 1) 영역 색: 빨주노초파남보 7색을 메뉴 순서대로 반복. 흰 화면은 기본색, 어두운 화면은 같은 색상의 밝은 톤 */
+/* 1) 영역 색: 빨주노초파남보 7색을 메뉴 순서(메인부터)대로 반복. 흰 화면은 기본색, 어두운 화면은 같은 색상의 밝은 톤 */
 :root{--c-red:#ff2d20;--c-orange:#ff7a1a;--c-yellow:#ffde00;--c-green:#00c853;--c-blue:#0057ff;--c-indigo:#4338ca;--c-violet:#8a2be2;
 --c-red-d:#ff5a4f;--c-orange-d:#ff8f3d;--c-yellow-d:#ffde00;--c-green-d:#00d65a;--c-blue-d:#4d8dff;--c-indigo-d:#818cf8;--c-violet-d:#b384ff}
-#expertise{--section-accent:var(--c-red)!important}
-#education{--section-accent:var(--c-orange-d)!important}
-#career{--section-accent:var(--c-yellow)!important}
-#certifications{--section-accent:var(--c-green-d)!important}
-#project-records{--section-accent:var(--c-blue)!important}
-#certifications-2{--section-accent:var(--c-indigo-d)!important}
-#awards{--section-accent:var(--c-violet)!important}
-#certifications-3{--section-accent:var(--c-red-d)!important}
-#tech-stack{--section-accent:var(--c-orange)!important}
-#overseas{--section-accent:var(--c-yellow-d)!important}
-#method{--section-accent:var(--c-green)!important}
-#ax-award{--section-accent:var(--c-blue-d)!important}
+#top{--section-accent:var(--c-red-d)!important}
+#expertise{--section-accent:var(--c-orange)!important}
+#education{--section-accent:var(--c-yellow-d)!important}
+#career{--section-accent:var(--c-green)!important}
+#certifications{--section-accent:var(--c-blue-d)!important}
+#project-records{--section-accent:var(--c-indigo)!important}
+#certifications-2{--section-accent:var(--c-violet-d)!important}
+#awards{--section-accent:var(--c-red)!important}
+#certifications-3{--section-accent:var(--c-orange-d)!important}
+#tech-stack{--section-accent:var(--c-yellow)!important}
+#overseas{--section-accent:var(--c-green-d)!important}
+#method{--section-accent:var(--c-blue)!important}
+#ax-award{--section-accent:var(--c-indigo-d)!important}
+/* 메인(히어로) = 순서 1(빨강): AX 강조 문구·점·반짝임 */
+.hero-revised .ax-leader{color:var(--c-red-d)!important}
+.hero-revised .ax-dot{background:var(--c-red-d)!important}
+.hero-revised .hero-statement .ax-leader.ax-shine{background-image:linear-gradient(105deg,var(--c-red-d) calc(var(--shine) - 14%),#ffe1de var(--shine),var(--c-red-d) calc(var(--shine) + 14%))!important}
+/* 노랑 영역(흰 배경)의 글자 강조는 노란 글자 대신 검정 글자 + 노란 형광펜 밑줄 */
+#tech-stack .sw-cat{color:#111!important;background:linear-gradient(transparent 55%,color-mix(in srgb,var(--section-accent) 60%,transparent) 55%,color-mix(in srgb,var(--section-accent) 60%,transparent) 95%,transparent 95%)}
 :is(#expertise,#education,#career,#certifications,#project-records,#certifications-2,#awards,#certifications-3,#tech-stack,#overseas,#method,#ax-award) .resume-title .kicker:before,
 :is(#expertise,#education,#career,#certifications,#project-records,#certifications-2,#awards,#certifications-3,#tech-stack,#overseas,#method,#ax-award) :is(.resume-title,.methodology-heading) .kicker:before,
 :is(#expertise,#education,#career,#certifications,#project-records,#certifications-2,#awards,#certifications-3,#tech-stack,#overseas,#method,#ax-award) :is(.resume-title,.methodology-heading) h2:after{background:var(--section-accent)!important}
