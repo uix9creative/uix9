@@ -1438,3 +1438,5 @@ section#career.sec-clamp:after{height:260px}
 /* 회사 구분 칩: 회사명 옆이 아닌 별도 열(직계 자식)로 정렬 */
 #career .career-record>.career-type{justify-self:start;align-self:center;margin-left:0;padding:2px 8px;border:1px solid #d6d6d6;border-radius:30px;font-size:12px;line-height:1.5;font-weight:400;color:#777;white-space:nowrap}
 #career .career-record>.career-type{font-size:12px!important;color:#777!important;line-height:1.5!important;padding:2px 8px!important}
+/* 회사 구분: 칩 대신 일반 텍스트(팀 열과 같은 크기, 회색) */
+#career .career-record>.career-type{border:0!important;border-radius:0!important;padding:0!important;font-size:inherit!important;line-height:inherit!important;color:#777!important;align-self:auto}
