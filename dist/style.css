@@ -1635,3 +1635,8 @@ section#project-records .mp-row.has-page.is-nudge .mp-role:after{animation:mhNud
 section#career .career-record{padding-top:21px!important;padding-bottom:21px!important}
 /* 첫 행은 진한 검정 윗줄 때문에 글자가 더 붙어 보여 위 여백만 4px 더 줌(시각 보정) */
 section#career .career-records>.career-record:first-child{padding-top:25px!important}
+/* 기술 스택 도구 글자 32 → 34px. 한 줄에 들어가도록 분류명 칸을 184 → 152px로 줄임(가장 긴 분류명 128px) */
+@media(min-width:1280px){section#tech-stack .sw-group{grid-template-columns:152px minmax(0,1fr)!important}section#tech-stack .sw-tool{font-size:34px!important}}
+/* 기술 스택 아래 설명: 제목 17 → 18px, 설명 행간 1.6 → 1.45, 색 #444 → #727272(보조 글자) */
+section#tech-stack .skill-legend .skill-name,section#tech-stack .skill-legend .skill-name *{font-size:18px!important}
+section#tech-stack .skill-legend .skill-desc{line-height:1.45!important;color:#727272!important}
