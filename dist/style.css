@@ -1347,21 +1347,12 @@ section#method.is-cycle .method-step:not(.is-active)>h3,section#method.is-cycle 
 #certifications .lead-steps button:hover{color:#fff;background:rgba(255,255,255,.06)}
 #certifications .lead-steps button.is-on{color:#fff;font-weight:600;border-color:var(--section-accent,#00c853);background:rgba(0,200,83,.12)}
 #certifications .lead-steps button.is-on i{color:var(--section-accent,#00c853)}
-/* 다음 사례 버튼: 주요 성과 아래 오른쪽, 다음 사례 이름을 보여 줌 */
-#certifications .lead-next{appearance:none;background:none;border:0;padding:6px 0;margin:30px 0 0 auto;display:flex;align-items:center;gap:8px;cursor:pointer;font:400 14px/1.4 'Pretendard Variable',Pretendard,sans-serif;color:rgba(255,255,255,.6);transition:color .25s ease}
-#certifications .lead-next b{font-weight:600;color:#fff}
-#certifications .lead-next svg{width:22px;height:11px;transition:transform .3s cubic-bezier(.3,.7,.2,1)}
-#certifications .lead-next:hover{color:#fff}
-#certifications .lead-next:hover svg{transform:translateX(4px)}
-#certifications .lead-next:focus-visible{outline:1px solid rgba(255,255,255,.6);outline-offset:4px}
-@media(max-width:760px),(prefers-reduced-motion:reduce){#certifications .lead-next{display:none}}
 /* 탭을 제목 아래 줄로: 제목 묶음을 세로 흐름으로 */
 #certifications .lead-title{display:block!important}
 #certifications .lead-title .lead-steps{display:flex!important;width:max-content}
-/* 탭 추가로 늘어난 높이 보정: 제목-탭 22px, 탭-본문 32px, 다음 사례 버튼 위 18px */
+/* 탭 추가로 늘어난 높이 보정: 제목-탭 22px, 탭-본문 32px */
 #certifications .lead-title .lead-steps{margin-top:22px}
 #certifications .lead-title{margin-bottom:32px!important}
-#certifications .lead-next{margin-top:18px}
 /* 리더십 탭 = 칩: 사례 칩(대기업 Unit장 등)과 탭을 하나로. 기존 칩 모양 3개를 나열하고 선택된 칩만 녹색 테두리 + 옅은 녹색 배경 */
 #certifications .lead-title .lead-steps{margin-top:42px;border:0;border-radius:0;padding:0;background:none;gap:8px!important;flex-wrap:wrap}
 #certifications .lead-title{margin-bottom:20px!important}
@@ -1377,6 +1368,7 @@ section#method.is-cycle .method-step:not(.is-active)>h3,section#method.is-cycle 
 #certifications .lead-steps button.is-on i{color:var(--section-accent,#00c853)}
 #certifications .lead-title .lead-steps{margin-top:34px;gap:10px!important}
 #certifications .lead-title{margin-bottom:24px!important}
-/* 리더십 사례 번호: 사례 제목 앞(01.) · 다음 사례 버튼(02.)에 녹색 번호 */
+/* 리더십 사례 번호: 사례 제목 앞(01.) */
 #certifications .cert-name h3 .lead-no{color:#fff;font-weight:600;margin-right:10px}
-#certifications .lead-next .lead-no{font-style:normal;font-size:13px;font-weight:600;color:var(--section-accent,#00c853);margin-right:-2px}
+/* 탭과 사례 제목 사이 간격 +10px (24 → 34px) */
+#certifications .lead-title{margin-bottom:34px!important}

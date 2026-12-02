@@ -117,7 +117,7 @@ const fitLab=()=>{const c=document.querySelector('#career .resume-title')||docum
 addEventListener('resize',()=>{update();paint();fitLab()},{passive:true});setTimeout(()=>{update();paint()},300);update()})();
 
 // 조직 및 팀 리더십 사례 탭: 기본은 01 삼성생명이고, 탭(01 삼성생명 · 02 트라이패스 · 03 이파트)을 누르면 같은 자리에서 내용만 바뀝니다.
-// 각 사례 아래 '다음 사례' 버튼으로도 넘길 수 있습니다(03에서는 01로). 스크롤 머무는 거리는 다른 화면과 같습니다. 키보드 좌우 방향키로도 바꿀 수 있고, 모바일·동작 줄이기에서는 사례를 세로로 모두 보여 줍니다(CSS).
+// 스크롤 머무는 거리는 다른 화면과 같습니다. 키보드 좌우 방향키로도 바꿀 수 있고, 모바일·동작 줄이기에서는 사례를 세로로 모두 보여 줍니다(CSS).
 (()=>{const sec=document.getElementById('certifications');if(!sec)return;const cases=[...sec.querySelectorAll('.lead-cases>.lead-case')],steps=[...sec.querySelectorAll('.lead-steps button')];if(cases.length<2)return;
 const set=k=>{cases.forEach((c,i)=>{c.classList.toggle('is-on',i===k);if(i===k)c.removeAttribute('aria-hidden');else c.setAttribute('aria-hidden','true')});steps.forEach((b,i)=>{b.classList.toggle('is-on',i===k);b.setAttribute('aria-selected',String(i===k));b.tabIndex=i===k?0:-1})};
-sec.querySelectorAll('.lead-next').forEach(b=>b.addEventListener('click',()=>{const n=+b.dataset.go;set(n);const nb=cases[n].querySelector('.lead-next');if(nb&&document.activeElement===b)nb.focus({preventScroll:true})}));steps.forEach((b,i)=>{b.addEventListener('click',()=>set(i));b.addEventListener('keydown',e=>{if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();const n=(i+(e.key==='ArrowRight'?1:steps.length-1))%steps.length;steps[n].focus();set(n)}})});set(0)})();
+steps.forEach((b,i)=>{b.addEventListener('click',()=>set(i));b.addEventListener('keydown',e=>{if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();const n=(i+(e.key==='ArrowRight'?1:steps.length-1))%steps.length;steps[n].focus();set(n)}})});set(0)})();
