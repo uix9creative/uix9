@@ -1305,3 +1305,5 @@ section#method.is-cycle .method-step:not(.is-active)>h3,section#method.is-cycle 
 @media(max-width:760px){.resume-footer .footer-bottom{margin-left:0!important;text-align:left}}
 /* 푸터 높이 = 맨 위로 버튼 아래 여백(32) + 버튼(44) + 위 여백(32): 맨 아래에서 버튼이 푸터 세로 중앙에 옴 */
 @media(min-width:761px){.resume-footer{height:108px!important;min-height:0!important;padding-top:0!important;padding-bottom:0!important;align-items:center!important}}
+/* 화면 폭 1699px 이하: 맨 아래에서 맨 위로 버튼이 저작권 문구를 덮으므로 저작권 문구를 숨김 */
+@media(max-width:1699px){.resume-footer .footer-bottom{display:none!important}}
