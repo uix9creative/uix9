@@ -1415,3 +1415,6 @@ section#method.is-cycle .method-step:not(.is-active)>h3,section#method.is-cycle 
 /* 더보기로 펼친 화면(공통): 스크롤 등장 효과 없이 모든 내용을 바로 표시 */
 section.is-open .rr,section.is-open .reveal,section.is-open .sq-item{opacity:1!important;translate:none!important;transform:none!important;filter:none!important;transition:none!important}
 section.is-open .mp-row,section.is-open .mp-toggle,section.is-open .resume-title>*,section.is-open .career-record,section.is-open .career-sub{animation:none!important;opacity:1!important;translate:none!important}
+/* 경력: 행 높이 75 → 69px, 인턴 경력 위 여백 56 → 40px. 접힌 상태에서도 "인턴 경력" 소제목이 그라데이션 사이로 살짝 보이게 */
+#career .career-record{padding-top:18.5px!important;padding-bottom:18.5px!important}
+#career .career-intern{margin-top:40px}
