@@ -14,7 +14,8 @@ img{display:block;max-width:100%}
 .pj{--section-accent:var(--c-5)}
 
 /* 상단 막대 */
-.pj-bar{position:sticky;top:0;z-index:20;display:flex;align-items:center;justify-content:space-between;height:64px;padding:0 var(--gutter);background:rgba(247,247,247,.86);backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px)}
+.pj-bar{position:sticky;top:0;z-index:20;display:flex;align-items:center;justify-content:space-between;height:64px;padding:0 var(--gutter);background:rgba(247,247,247,.86);backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px);transition:background-color .25s ease}
+.pj-bar.is-titled{background:rgba(255,255,255,.92)}
 /* 왼쪽 문구: 처음엔 '프로젝트 상세', 제목이 위로 지나가면 프로젝트 제목으로 바뀜(겹쳐 두고 투명도로 전환) */
 .pj-brand{position:relative;display:grid;font-size:15px;font-weight:600;color:var(--ink)}
 .pj-brand>span{grid-area:1/1;transition:opacity .25s ease,translate .25s ease}
@@ -36,19 +37,21 @@ img{display:block;max-width:100%}
 .pj-meta{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0 28px;margin:56px 0 0;padding:0;border-top:1px solid var(--ink)}
 .pj-meta div{padding:18px 0 0}
 .pj-meta dt{font-size:15px;color:var(--muted)}
-.pj-meta dd{margin:6px 0 0;font-size:17px;font-weight:600;line-height:1.5}
+.pj-meta dd{margin:6px 0 0;font-size:20px;font-weight:600;line-height:1.5}
 
 /* 핵심 수치 */
 .pj-kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0 28px;margin:72px var(--gutter) 0;padding:40px 0 44px;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
-.pj-kpi strong{display:block;font-size:42px;font-weight:700;line-height:1.1;letter-spacing:-.04em;white-space:nowrap}
-.pj-kpi strong small{margin-left:3px;font-size:20px;font-weight:700;color:var(--section-accent);letter-spacing:-.03em}
+.pj-kpi strong{display:block;font-size:48px;font-weight:700;line-height:1.1;letter-spacing:-.04em;white-space:nowrap}
+.pj-kpi strong small{margin-left:3px;font-size:22px;font-weight:700;color:var(--section-accent);letter-spacing:-.03em}
 .pj-kpi b{display:block;margin-top:14px;font-size:17px;font-weight:600}
 .pj-kpi span{display:block;margin-top:2px;font-size:14px;color:var(--muted)}
 
 /* 본문 구역: 왼쪽 제목 열 + 오른쪽 내용 */
 .pj-sec{display:grid;grid-template-columns:300px minmax(0,1fr);gap:0 56px;padding:96px var(--gutter) 0}
 .pj-sec-head{align-self:start;position:sticky;top:104px}
-.pj-num{display:block;font-size:14px;font-weight:700;color:var(--section-accent);letter-spacing:.04em}
+.pj-num{display:block;font-size:14px;line-height:20px;font-weight:700;color:var(--section-accent);letter-spacing:.04em}
+/* 오른쪽 내용의 시작선을 왼쪽 구역 제목(번호 아래) 윗선에 맞춤: 번호 20px + 간격 8px */
+.pj-body{padding-top:28px}
 .pj-sec-head h2{margin:8px 0 0;font-size:30px;font-weight:600;line-height:1.4;letter-spacing:-.05em}
 .pj-sec-head p{margin:12px 0 0;font-size:15px;line-height:1.7;color:var(--muted)}
 .pj-body>p{margin:0 0 16px;font-size:17px;line-height:1.8;color:var(--body)}
@@ -121,13 +124,18 @@ img{display:block;max-width:100%}
 .pj-award p{margin:8px 0 0;font-size:15px;line-height:1.7;color:#c3c6cc}
 .pj-award strong{font-size:42px;font-weight:700;line-height:1;letter-spacing:-.04em}
 .pj-award strong small{display:inline;margin-left:3px;font-size:20px;color:var(--c-main)}
-.pj-after{margin:24px 0 0;font-size:15px;color:var(--body)}
-.pj-after b{color:var(--section-accent);font-weight:600}
+/* 후속 활동: 왼쪽 태그 + 내용, 수상 상자 아래 이어지는 흰 상자 */
+.pj-after{display:flex;align-items:center;gap:24px;margin-top:12px;padding:24px 36px;border:1px solid var(--line);border-radius:4px;background:#fff}
+.pj-after-tag{flex-shrink:0;display:inline-flex;align-items:center;height:32px;padding:0 14px;border:1px solid var(--section-accent);border-radius:999px;font-size:13px;font-weight:600;color:var(--section-accent)}
+.pj-after b{display:block;font-size:17px;font-weight:600}
+.pj-after div span{display:block;margin-top:2px;font-size:14px;color:var(--muted)}
 
 /* 하단 */
-.pj-foot{display:flex;align-items:center;justify-content:space-between;margin:120px var(--gutter) 0;padding:28px 0 48px;border-top:1px solid var(--line);font-size:14px;color:var(--muted)}
-.pj-foot a{font-weight:600;color:var(--ink)}
-.pj-foot a:hover{text-decoration:underline;text-underline-offset:4px}
+/* 하단 '목록으로 이동' 버튼: 팝업에서는 닫기, 단독 페이지에서는 목록으로 이동 */
+.pj-end{display:flex;justify-content:center;padding:120px var(--gutter) 120px}
+.pj-list{display:inline-flex;align-items:center;justify-content:center;min-width:220px;height:56px;padding:0 32px;border:1px solid var(--ink);border-radius:999px;font-size:16px;font-weight:600;color:var(--ink);transition:background-color .2s,color .2s}
+.pj-list:hover{background:var(--ink);color:#fff}
+.pj-list:focus-visible{outline:2px solid var(--section-accent);outline-offset:3px}
 
 /* 확대 보기 */
 .pj-zoom{width:min(1600px,94vw);max-width:none;max-height:92vh;padding:0;border:0;border-radius:6px;background:#fff;overflow:auto}
@@ -142,8 +150,14 @@ img{display:block;max-width:100%}
 
 /* 반응형: 깨지지 않을 정도만(세부 조정은 전체 작업 후) */
 @media(max-width:1100px){.pj-sec{grid-template-columns:1fr;gap:24px 0}.pj-sec-head{position:static}.pj-flow{grid-template-columns:repeat(2,minmax(0,1fr))}.pj-flow>li:after{display:none}.pj-kpis,.pj-meta{grid-template-columns:repeat(2,minmax(0,1fr));gap:28px}}
+@media(max-width:1100px){.pj-body{padding-top:0}}
 @media(max-width:760px){:root{--gutter:20px}.pj-title{font-size:30px}.pj-lead{font-size:17px}.pj-flow,.pj-issues,.pj-checks,.pj-gal,.pj-gal.is-3,.pj-results{grid-template-columns:1fr}.pj-steps li{grid-template-columns:40px minmax(0,1fr)}.pj-steps li p{grid-column:2}.pj-award{grid-template-columns:1fr}.pj-results li+li{padding-top:20px}}
 .pj-gal-label-2{margin-top:56px}
 /* 팝업 안에서 열렸을 때: 상단 막대 오른쪽은 '닫기' */
-.is-embed .pj-back{flex-direction:row;font-weight:600;color:var(--ink)}
-.is-embed .pj-back svg{width:18px;height:18px}
+/* 닫기 버튼(×): 팝업에서만 보이고, 단독 페이지에서는 '주요 프로젝트 목록' 링크가 보임 */
+.pj-x{display:none;align-items:center;justify-content:center;width:44px;height:44px;margin-right:-10px;padding:0;border:0;background:none;color:var(--ink);cursor:pointer;border-radius:50%}
+.pj-x svg{width:28px;height:28px}
+.pj-x:hover{background:rgba(17,17,17,.06)}
+.pj-x:focus-visible{outline:2px solid var(--section-accent);outline-offset:2px}
+.is-embed .pj-x{display:inline-flex}
+.is-embed .pj-back{display:none}
