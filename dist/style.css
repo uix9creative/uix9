@@ -1425,3 +1425,10 @@ section#career.sec-clamp:after{height:260px}
 /* 경력: 기간 옆 근무 기간(회색), 팀·직책은 검은색 */
 #career .career-record time .career-dur{margin-left:10px;color:#999;font-size:.9em}
 #career .career-record .career-dept,#career .career-record .career-role{color:#111!important}
+/* 검은 배경 화면(셔터 뒤 화면)은 데스크톱에서 항상 화면 높이에 고정: 내용이 길어도 머무는 동안 위로 밀리지 않게 */
+@media(min-width:761px) and (prefers-reduced-motion:no-preference){.shutter-stage>.stage-bg{height:100svh!important;min-height:0!important;overflow:hidden}}
+/* 경력: 영문 회사명을 회사명 옆에(근무 기간처럼 작은 회색) */
+#career .career-record h3 .career-en{display:inline;margin-left:10px;font-size:14px;font-weight:400;color:#999!important;letter-spacing:0}
+#career .career-record h3{flex-direction:row!important;align-items:baseline!important;flex-wrap:nowrap!important;white-space:nowrap}
+#career .career-record h3 .career-en{margin-top:0!important;padding:0!important}
+#career .career-record h3{gap:0!important}
