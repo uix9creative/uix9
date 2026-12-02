@@ -1282,3 +1282,8 @@ section#method.is-cycle .method-step:not(.is-active)>h3,section#method.is-cycle 
 .dot-nav span{background:none;padding:0;color:#fff;font-weight:600;font-size:12px;opacity:0!important;transform:translateX(-4px)}
 .dot-nav a.is-hover span{opacity:.95!important;transform:none}
 .dot-nav a.is-on i,.dot-nav a:hover i,.dot-nav a:focus-visible i{opacity:var(--bo,1)}
+/* 내비게이션: 지금 화면 막대는 그 화면의 강조색(반전 효과 없이 별도 표시) */
+.dot-nav a.is-on i{opacity:0!important}
+.dot-nav-mark{position:fixed;left:26px;top:50%;z-index:60;width:24px;height:2.5px;margin-top:-1.25px;border-radius:2px;background:#ffd600;pointer-events:none;transition:width .22s cubic-bezier(.2,.7,.2,1),height .22s cubic-bezier(.2,.7,.2,1),top .3s ease,background-color .3s ease;transform:translateY(-50%)}
+@media(max-width:760px){.dot-nav-mark{display:none}}
+.dot-nav-mark{margin-top:0}
