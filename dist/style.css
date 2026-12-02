@@ -1316,3 +1316,5 @@ section#method.is-cycle .method-step:not(.is-active)>h3,section#method.is-cycle 
 #career .career-intern-note{color:#7d7d7d!important}
 /* 왼쪽 메뉴명: 11px/600 → 10px/400 */
 .dot-nav span{font-size:10px!important;font-weight:400!important}
+/* 메뉴명 말줄임: 폭은 JS(--lab-max)가 본문 시작선까지 남은 공간으로 계산 */
+.dot-nav span{max-width:var(--lab-max,none);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
