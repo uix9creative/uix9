@@ -24,7 +24,7 @@
 11. 기존 `uix9.com` 홈페이지를 덮어쓰지 마세요. 새 폴더·도메인·이 저장소에서만 작업합니다.
 12. 미리보기 배포는 Claude Artifact 하나로 관리합니다: https://claude.ai/artifact/TYK6kCREsc2vQWRnbaB96c (기본 비공개). GitHub push와 Artifact 갱신은 별개이며, 화면 수정을 검증한 뒤 `dist/index.html`을 이 URL로 다시 publish하세요(`root`=`dist`, `dist/` 전체 파일을 `files`로 전송). 새 URL을 만들지 마세요. **publish 전에 반드시 `python3 scripts/bump_version.py`를 실행**해 CSS·JS 주소의 `?v=`를 갱신하세요(갱신하지 않으면 브라우저가 이전 파일을 캐시로 보여 수정이 반영되지 않은 것처럼 보입니다). 이전 ChatGPT Sites 배포와 `.openai/` 설정은 폐기했습니다. 배포 토큰·개인 문서·인증 정보는 커밋하지 마세요.
 
-13. **디자인 스타일 가이드 준수(필수)**: 모든 화면 수정·새 영역·상세 프로젝트 페이지는 `docs/DESIGN_GUIDE.md`의 색(빨주노초파남보 7색 반복, `--section-accent`만 사용)·글자 크기 단계·배치·구성 요소·움직임 기준을 반드시 따릅니다. 가이드와 다르게 해야 하면 먼저 사용자에게 확인하고, 승인되면 가이드를 먼저 고친 뒤 반영합니다. publish 전 `node scripts/check_design.js`(로컬 서버 실행 상태)가 모두 ✓여야 합니다.
+13. **디자인 스타일 가이드 준수(필수)**: 모든 화면 수정·새 영역·상세 프로젝트 페이지는 `docs/DESIGN_GUIDE.md`의 색(메인 파랑 + 8색 반복, `--section-accent`만 사용)·글자 크기 단계·배치·구성 요소·움직임 기준을 반드시 따릅니다. 가이드와 다르게 해야 하면 먼저 사용자에게 확인하고, 승인되면 가이드를 먼저 고친 뒤 반영합니다. publish 전 `node scripts/check_design.js`(로컬 서버 실행 상태)가 모두 ✓여야 합니다.
 
 ## 작업 중 검증 범위 (2026-12-01 사용자 지시)
 
