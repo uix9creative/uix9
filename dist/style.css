@@ -1262,3 +1262,15 @@ section#method.is-cycle .method-step:not(.is-active)>h3,section#method.is-cycle 
 #method .method-steps:before{display:none!important}
 /* 지금 단계 설명 아래 구분선: 너무 진하지 않게 */
 #method .method-step.is-active dl{border-top-color:#cdcdcd}
+
+/* 전체 화면 내비게이션: 왼쪽 여백의 점. 지금 화면은 강조 + 화면명, 다른 점은 마우스 오버 시 화면명. 배경과 반전되어 흰/검은 화면 모두에서 보임 */
+.dot-nav{position:fixed;left:26px;top:50%;transform:translateY(-50%);z-index:59;mix-blend-mode:difference;pointer-events:none}
+.dot-nav ol{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:2px}
+.dot-nav a{pointer-events:auto;display:flex;align-items:center;height:20px;color:#fff;text-decoration:none;outline:none}
+.dot-nav i{flex:0 0 auto;width:6px;height:6px;margin:0 7px;border-radius:50%;background:#fff;opacity:.45;transition:transform .2s ease,opacity .2s ease}
+.dot-nav span{margin-left:6px;padding:4px 9px;border-radius:999px;background:#fff;color:#000;font:600 12px/1 'Pretendard Variable',Pretendard,sans-serif;white-space:nowrap;opacity:0;transform:translateX(-4px);transition:opacity .2s ease,transform .2s ease;pointer-events:none}
+.dot-nav a:hover i,.dot-nav a:focus-visible i{opacity:1}
+.dot-nav a:hover span,.dot-nav a:focus-visible span{opacity:.9;transform:none}
+.dot-nav a.is-on i{opacity:1;transform:scale(1.7)}
+.dot-nav a.is-on span{opacity:.9;transform:none}
+@media(max-width:760px){.dot-nav{display:none}}
