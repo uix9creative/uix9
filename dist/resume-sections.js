@@ -50,7 +50,7 @@ if(stage&&expertise){const education=document.querySelector('#education');const 
  {sec:'#career',type:'cover',slow:true,native:true,items:'.resume-title>.kicker,.resume-title>h2,.career-record'},
  {sec:'#certifications',type:'reveal',fg:'#career',items:'.resume-title>.kicker,.resume-title>h2,.lead-steps,.cert-tag,.cert-name h3,.cert-inline,.ov-facts>div,.ov-kpi,.cert-definition-label,.cert-explanation>p,.cert-process>div,.cert-process>i,.ov-chain'},
  {sec:'#certifications-2',type:'reveal',fg:'#project-records',items:'.resume-title>.kicker,.resume-title>h2,.cert-tag,.cert-name h3,.cert-inline,.ov-facts>div,.ov-kpi,.cert-definition-label,.cert-explanation>p,.cert-process>div,.cert-process>i,.ov-chain'},
- {sec:'#certifications-3',type:'reveal',fg:'#awards',items:'.resume-title>.kicker,.resume-title>h2,.cert-tag,.cert-name h3,.cert-inline,.ov-facts>div,.ov-kpi,.cert-definition-label,.cert-explanation>p,.cert-process>div,.cert-process>i,.ov-chain'},
+ {sec:'#certifications-3',type:'reveal',fg:'#awards',items:'.resume-title>.kicker,.resume-title>h2,.lead-steps,.cert-tag,.cert-name h3,.cert-inline,.ov-facts>div,.ov-kpi,.cert-definition-label,.cert-explanation>p,.cert-process>div,.cert-process>i,.ov-chain'},
  {sec:'#overseas',type:'reveal',fg:'.tools-section',items:'.resume-title>.kicker,.resume-title>h2,.cert-tag,.cert-name h3,.cert-inline,.ov-facts>div,.ov-kpi,.cert-definition-label,.cert-explanation>p,.cert-process>div,.cert-process>i,.ov-chain'},
 {sec:'#ax-award',type:'reveal',fg:'#method',items:'.resume-title>.kicker,.resume-title>h2,.cert-tag,.cert-name h3,.cert-inline,.ov-facts>div,.ov-kpi,.cert-definition-label,.cert-explanation>p,.cert-process>div,.cert-process>i,.ov-chain'},
  ];
@@ -132,16 +132,16 @@ addEventListener('scroll',()=>{if(lock){settle();return}if(!q){q=true;requestAni
 const fitLab=()=>{const c=document.querySelector('#career .resume-title')||document.querySelector('.resume-title');if(!c)return;const left=nav.getBoundingClientRect().left+30+14;nav.style.setProperty('--lab-max',Math.max(48,Math.round(c.getBoundingClientRect().left-left-10))+'px')};fitLab();
 addEventListener('resize',()=>{update();paint();fitLab()},{passive:true});setTimeout(()=>{update();paint()},300);update()})();
 
-// 조직 및 팀 리더십 사례 탭: 기본은 01 삼성생명이고, 탭(01 삼성생명 · 02 트라이패스 · 03 이파트)을 누르면 같은 자리에서 내용만 바뀝니다.
+// 사례 탭(조직 및 팀 리더십 #certifications · 수상 성과 #certifications-3): 기본은 01이고, 탭(01 삼성생명 · 02 트라이패스 · 03 이파트)을 누르면 같은 자리에서 내용만 바뀝니다.
 // 스크롤 머무는 거리는 다른 화면과 같습니다. 키보드 좌우 방향키로도 바꿀 수 있고, 모바일·동작 줄이기에서는 사례를 세로로 모두 보여 줍니다(CSS).
-(()=>{const sec=document.getElementById('certifications');if(!sec)return;const cases=[...sec.querySelectorAll('.lead-cases>.lead-case')],steps=[...sec.querySelectorAll('.lead-steps button')],bar=sec.querySelector('.lead-steps');if(cases.length<2)return;let cur=0;
+['certifications','certifications-3'].forEach(id=>{const sec=document.getElementById(id);if(!sec)return;const cases=[...sec.querySelectorAll('.lead-cases>.lead-case')],steps=[...sec.querySelectorAll('.lead-steps button')],bar=sec.querySelector('.lead-steps');if(cases.length<2)return;let cur=0;
 // 선택된 탭 아래만 비워 둔 녹색 기준선: 선택 탭의 좌우 위치를 --l/--r로 넘깁니다.
 const line=()=>{const b=steps[cur];if(!bar||!b)return;bar.style.setProperty('--l',b.offsetLeft+'px');bar.style.setProperty('--r',(b.offsetLeft+b.offsetWidth)+'px')};
 const set=k=>{cur=k;cases.forEach((c,i)=>{c.classList.toggle('is-on',i===k);if(i===k)c.removeAttribute('aria-hidden');else c.setAttribute('aria-hidden','true')});steps.forEach((b,i)=>{b.classList.toggle('is-on',i===k);b.setAttribute('aria-selected',String(i===k));b.tabIndex=i===k?0:-1});line()};
 steps.forEach((b,i)=>{b.addEventListener('click',()=>set(i));b.addEventListener('keydown',e=>{if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();const n=(i+(e.key==='ArrowRight'?1:steps.length-1))%steps.length;steps[n].focus();set(n)}})});
 // 탭 너비 통일: 모든 탭을 굵게 했을 때의 가장 긴 탭 폭 + 여유 16px로 맞춰(글꼴 차이로 줄바꿈되지 않게), 선택(굵게)해도 탭 크기가 변하지 않게 합니다.
 const fit=()=>{if(!bar)return;bar.style.removeProperty('--tab-w');steps.forEach(b=>b.style.fontWeight='600');const w=Math.ceil(Math.max(...steps.map(b=>Math.max(b.getBoundingClientRect().width,b.scrollWidth))))+16;steps.forEach(b=>b.style.fontWeight='');bar.style.setProperty('--tab-w',w+'px');line()};
-addEventListener('resize',fit,{passive:true});addEventListener('load',fit);if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fit);set(0);fit()})();
+addEventListener('resize',fit,{passive:true});addEventListener('load',fit);if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fit);set(0);fit()});
 
 // 현재 재직 중인 경력의 근무 기간: 시작월부터 이번 달까지(시작월·이번 달 포함) 개월 수를 계산해 "○년 ○개월"로 표시합니다.
 (()=>{document.querySelectorAll('[data-live-since]').forEach(el=>{const [y,m]=el.dataset.liveSince.split('.').map(Number),d=new Date(),n=(d.getFullYear()-y)*12+(d.getMonth()+1-m)+1;if(!(n>0))return;const yy=Math.floor(n/12),mm=n%12;el.textContent=[yy?yy+'년':'',mm?mm+'개월':''].filter(Boolean).join(' ')})})();
