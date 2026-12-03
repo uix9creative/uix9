@@ -1660,7 +1660,7 @@ section#tech-stack .skill-legend .skill-desc{line-height:1.45!important;color:#7
 }
 
 /* ===== 주요 프로젝트 AX/DX 태그(사용자 지시 2026-12-03 수정) =====
-   AX·AI 프로젝트는 'AX/AI', DX 프로젝트는 'DX' 태그 하나씩, 모두 파랑 단색(움직임 없음). */
+   AX·AI 프로젝트는 'AX/AI'(파랑 단색), DX 프로젝트는 'DX'(검정 단색) 태그 하나씩(움직임 없음). */
 @media(min-width:761px){section#project-records .mp-row{grid-template-columns:154px 174px 70px minmax(0,1fr) 200px!important}}
 /* 1700px 미만(1440 등 보조 화면): 고객사·역할 칸을 내용 폭에 맞게 줄여 프로젝트명이 한 줄에 들어가게 함 */
 @media(min-width:761px) and (max-width:1699px){section#project-records .mp-row{grid-template-columns:154px 140px 70px minmax(0,1fr) 130px!important}}
@@ -1668,7 +1668,7 @@ section#tech-stack .skill-legend .skill-desc{line-height:1.45!important;color:#7
 .tg{display:inline-flex;align-items:center;justify-content:center;height:22px;padding:0 8px;border-radius:999px;font-style:normal;font-size:12px;font-weight:500;line-height:1;letter-spacing:.02em;white-space:nowrap}
 .tg-ai,.tg-dx{color:#fff;min-width:48px}
 .tg-ai{background:#0057ff}
-.tg-dx{background:#0057ff}
+.tg-dx{background:#111}
 @media(max-width:760px){#project-records .mp-tags{display:none}}
 
 /* ===== 상세 연결 행 마우스 오버(사용자 지시 2026-12-03, A안) =====
