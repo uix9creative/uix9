@@ -1717,3 +1717,9 @@ section#project-records .mp-name{font-weight:650}
 :is(#certifications,#certifications-2,#certifications-3) .ov-chain-row span.lead-chain-note{margin:0 0 0 4px;padding-left:16px;border-left:1px solid rgba(255,255,255,.2);font-size:14px;font-weight:400;line-height:1.5;color:#8b8e96!important}
 .cert-process>div{padding-left:3px;padding-right:3px}
 @media(min-width:1700px) and (min-height:860px){:is(.cert-process,.engineering-process)>div{padding:16px 3px!important}}
+section#project-records .mp-row.has-page .mp-role:after{content:none!important}
+section#project-records .mp-row.has-page .mp-link{display:inline-flex;align-items:center;justify-self:start;max-width:100%}
+section#project-records .mp-row.has-page .mp-link:before{content:'';order:2;flex:0 0 20px;width:20px;height:20px;margin-left:12px;background:var(--section-accent);-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12h14M13 6l6 6-6 6'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12h14M13 6l6 6-6 6'/%3E%3C/svg%3E") center/contain no-repeat;transition:transform .5s cubic-bezier(.16,1,.3,1)}
+section#project-records .mp-row.has-page:hover .mp-link:before{transform:translateX(6px)}
+section#project-records .mp-row.has-page.is-nudge .mp-link:before{animation:mhNudge .7s ease-in-out}
+@media(prefers-reduced-motion:reduce){section#project-records .mp-row.has-page .mp-link:before{animation:none!important;transition:none!important}}
