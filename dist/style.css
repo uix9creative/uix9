@@ -1660,17 +1660,17 @@ section#tech-stack .skill-legend .skill-desc{line-height:1.45!important;color:#7
 }
 
 /* ===== 주요 프로젝트 AX/DX 태그(사용자 지시 2026-12-03 수정) =====
-   AX·AI·DX 관련 프로젝트에만 'AX/DX' 태그 하나. 배경은 녹색→하늘→파랑→남보라→보라가 천천히(14초) 흐르는 그라데이션.
+   AX·AI·DX 관련 프로젝트에만 'AX/AI/DX' 태그 하나. 배경은 짙은 녹색→청록→파랑→남색→보라가 천천히(20초) 흐르는 어두운 계열 그라데이션.
    모든 태그가 같은 색으로 함께 움직이도록, 위치 값(--tgp)을 목록 상자 하나에서만 움직이고 태그는 그 값을 물려받습니다
    (태그마다 따로 애니메이션을 걸면 더보기로 늦게 나타난 태그가 다른 위치에서 시작함). */
 @property --tgp{syntax:'<length>';inherits:true;initial-value:0px}
-@media(min-width:761px){section#project-records .mp-row{grid-template-columns:154px 174px 80px minmax(0,1fr) 200px!important}}
+@media(min-width:761px){section#project-records .mp-row{grid-template-columns:154px 174px 90px minmax(0,1fr) 200px!important}}
 /* 1700px 미만(1440 등 보조 화면): 고객사·역할 칸을 내용 폭에 맞게 줄여 프로젝트명이 한 줄에 들어가게 함 */
-@media(min-width:761px) and (max-width:1699px){section#project-records .mp-row{grid-template-columns:154px 140px 80px minmax(0,1fr) 130px!important}}
+@media(min-width:761px) and (max-width:1699px){section#project-records .mp-row{grid-template-columns:154px 140px 90px minmax(0,1fr) 130px!important}}
 #project-records .mp-tags{display:flex;align-items:center}
-#project-records .main-projects{animation:tgFlow 14s linear infinite}
+#project-records .main-projects{animation:tgFlow 20s linear infinite}
 @keyframes tgFlow{from{--tgp:0px}to{--tgp:300px}}
 .tg{display:inline-flex;align-items:center;justify-content:center;height:22px;padding:0 8px;border-radius:999px;font-style:normal;font-size:12px;font-weight:700;line-height:1;letter-spacing:.02em;white-space:nowrap}
-.tg-axdx{color:#fff;background:linear-gradient(90deg,#30d158,#64d2ff,#0a84ff,#5e5ce6,#bf5af2,#5e5ce6,#0a84ff,#64d2ff,#30d158) var(--tgp) 0/300px 100% repeat-x;text-shadow:0 1px 2px rgba(0,0,0,.22)}
+.tg-axdx{color:#fff;background:linear-gradient(90deg,#11785a,#0b6a94,#1e4fc2,#3b32b0,#6526c4,#3b32b0,#1e4fc2,#0b6a94,#11785a) var(--tgp) 0/300px 100% repeat-x}
 @media(prefers-reduced-motion:reduce){#project-records .main-projects{animation:none}}
 @media(max-width:760px){#project-records .mp-tags{display:none}}
