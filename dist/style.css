@@ -1666,7 +1666,25 @@ section#tech-stack .skill-legend .skill-desc{line-height:1.45!important;color:#7
 @media(min-width:761px) and (max-width:1699px){section#project-records .mp-row{grid-template-columns:154px 140px 70px minmax(0,1fr) 130px!important}}
 #project-records .mp-tags{display:flex;align-items:center}
 .tg{display:inline-flex;align-items:center;justify-content:center;height:22px;padding:0 8px;border-radius:999px;font-style:normal;font-size:12px;font-weight:500;line-height:1;letter-spacing:.02em;white-space:nowrap}
-.tg-ai,.tg-dx{color:#fff}
+.tg-ai,.tg-dx{color:#fff;min-width:48px}
 .tg-ai{background:linear-gradient(120deg,#d2335a 0%,#a8309e 50%,#6a34c6 100%)}
 .tg-dx{background:linear-gradient(120deg,#14936a 0%,#167fae 50%,#1f5fd4 100%)}
 @media(max-width:760px){#project-records .mp-tags{display:none}}
+
+/* ===== 상세 연결 행 마우스 오버(사용자 지시 2026-12-03) =====
+   파란 글자 변경 대신: 검정 띠가 왼쪽에서 오른쪽으로 펼쳐지며 행 글자가 흰색으로 반전, 화살표는 오른쪽으로 6px 이동.
+   띠는 행 좌우로 20px 넓게, 높이 46px로 고정하고 프로젝트명 중심(일반 행 21px, 연도 첫 행 41px)에 맞춤(연도 끝 행의 아래 여백과 무관). */
+section#project-records .mp-row.has-page{isolation:isolate}
+section#project-records .mp-row.has-page .mp-link:before{content:''!important;position:absolute;left:-20px;right:-20px;top:21px;height:46px;margin-top:-23px;border-radius:4px;background:#111;transform:scaleX(0);transform-origin:left center;transition:transform .5s cubic-bezier(.16,1,.3,1);z-index:-1;pointer-events:none}
+section#project-records .mp-row.has-page :is(.mp-year,.mp-client,.mp-link,.mp-role){transition:color .3s ease!important}
+section#project-records .mp-row.has-page .mp-role:after{transition:background-color .3s ease,transform .5s cubic-bezier(.16,1,.3,1)!important}
+@media(hover:hover){
+ section#project-records .mp-row.has-page:hover .mp-link:before{transform:scaleX(1)}
+ section#project-records .mp-row.has-page:hover :is(.mp-year,.mp-client,.mp-link,.mp-role){color:#fff!important}
+ section#project-records .mp-row.has-page:hover .mp-role:after{background:#fff;transform:translateX(6px)}
+}
+section#project-records .mp-row.has-page:has(.mp-year-first) .mp-link:before{top:41px}
+section#project-records .mp-row.has-page:has(.mp-link:focus-visible) .mp-link:before{transform:scaleX(1)}
+section#project-records .mp-row.has-page:has(.mp-link:focus-visible) :is(.mp-year,.mp-client,.mp-link,.mp-role){color:#fff!important}
+section#project-records .mp-row.has-page:has(.mp-link:focus-visible) .mp-role:after{background:#fff}
+@media(prefers-reduced-motion:reduce){section#project-records .mp-row.has-page .mp-link:before{transition:none}}
