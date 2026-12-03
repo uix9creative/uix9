@@ -16,7 +16,7 @@ for(const id of ids){await p.evaluate(id=>document.querySelector('.dot-nav a[dat
   if(!near(hr.left,X)||!near(hr.top,117))out.push(`제목 위치 ${Math.round(hr.left)},${Math.round(hr.top)} (기준 ${X},117)`);
   if(getComputedStyle(h2).fontSize!=='48px')out.push('제목 크기 '+getComputedStyle(h2).fontSize);
   const t=h2.closest('.resume-title');if(t&&!t.classList.contains('lead-title')){let n=t.nextElementSibling;while(n&&!n.offsetParent)n=n.nextElementSibling;if(n){const g=Math.round(n.getBoundingClientRect().top-hr.bottom);if(g!==42)out.push('제목→본문 간격 '+g+'px (기준 42)')}}
-  const bad=new Set();s.querySelectorAll('*').forEach(e=>{if(!e.offsetParent||e.closest('.sw-tools')||![...e.childNodes].some(n=>n.nodeType===3&&n.textContent.trim()))return; /* 기술 스택 도구명은 칸 폭에 맞춘 자동 크기라 제외 */const f=parseFloat(getComputedStyle(e).fontSize);if(!SCALE.includes(f))bad.add(f+'px「'+e.textContent.trim().slice(0,10)+'」')});
+  const bad=new Set();s.querySelectorAll('*').forEach(e=>{if(!e.offsetParent||e.closest('.sw-tools')||(e.classList.contains('tg')&&getComputedStyle(e).fontSize==='11px')/* 주요 프로젝트 태그는 11px 예외(사용자 지시 2026-12-03) */||![...e.childNodes].some(n=>n.nodeType===3&&n.textContent.trim()))return; /* 기술 스택 도구명은 칸 폭에 맞춘 자동 크기라 제외 */const f=parseFloat(getComputedStyle(e).fontSize);if(!SCALE.includes(f))bad.add(f+'px「'+e.textContent.trim().slice(0,10)+'」')});
   if(bad.size)out.push('단계 밖 글자 크기: '+[...bad].slice(0,6).join(', '));
   const frac=new Set();s.querySelectorAll('*').forEach(e=>{if(!e.offsetParent||![...e.childNodes].some(n=>n.nodeType===3&&n.textContent.trim()))return;const f=parseFloat(getComputedStyle(e).fontSize);if(Math.abs(f-Math.round(f))>0.001)frac.add(f+'px')});
   if(frac.size)out.push('소수점 글자 크기(정수여야 함): '+[...frac].join(', '));
