@@ -97,15 +97,15 @@ const btnFor=s=>{let b=s.querySelector(':scope>.sec-more');if(!b){b=document.cre
 // 더보기 표시 기준: 화면 안에 내용(마지막 요소 + 아래 여유 80px = 맨 위로 버튼 높이 이상)이 다 들어가면 숨기고, 넘칠 때만 가림 + 더보기를 보여 줍니다(브라우저 높이에 따라 자동).
 // 위치는 등장 효과의 이동(translate)이 빠진 배치 기준(offsetTop)으로 재서, 효과 진행 중에도 판단이 바뀌지 않게 합니다.
 // 내용은 다 들어가는데 아래 여백 때문에 화면보다 길어지는 경우(sec-fit)는 화면 높이에 맞춰 다른 화면처럼 100%로 둡니다.
-// 접힌 영역의 가림 위치: 그라데이션 없이, 더보기 버튼 위(화면 높이 − 230px)까지 중 '온전히 보이는 단위'의 끝에서 바로 배경색으로 가립니다(글자가 반쯤 잘려 보이지 않게).
+// 접힌 영역의 가림 위치: 그라데이션 없이, 더보기 버튼 위(화면 높이 − 150px, 버튼 글자 위 약 45px)까지 중 '온전히 보이는 단위'의 끝에서 바로 배경색으로 가립니다(글자가 반쯤 잘려 보이지 않게).
 // 1) 표(주요 프로젝트·수상): 연도 묶음의 끝에서 자릅니다. 다만 그렇게 하면 남는 빈 공간이 160px를 넘을 때(긴 연도 묶음)는 행 단위로 자릅니다.
-// 2) 그 밖의 화면: 가림 선에 걸친 요소(행·카드·문단·제목·그림 등, 화면 높이 40% 미만인 것)가 있으면 그 요소의 위쪽으로 선을 올리고, 더 걸치는 요소가 없을 때까지 반복합니다.
+// 2) 그 밖의 화면: 가림 선에 걸친 요소(행·카드·문단·제목·그림 등, 화면 높이 40% 미만인 것)가 있으면 그 요소의 위쪽으로 선을 올리고, 더 걸치는 요소가 없을 때까지 반복합니다(테두리가 1px 겹치는 이웃 행은 걸친 것으로 보지 않도록 2px 여유).
 // 위치는 등장 효과의 이동을 뺀 배치 기준(offsetTop)입니다.
 const yIn=(el,s)=>{let y=0,e=el;while(e&&e!==s){y+=e.offsetTop;e=e.offsetParent}return e===s?y:null};
-const cutAt=(s,h)=>{const lim=h-230,box=e=>{const y=yIn(e,s);return y==null?null:[y,y+e.offsetHeight]};const rows=[...s.querySelectorAll('.mp-row')].filter(r=>r.offsetParent);
+const cutAt=(s,h)=>{const lim=h-150,box=e=>{const y=yIn(e,s);return y==null?null:[y,y+e.offsetHeight]};const rows=[...s.querySelectorAll('.mp-row')].filter(r=>r.offsetParent);
  if(rows.length){let g=0,r1=0;rows.forEach((r,i)=>{const b=box(r);if(!b||b[1]>lim)return;r1=Math.max(r1,b[1]);const nx=rows[i+1];if(!nx||nx.querySelector('.mp-year-first'))g=Math.max(g,b[1])});return g&&lim-g<=160?g:(r1||lim)}
  const items=[...s.querySelectorAll('.career-record,.career-sub,article,li,p,h2,h3,h4,dl,figure,img,table,tr')].filter(e=>e.offsetParent&&e.offsetHeight<h*.4).map(box).filter(Boolean);
- let cut=lim,m=true;while(m){m=false;for(const [t,b] of items)if(t<cut&&b>cut){cut=t;m=true}}return cut};
+ let cut=lim,m=true;while(m){m=false;for(const [t,b] of items)if(t<cut-2&&b>cut+2){cut=t;m=true}}return cut};
 const check=()=>{const on=wide.matches&&!reduced.matches,h=innerHeight;secs.forEach(s=>{if(s.classList.contains('stage-bg')){s.classList.remove('sec-clamp');return}if(!on||opened.has(s)){s.classList.remove('sec-clamp','sec-fit');if(!on)s.classList.remove('is-open');return}s.classList.remove('sec-clamp','sec-fit');const top=s.getBoundingClientRect().top;let bottom=0;[...s.children].forEach(c=>{if(c.classList.contains('sec-more')||c.classList.contains('sec-less')||!c.offsetParent||/absolute|fixed/.test(getComputedStyle(c).position))return;let y=0,e=c;while(e&&e!==s){y+=e.offsetTop;e=e.offsetParent}bottom=Math.max(bottom,e===s?y+c.offsetHeight:c.getBoundingClientRect().bottom-top)});if(bottom+80>h){btnFor(s);s.style.setProperty('--clamp-bg',getComputedStyle(s).backgroundColor);s.classList.add('sec-clamp');s.style.setProperty('--clamp-cut',cutAt(s,h)+'px')}else if(s.offsetHeight>h+1)s.classList.add('sec-fit')})};
 let q=false;const req=()=>{if(!q){q=true;requestAnimationFrame(()=>{q=false;check()})}};addEventListener('resize',req,{passive:true});addEventListener('load',req);wide.addEventListener('change',req);reduced.addEventListener('change',req);document.fonts&&document.fonts.ready.then(req);check()})();
 
