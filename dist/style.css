@@ -1694,3 +1694,8 @@ main section.sec-clamp:after{content:''!important;display:block!important;top:va
 
 /* 주요 프로젝트 프로젝트명 조금 더 굵게(사용자 지시 2026-12-03: 600→650) */
 section#project-records .mp-name{font-weight:650}
+
+/* 상세 연결 프로젝트명 물결(project-hint.js, 2026-12-03): 안내 문구 대신 상세가 있는 프로젝트명 글자가 차례로 3px 튀어 오르며 영역 색으로 물듦 */
+#project-records .mp-link .mh-c{display:inline-block;white-space:pre}
+#project-records .mp-row.is-wave .mp-link .mh-c{animation:mhChar .42s ease-in-out calc(var(--i) * var(--mh-step,28ms)) both}
+@media(prefers-reduced-motion:reduce){#project-records .mp-link .mh-c{animation:none!important}}

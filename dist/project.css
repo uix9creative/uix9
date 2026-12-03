@@ -184,3 +184,9 @@ img{display:block;max-width:100%}
 /* 4) 수상 상자: 점수 대신 트로피 아이콘(수상·자격 아이콘 색 #f5b800, 본문 수상 목록과 같은 모양) */
 .pj-trophy{display:grid;place-items:center;width:76px;height:76px;border-radius:50%;background:rgba(245,184,0,.12)}
 .pj-trophy svg{width:36px;height:36px;fill:#f5b800}
+
+/* 5) 머리말: 'PROJECT' 옆에 목록과 같은 AX/AI·DX 태그 + 목록 역할 표기(공통) */
+.pj-kicker .tg{display:inline-flex;align-items:center;justify-content:center;min-width:48px;height:23px;padding:0 8px;border-radius:999px;font-style:normal;font-size:11px;font-weight:500;line-height:1;letter-spacing:.02em;color:#fff;text-transform:none}
+.pj-kicker .tg-ai{background:#0057ff}
+.pj-kicker .tg-dx{background:#111}
+.pj-kicker-role{font-size:13px;font-weight:600;letter-spacing:0;color:var(--ink);text-transform:none}
