@@ -1660,15 +1660,15 @@ section#tech-stack .skill-legend .skill-desc{line-height:1.45!important;color:#7
 }
 
 /* ===== 주요 프로젝트 AX/DX 태그(사용자 지시 2026-12-03 수정) =====
-   AX·AI 프로젝트는 'AX/AI'(빨강→자주→보라), DX 프로젝트는 'DX'(녹색→청록→파랑) 고정 그라데이션 태그 하나씩(움직임 없음). */
+   AX·AI 프로젝트는 'AX/AI'(녹색 단색), DX 프로젝트는 'DX'(파랑 단색) 태그 하나씩(움직임 없음). */
 @media(min-width:761px){section#project-records .mp-row{grid-template-columns:154px 174px 70px minmax(0,1fr) 200px!important}}
 /* 1700px 미만(1440 등 보조 화면): 고객사·역할 칸을 내용 폭에 맞게 줄여 프로젝트명이 한 줄에 들어가게 함 */
 @media(min-width:761px) and (max-width:1699px){section#project-records .mp-row{grid-template-columns:154px 140px 70px minmax(0,1fr) 130px!important}}
 #project-records .mp-tags{display:flex;align-items:center}
 .tg{display:inline-flex;align-items:center;justify-content:center;height:22px;padding:0 8px;border-radius:999px;font-style:normal;font-size:12px;font-weight:500;line-height:1;letter-spacing:.02em;white-space:nowrap}
 .tg-ai,.tg-dx{color:#fff;min-width:48px}
-.tg-ai{background:linear-gradient(120deg,#d2335a 0%,#a8309e 50%,#6a34c6 100%)}
-.tg-dx{background:linear-gradient(120deg,#14936a 0%,#167fae 50%,#1f5fd4 100%)}
+.tg-ai{background:#0e9f5a}
+.tg-dx{background:#0057ff}
 @media(max-width:760px){#project-records .mp-tags{display:none}}
 
 /* ===== 상세 연결 행 마우스 오버(사용자 지시 2026-12-03) =====
@@ -1688,3 +1688,8 @@ section#project-records .mp-row.has-page:has(.mp-link:focus-visible) .mp-link:be
 section#project-records .mp-row.has-page:has(.mp-link:focus-visible) :is(.mp-year,.mp-client,.mp-link,.mp-role){color:#fff!important}
 section#project-records .mp-row.has-page:has(.mp-link:focus-visible) .mp-role:after{background:#fff}
 @media(prefers-reduced-motion:reduce){section#project-records .mp-row.has-page .mp-link:before{transition:none}}
+
+/* ===== 더보기 접힘 가림(사용자 지시 2026-12-03) =====
+   (전문 역량 등 장식용 가상 요소를 숨긴 옛 규칙이 있어도 가림은 항상 보이게 함)
+   그라데이션을 없애고, 스크립트가 계산한 위치(--clamp-cut: 버튼 위에 온전히 들어가는 마지막 연도 묶음·행의 끝)부터 영역 배경색으로 바로 가립니다. */
+main section.sec-clamp:after{content:''!important;display:block!important;top:var(--clamp-cut,auto)!important;bottom:0!important;height:auto!important;background:var(--clamp-bg,#f7f7f7)!important}
