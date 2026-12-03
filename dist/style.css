@@ -1661,11 +1661,14 @@ section#tech-stack .skill-legend .skill-desc{line-height:1.45!important;color:#7
 
 /* ===== 주요 프로젝트 AX/DX 태그(사용자 지시 2026-12-03 수정) =====
    AX·AI 프로젝트는 'AX/AI'(파랑 단색), DX 프로젝트는 'DX'(검정 단색) 태그 하나씩(움직임 없음). */
-@media(min-width:761px){section#project-records .mp-row{grid-template-columns:154px 174px 70px minmax(0,1fr) 200px!important}}
+@media(min-width:761px){section#project-records .mp-row{grid-template-columns:154px 174px 48px minmax(0,1fr) 200px!important}}
 /* 1700px 미만(1440 등 보조 화면): 고객사·역할 칸을 내용 폭에 맞게 줄여 프로젝트명이 한 줄에 들어가게 함 */
-@media(min-width:761px) and (max-width:1699px){section#project-records .mp-row{grid-template-columns:154px 140px 70px minmax(0,1fr) 130px!important}}
+@media(min-width:761px) and (max-width:1699px){section#project-records .mp-row{grid-template-columns:154px 140px 48px minmax(0,1fr) 130px!important}}
+/* 태그~프로젝트명 간격 25px(2026-12-03: 50→25로 절반): 태그 칸을 태그 폭(48)에 맞추고 이름을 3px 당김 */
+@media(min-width:761px){section#project-records .mp-row>.mp-name{margin-left:-3px}}
 #project-records .mp-tags{display:flex;align-items:center}
-.tg{display:inline-flex;align-items:center;justify-content:center;height:22px;padding:0 8px;border-radius:999px;font-style:normal;font-size:12px;font-weight:500;line-height:1;letter-spacing:.02em;white-space:nowrap}
+/* 높이 23px: 프로젝트명 줄 높이(27px)와의 차이가 짝수여야 태그가 반 픽셀에 걸리지 않아 행마다 위아래로 어긋나 보이지 않음 */
+.tg{display:inline-flex;align-items:center;justify-content:center;height:23px;padding:0 8px;border-radius:999px;font-style:normal;font-size:12px;font-weight:500;line-height:1;letter-spacing:.02em;white-space:nowrap}
 .tg-ai,.tg-dx{color:#fff;min-width:48px}
 .tg-ai{background:#0057ff}
 .tg-dx{background:#111}
