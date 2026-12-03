@@ -1660,11 +1660,13 @@ section#tech-stack .skill-legend .skill-desc{line-height:1.45!important;color:#7
 }
 
 /* ===== 주요 프로젝트 AX/DX 태그(사용자 지시 2026-12-03 수정) =====
-   AX·AI·DX 관련 프로젝트에만 'AX/AI/DX' 태그 하나. 배경은 왼쪽 위 아주 살짝 녹색 → 파랑 → 보라로 이어지는 고정 그라데이션(움직임 없음). */
-@media(min-width:761px){section#project-records .mp-row{grid-template-columns:154px 174px 90px minmax(0,1fr) 200px!important}}
+   AX·AI 프로젝트는 'AX/AI'(빨강→자주→보라), DX 프로젝트는 'DX'(녹색→청록→파랑) 고정 그라데이션 태그 하나씩(움직임 없음). */
+@media(min-width:761px){section#project-records .mp-row{grid-template-columns:154px 174px 70px minmax(0,1fr) 200px!important}}
 /* 1700px 미만(1440 등 보조 화면): 고객사·역할 칸을 내용 폭에 맞게 줄여 프로젝트명이 한 줄에 들어가게 함 */
-@media(min-width:761px) and (max-width:1699px){section#project-records .mp-row{grid-template-columns:154px 140px 90px minmax(0,1fr) 130px!important}}
+@media(min-width:761px) and (max-width:1699px){section#project-records .mp-row{grid-template-columns:154px 140px 70px minmax(0,1fr) 130px!important}}
 #project-records .mp-tags{display:flex;align-items:center}
 .tg{display:inline-flex;align-items:center;justify-content:center;height:22px;padding:0 8px;border-radius:999px;font-style:normal;font-size:12px;font-weight:500;line-height:1;letter-spacing:.02em;white-space:nowrap}
-.tg-axdx{color:#fff;background:linear-gradient(120deg,#1a8a78 0%,#1f5fd4 30%,#3a48c8 62%,#6a34c6 100%)}
+.tg-ai,.tg-dx{color:#fff}
+.tg-ai{background:linear-gradient(120deg,#d2335a 0%,#a8309e 50%,#6a34c6 100%)}
+.tg-dx{background:linear-gradient(120deg,#14936a 0%,#167fae 50%,#1f5fd4 100%)}
 @media(max-width:760px){#project-records .mp-tags{display:none}}
