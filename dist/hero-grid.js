@@ -12,8 +12,8 @@
 // 첫 화면이 보일 때만 움직이고, 동작 줄이기 설정에서는 정적인 격자만 그립니다.
 const host=document.querySelector('.hero-profile'),canvas=document.querySelector('.hero-dot-grid');
 if(host&&canvas){const ctx=canvas.getContext('2d');const reduced=matchMedia('(prefers-reduced-motion: reduce)');
- const GAP=12,BASE=.05,PEAK=.22,CORE_R=95,R=290,PUSH=40,PUSH_A=30,RIP=380,CLICK_RIP=520,BIG_RIP=760,BIG_GAIN=1.6,WAVE=10,ANCHOR=false,LETTER=.3,K=.11,DAMP=.8,AGENTS=0,STEP_MS=150;
- let mask=null,mW=0,mH=0,heatOn=false,core=0,w=0,h=0,cols=0,rows=0,ox=0,oy=0,mx=-9999,my=-9999,active=false,user=false,axC=null,raf=0,visible=true,dots=[],heat=new Float32Array(0),agents=[],waved=[],ripples=[],nextRipple=0,last=0;
+ const GAP=12,BASE=.05,PEAK=.22,CORE_R=95,R=290,PUSH=40,PUSH_A=30,RIP=380,CLICK_RIP=520,BIG_RIP=600,BIG_GAIN=1.15,ORBIT=40,ORBIT_MS=12000,BREATH_MS=4000,WAVE=10,ANCHOR=false,LETTER=.3,K=.11,DAMP=.8,AGENTS=0,STEP_MS=150;
+ let mask=null,mW=0,mH=0,heatOn=false,core=0,w=0,h=0,cols=0,rows=0,ox=0,oy=0,mx=-9999,my=-9999,active=false,user=false,axC=null,raf=0,visible=true,dots=[],heat=new Float32Array(0),agents=[],waved=[],ripples=[],nextRipple=0,last=0,idleB=1,orbitT0=0;
  const idx=(i,j)=>j*cols+i;
  const rmax=rp=>rp.big?BIG_RIP:rp.k?CLICK_RIP:RIP; // big: 첫 진입 연출 뒤 AX 물결(클릭보다 크고 진함)
  const portraitAnchor=()=>{const pt=host.querySelector('.hero-portrait img');if(!pt||!pt.naturalWidth)return null;const c=canvas.getBoundingClientRect(),r=pt.getBoundingClientRect(),sc=Math.min(r.width/pt.naturalWidth,r.height/pt.naturalHeight),iw=pt.naturalWidth*sc,ih=pt.naturalHeight*sc;return {x:r.left-c.left+r.width/2,y:r.top-c.top+r.height-ih*.62,r:Math.max(iw,ih*.55)*.95}};
@@ -39,7 +39,7 @@ if(host&&canvas){const ctx=canvas.getContext('2d');const reduced=matchMedia('(pr
  const PLAIN=`rgba(255,255,255,${BASE})`,LETT=`rgba(255,255,255,${BASE+LETTER})`;
  const draw=()=>{ctx.clearRect(0,0,w,h);const plain=new Path2D(),letter=new Path2D(),rP=.7,rL=1.1,coreOn=core>.01;
   for(let n=0;n<dots.length;n++){const d=dots[n];const px=d.x+d.dx,py=d.y+d.dy;if(d.hid&&!d.dx&&!d.dy)continue;if(onPhoto(px,py))continue;const ddx=d.dx,ddy=d.dy,mm=ddx*ddx+ddy*ddy,m=mm>0?Math.min(1,Math.sqrt(mm)/PUSH):0,hq=d.wv>heat[n]?d.wv:heat[n];
-   let c=0;if(coreOn){const ex=d.x-mx,ey=d.y-my;if(ex>-CORE_R&&ex<CORE_R&&ey>-CORE_R&&ey<CORE_R){const dist=Math.sqrt(ex*ex+ey*ey);if(dist<CORE_R)c=core*(1-dist/CORE_R)**1.5}}
+   let c=0;if(coreOn){const ex=d.x-mx,ey=d.y-my;if(ex>-CORE_R&&ex<CORE_R&&ey>-CORE_R&&ey<CORE_R){const dist=Math.sqrt(ex*ex+ey*ey);if(dist<CORE_R)c=core*idleB*(1-dist/CORE_R)**1.5}}
    // 변화가 없는 점은 한 번에 모아 그려 성능을 아낍니다(점 간격이 촘촘해져 개수가 많기 때문).
    if(m<.01&&hq<.01&&c<.01){const P=d.l?letter:plain,r=d.l?rL:rP;P.moveTo(px+r,py);P.arc(px,py,r,0,6.2832);continue}
    const q=Math.max(hq,.55*c),a=BASE+LETTER*d.l+(PEAK-BASE)*m+.75*hq+.14*c,r=.7+.4*d.l+.8*m+1.1*hq+.6*c;
@@ -48,19 +48,21 @@ if(host&&canvas){const ctx=canvas.getContext('2d');const reduced=matchMedia('(pr
  let letters=[],dirty=true,moving=true;/* moving: 마우스가 움직였거나 점이 아직 출렁이는 중일 때만 스프링 계산 */
  const frame=now=>{raf=0;const dt=Math.min(64,now-(last||now));last=now;const pc=core;core+=((active?1:0)-core)*.1;if(Math.abs(core-pc)>.001)dirty=true;
   if(!reduced.matches){
+   // 대기 움직임: 마우스가 없으면 밀려난 원의 중심이 AX 둘레를 천천히 맴돌고(12초 한 바퀴), 크기·밝기가 4초 주기로 숨 쉬듯 변합니다.
+   if(!user&&axC){if(!orbitT0)orbitT0=now;const ramp=Math.min(1,(now-orbitT0)/3000),a=now*6.2832/ORBIT_MS;mx=axC.x+ORBIT*ramp*Math.cos(a);my=axC.y+ORBIT*ramp*Math.sin(a);idleB=1+.12*ramp*Math.sin(now*6.2832/BREATH_MS);active=true;moving=true;dirty=true}else{orbitT0=0;idleB=1}
    for(const a of agents){a.t+=dt;while(a.t>=STEP_MS){a.t-=STEP_MS;moveAgent(a)}}
    if(now>nextRipple){const src=letters.length?letters[Math.floor(Math.random()*letters.length)]:{x:ox+Math.random()*(w-2*ox),y:oy+Math.random()*(h-2*oy)};ripples.push({x:src.x,y:src.y,r:0});nextRipple=now+5000+Math.random()*3000}
    if(ripples.length||heatOn){const decay=Math.pow(.955,dt/16.7);let any=false;for(let n=0;n<heat.length;n++){if(heat[n]>.001){heat[n]*=decay;any=true}else heat[n]=0}heatOn=any;if(any)dirty=true}
    // 클릭 물결(rp.k): 고리 모양으로만 밝게 빛나며(잔상 없이) 바깥으로 퍼지고, 고리가 지나가는 점을 잠깐 바깥으로 밀었다 놓아 수면처럼 출렁입니다.
    if(waved.length){for(const d of waved){d.wv=0;d.wx=0;d.wy=0}waved=[];dirty=true;moving=true}
-   for(const rp of ripples){const max=rmax(rp);rp.r+=dt*(rp.big?.38:rp.k?.32:.2);const amp=(1-rp.r/max)**(rp.k?1.1:2);if(amp<=0)continue;dirty=true;const band=rp.big?30:rp.k?22:14,i0=Math.max(0,Math.floor((rp.x-rp.r-band-ox)/GAP)),i1=Math.min(cols-1,Math.ceil((rp.x+rp.r+band-ox)/GAP)),j0=Math.max(0,Math.floor((rp.y-rp.r-band-oy)/GAP)),j1=Math.min(rows-1,Math.ceil((rp.y+rp.r+band-oy)/GAP));if(!rp.k)heatOn=true;else moving=true;
+   for(const rp of ripples){const max=rmax(rp);rp.r+=dt*(rp.big?.34:rp.k?.32:.2);const amp=(1-rp.r/max)**(rp.k?1.1:2);if(amp<=0)continue;dirty=true;const band=rp.big?24:rp.k?22:14,i0=Math.max(0,Math.floor((rp.x-rp.r-band-ox)/GAP)),i1=Math.min(cols-1,Math.ceil((rp.x+rp.r+band-ox)/GAP)),j0=Math.max(0,Math.floor((rp.y-rp.r-band-oy)/GAP)),j1=Math.min(rows-1,Math.ceil((rp.y+rp.r+band-oy)/GAP));if(!rp.k)heatOn=true;else moving=true;
     for(let j=j0;j<=j1;j++)for(let i=i0;i<=i1;i++){const n=idx(i,j),d=dots[n],ex=d.x-rp.x,ey=d.y-rp.y,dist=Math.sqrt(ex*ex+ey*ey),dd=Math.abs(dist-rp.r);if(dd>=band)continue;const f=1-dd/band;
      if(!rp.k){heat[n]=Math.min(1,Math.max(heat[n],amp*f));continue}
      const v=amp*f*f*(rp.big?BIG_GAIN:1);if(!d.wv)waved.push(d);if(v>(d.wv||0))d.wv=v;if(dist>.01){const o=WAVE*v;d.wx=(d.wx||0)+ex/dist*o;d.wy=(d.wy||0)+ey/dist*o}}}
    if(ripples.length)ripples=ripples.filter(rp=>rp.r<rmax(rp));
    // 사진 뒤의 가상 마우스: 인물 상반신 쪽을 중심으로 점들이 항상 은은하게 밀려나 있고, 천천히 숨 쉬듯 커졌다 작아집니다.
    const pr=ANCHOR?portraitAnchor():null,breath=.85+.15*Math.sin(now/1500);
-   if(moving||pr){let anyMove=false;for(const d of dots){let tx=0,ty=0;if(active){const ex=d.x-mx,ey=d.y-my;if(ex>-R&&ex<R&&ey>-R&&ey<R){const dist=Math.sqrt(ex*ex+ey*ey);if(dist<R&&dist>.01){const t=dist/R,sn=Math.sin(Math.PI*t),f=PUSH*1.25*sn*sn*(1-t)**.5;tx=ex/dist*f;ty=ey/dist*f}}}
+   if(moving||pr){let anyMove=false;for(const d of dots){let tx=0,ty=0;if(active){const ex=d.x-mx,ey=d.y-my;if(ex>-R*1.2&&ex<R*1.2&&ey>-R*1.2&&ey<R*1.2){const dist=Math.sqrt(ex*ex+ey*ey),Rb=R*idleB;if(dist<Rb&&dist>.01){const t=dist/Rb,sn=Math.sin(Math.PI*t),f=PUSH*1.25*idleB*sn*sn*(1-t)**.5;tx=ex/dist*f;ty=ey/dist*f}}}
     if(d.wx||d.wy){tx+=d.wx;ty+=d.wy}
     if(pr){const ex=d.x-pr.x,ey=(d.y-pr.y)*.7,dist=Math.hypot(ex,ey),ra=pr.r*breath;if(dist<ra&&dist>.01){const f=PUSH_A*(1-dist/ra)**1.6;tx+=ex/dist*f;ty+=ey/dist*f/.7*.7}}
     if(d.vx||d.vy||tx!==d.dx||ty!==d.dy){const nvx=(d.vx+(tx-d.dx)*K)*DAMP,nvy=(d.vy+(ty-d.dy)*K)*DAMP;if(Math.abs(nvx)<.005&&Math.abs(nvy)<.005&&Math.abs(tx-d.dx)<.02&&Math.abs(ty-d.dy)<.02){d.vx=d.vy=0;d.dx=tx;d.dy=ty;dirty=true}else{d.vx=nvx;d.vy=nvy;d.dx+=nvx;d.dy+=nvy;dirty=true;anyMove=true}}}moving=anyMove}}
