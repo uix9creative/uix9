@@ -1759,18 +1759,20 @@ section#project-records .mp-row.has-page:hover .mp-link:not(:hover){color:#111!i
 .closing-flow:before,.closing-flow:after{content:"";position:absolute;left:4px;right:4px;top:4px;height:1px;background:rgba(255,255,255,.18)}
 .closing-flow:after{background:var(--section-accent);transform-origin:left;transform:scaleX(var(--fl))}
 .closing-flow li{position:relative;display:flex;flex-direction:column;align-items:center;gap:10px;width:9px}
-.closing-flow li i{display:block;width:9px;height:9px;border-radius:50%;background:#5f5f5f;border:0;position:relative;z-index:1}
+.closing-flow li i{display:block;width:9px;height:9px;border-radius:50%;color:#fff;background:currentColor;border:0;position:relative;z-index:1}
 .closing-flow li span{color:#8a8a8a;font-size:12px;font-weight:600;letter-spacing:.04em;white-space:nowrap}
-.closing-flow li.is-now i{background:var(--section-accent)}
-.closing-flow li.is-now i:after{content:"";position:absolute;inset:0;border-radius:50%;border:1px solid var(--section-accent);opacity:0}
-.closing-flow li.is-now.hit i:after{animation:closingPulse 1.2s cubic-bezier(.2,.65,.25,1) 1}
-/* 여정 신호(closing-grid.js): 선 위를 이동하는 빛 점, 지나간 점은 잠깐 흰색으로 밝아짐 */
+/* 여정 점 색: UX 흰색 → DX 흰색과 영역 색의 중간 → AX 영역 색(2026-12-04 사용자 지시) */
+.closing-flow li:nth-child(2) i{color:color-mix(in srgb,#fff 50%,var(--section-accent))}
+.closing-flow li.is-now i{color:var(--section-accent)}
+/* 신호가 지나가면(DX)·도착하면(AX) 점 둘레에 얇은 고리(선 굵기 1px 유지)가 한 번 커지며 사라짐. DX 고리가 조금 더 크게 */
+.closing-flow li i:after{content:"";position:absolute;inset:0;border-radius:50%;border:1px solid currentColor;opacity:0}
+.closing-flow li.hit i:after{animation:closingPulse 1.2s cubic-bezier(.2,.65,.25,1) 1}
+.closing-flow li:nth-child(2).hit i:after{animation-name:closingPulseL}
+@keyframes closingPulseL{0%{inset:0;opacity:.9}100%{inset:-15px;opacity:0}}
+/* 여정 신호(closing-grid.js): 선 위를 이동하는 빛 점 */
 .closing-signal{position:absolute;left:4px;top:4px;width:7px;height:7px;margin:-3px 0 0 -3px;border-radius:50%;background:var(--section-accent);box-shadow:0 0 12px 3px color-mix(in srgb,var(--section-accent) 65%,transparent);opacity:0;pointer-events:none;z-index:2}
-.closing-flow li.pass i{background:#fff}
-.closing-flow li.pass span{color:#fff}
-.closing-flow li i,.closing-flow li span{transition:border-color .5s ease,background-color .5s ease,color .5s ease}
 .closing-flow li.is-now span{color:#fff}
-@keyframes closingPulse{0%{transform:scale(1);opacity:.9}100%{transform:scale(3.2);opacity:0}}
+@keyframes closingPulse{0%{inset:0;opacity:.9}100%{inset:-10px;opacity:0}}
 .closing-contact{list-style:none;margin:76px 0 0;padding:0;display:flex;gap:44px}
 .closing-contact a{display:inline-flex;align-items:center;gap:7px;color:#fff;font-size:15px;font-weight:500;text-decoration:none;transition:color .25s ease}
 .closing-contact svg{width:19px;height:19px;fill:none;stroke:#7d7d7d;transition:stroke .25s ease;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;flex:none}
@@ -1786,5 +1788,5 @@ section#project-records .mp-row.has-page:hover .mp-link:not(:hover){color:#111!i
 .closing-scene.cl-anim:not(.is-in) .closing-flow:after{transition:none}
 .closing-scene:not(.cl-anim) .closing-flow{--fl:1}
 .closing-scene.cl-anim .closing-flow li i,.closing-scene.cl-anim .closing-flow li span{transition:border-color .4s ease,background-color .4s ease,color .4s ease}
-@media(prefers-reduced-motion:reduce){.closing-flow li.is-now i:after{animation:none;opacity:0}.closing-signal{display:none}}
+@media(prefers-reduced-motion:reduce){.closing-flow li i:after{animation:none!important;opacity:0}.closing-signal{display:none}}
 @media(max-width:760px){.closing-scene{height:auto;min-height:100svh;padding:120px 6% 96px}.closing-body{position:static;transform:none;width:100%!important;max-width:none!important;margin:0!important}.closing-name{font-size:32px;line-height:40px;white-space:normal}.closing-flow{width:min(300px,100%)}.closing-contact{flex-direction:column;align-items:center;gap:18px}.closing-copy{bottom:32px}}

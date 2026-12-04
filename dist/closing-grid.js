@@ -2,7 +2,7 @@
 // 1) 배경 점 격자에 화면 가득 큰 "AX" 글자를 점으로 은은하게 새깁니다(메인 첫 화면 AX 글자와 짝, 이름이 묻히지 않도록 메인보다 옅게).
 // 2) 장면이 화면에 60% 이상 들어오면 이름 정가운데에서 큰 물결이 한 번 퍼지고(가속형), 이름·역할·여정·연락처가 차례로 떠오릅니다.
 //    화면 밖으로 완전히 나가면 다시 숨겨 두었다가 다음에 들어올 때 또 재생합니다.
-// 3) 여정 신호: 들어와 있는 동안 빛나는 점이 UX → DX → AX로 선을 따라 부드럽게 이동하고(지나는 점이 잠깐 밝아짐),
+// 3) 여정 신호: 들어와 있는 동안 빛나는 점이 UX → DX → AX로 선을 따라 부드럽게 이동하고(DX를 지날 때 DX 점 둘레에 고리),
 //    AX에 닿는 순간 AX 점에 고리가 퍼지며 배경 점 격자에서 가속형 물결이 번집니다. 약 6초마다 반복합니다.
 // 4) 마우스·클릭 효과는 넣지 않습니다(2026-12-04 사용자 지시: 배경 움직임만 유지).
 // 모바일(760px 이하)·동작 줄이기에서는 정적인 격자(AX 글자 포함)와 내용만 보여 줍니다. 화면에 보일 때만 그립니다.
@@ -32,14 +32,14 @@ if(host&&canvas){const ctx=canvas.getContext('2d');
  // 여정 신호: 선을 따라 이동하는 빛 점(구간마다 일정 속도, DX 이후 구간이 더 빨라 가속처럼 보임)
  const flow=host.querySelector('.closing-flow'),steps=flow?[...flow.querySelectorAll('li')]:[];
  const dot=flow&&Object.assign(document.createElement('b'),{className:'closing-signal'});if(dot){dot.setAttribute('aria-hidden','true');flow.appendChild(dot)}
- const pass=(li,ms=700)=>{if(!li)return;li.classList.remove('pass');void li.offsetWidth;li.classList.add('pass');setTimeout(()=>li.classList.remove('pass'),ms)};
- const fire=()=>{if(!dot||sig)return;const L=Math.max(0,flow.offsetWidth-8);pass(steps[0]);
+ const hit=li=>{if(!li)return;li.classList.remove('hit');void li.offsetWidth;li.classList.add('hit')}; // 점 둘레 고리 1회
+ const fire=()=>{if(!dot||sig)return;const L=Math.max(0,flow.offsetWidth-8);
   // 이동은 처음부터 끝까지 하나의 부드러운 곡선(천천히 출발 → 가운데 가장 빠름 → 부드럽게 도착), 투명도는 따로 켜고 끕니다.
   dot.animate([{opacity:0},{opacity:1,offset:.1},{opacity:1,offset:.9},{opacity:0}],{duration:SIG_MS});
   sig=dot.animate([{transform:'translateX(0)'},{transform:`translateX(${L}px)`}],{duration:SIG_MS,easing:'cubic-bezier(.45,.05,.55,.95)'});
-  const t1=setTimeout(()=>pass(steps[1]),SIG_MS*.5);
-  sig.onfinish=()=>{sig=null;const ax=steps[steps.length-1];if(ax){ax.classList.remove('hit');void ax.offsetWidth;ax.classList.add('hit')}
-   const p=centerOf('.closing-flow .is-now i');ripples.push({x:p.x,y:p.y,r:0,k:1,acc:[.22,1]});moving=true;dirty=true;run()};/* AX 도착 물결도 가속형(약 1초) */
+  const t1=setTimeout(()=>hit(steps[1]),SIG_MS*.5);
+  sig.onfinish=()=>{sig=null;hit(steps[steps.length-1]);
+   const p=centerOf('.closing-flow .is-now i');ripples.push({x:p.x,y:p.y,r:0,k:1,fade:1.8});moving=true;dirty=true;run()};/* AX 도착 물결: 일정한 속도로 퍼지고 끝부분만 더 빨리 옅어짐 */
   sig.oncancel=()=>{sig=null;clearTimeout(t1)}};
  const frame=now=>{raf=0;const dt=Math.min(64,now-(last||now));last=now;
   if(anim()){
@@ -47,7 +47,7 @@ if(host&&canvas){const ctx=canvas.getContext('2d');
    if(ripples.length||heatOn){const decay=Math.pow(.955,dt/16.7);let any=false;for(let n=0;n<heat.length;n++){if(heat[n]>.001){heat[n]*=decay;any=true}else heat[n]=0}heatOn=any;if(any)dirty=true}
    if(waved.length){for(const d of waved){d.wv=0;d.wx=0;d.wy=0}waved=[];dirty=true;moving=true}
    // 첫 물결(big): 처음엔 천천히, 퍼질수록 빨라지며 더 빨리 옅어짐(메인과 같은 값)
-   for(const rp of ripples){const max=rmax(rp);rp.r+=dt*(rp.big?.25+1.1*rp.r/max:rp.acc?rp.acc[0]+rp.acc[1]*rp.r/max:rp.k?.32:.2);const amp=(1-rp.r/max)**(rp.big||(rp.acc&&rp.k)?1.5:rp.k?1.1:2);if(amp<=0)continue;dirty=true;const band=rp.big?24:rp.k?22:14,i0=Math.max(0,Math.floor((rp.x-rp.r-band-ox)/GAP)),i1=Math.min(cols-1,Math.ceil((rp.x+rp.r+band-ox)/GAP)),j0=Math.max(0,Math.floor((rp.y-rp.r-band-oy)/GAP)),j1=Math.min(rows-1,Math.ceil((rp.y+rp.r+band-oy)/GAP));if(!rp.k)heatOn=true;else moving=true;
+   for(const rp of ripples){const max=rmax(rp);rp.r+=dt*(rp.big?.25+1.1*rp.r/max:rp.k?.32:.2);const amp=(1-rp.r/max)**(rp.fade||(rp.big?1.5:rp.k?1.1:2));if(amp<=0)continue;dirty=true;const band=rp.big?24:rp.k?22:14,i0=Math.max(0,Math.floor((rp.x-rp.r-band-ox)/GAP)),i1=Math.min(cols-1,Math.ceil((rp.x+rp.r+band-ox)/GAP)),j0=Math.max(0,Math.floor((rp.y-rp.r-band-oy)/GAP)),j1=Math.min(rows-1,Math.ceil((rp.y+rp.r+band-oy)/GAP));if(!rp.k)heatOn=true;else moving=true;
     for(let j=j0;j<=j1;j++)for(let i=i0;i<=i1;i++){const n=idx(i,j),d=dots[n],ex=d.x-rp.x,ey=d.y-rp.y,dist=Math.sqrt(ex*ex+ey*ey),dd=Math.abs(dist-rp.r);if(dd>=band)continue;const f=1-dd/band;
      if(!rp.k){heat[n]=Math.min(1,Math.max(heat[n],amp*f));continue}
      const v=amp*f*f*(rp.big?BIG_GAIN:1);if(!d.wv)waved.push(d);if(v>d.wv)d.wv=v;if(dist>.01){const o=WAVE*v;d.wx+=ex/dist*o;d.wy+=ey/dist*o}}}
@@ -61,7 +61,7 @@ if(host&&canvas){const ctx=canvas.getContext('2d');
  const resize=()=>{const r=canvas.getBoundingClientRect();w=r.width;h=r.height;const ratio=Math.min(devicePixelRatio||1,2);canvas.width=Math.round(w*ratio);canvas.height=Math.round(h*ratio);ctx.setTransform(ratio,0,0,ratio,0,0);build();draw()};
  // 등장: 요소 순서대로 75ms 간격(가이드 5장 등장 값)
  const items=[...host.querySelectorAll('.cl-item')];items.forEach((e,i)=>e.style.setProperty('--cl-d',`${i*75}ms`));
- const stop=()=>{if(sig)sig.cancel();steps.forEach(li=>li.classList.remove('pass','hit'))};
+ const stop=()=>{if(sig)sig.cancel();steps.forEach(li=>li.classList.remove('hit'))};
  const setMode=()=>{host.classList.toggle('cl-anim',anim());if(!anim()){host.classList.remove('is-in');shown=false;stop();ripples=[];heat.fill(0);for(const d of dots){d.dx=d.dy=d.vx=d.vy=d.wv=d.wx=d.wy=0}dirty=true;draw()}else run()};
  // 첫 신호는 등장 연출(흐름 선이 차오르는 1.65초)이 끝난 뒤 출발
  const arrive=()=>{if(shown||!anim())return;shown=true;host.classList.add('is-in');const p=centerOf('.closing-name');ripples.push({x:p.x,y:p.y,r:0,k:1,big:1});nextSignal=performance.now()+1900;moving=true;dirty=true;run()};
