@@ -6,6 +6,7 @@
 // 3) 마우스가 다가오면 둘레의 점들이 스프링처럼 밀려나고(가운데 점은 제자리), 마우스 바로 아래 점들은 옅은 푸른 빛으로 커져 가운데가 비어 보이지 않습니다.
 //    떠나면 출렁이며 제자리로 돌아옵니다. 물결은 처음에 진하고 퍼질수록 빠르게 옅어집니다.
 // 4) 클릭하면 누른 자리에서 물결이 퍼지며 점들이 바깥으로 출렁입니다.
+// 6) 첫 진입 연출이 끝나면 AX 글자 가운데에서 물결이 한 번 번집니다.
 // 5) 처음에는 AX 글자 정가운데에 마우스가 올라가 있는 상태로 보이고, 마우스가 들어오면 그때부터 마우스 위치에 효과가 적용됩니다.
 // 성능: 사진 뒤 숨김은 미리 계산, 멈춰 있을 땐 다시 그리지 않음, 색 문자열 재사용, 거리 계산은 가까운 점만.
 // 첫 화면이 보일 때만 움직이고, 동작 줄이기 설정에서는 정적인 격자만 그립니다.
@@ -70,6 +71,8 @@ if(host&&canvas){const ctx=canvas.getContext('2d');const reduced=matchMedia('(pr
  host.addEventListener('pointermove',e=>{const r=canvas.getBoundingClientRect();mx=e.clientX-r.left;my=e.clientY-r.top;user=true;active=true;moving=true;run()},{passive:true});
  // 클릭(누르기)하면 그 자리에서 물결이 퍼집니다. 동작 줄이기 설정에서는 동작하지 않습니다.
  host.addEventListener('pointerdown',e=>{if(reduced.matches||e.button>0)return;const r=canvas.getBoundingClientRect();ripples.push({x:e.clientX-r.left,y:e.clientY-r.top,r:0,k:1});if(ripples.length>6)ripples.shift();moving=true;dirty=true;run()},{passive:true});
+ // 첫 진입 연출이 끝나면(hero-intro.js의 hero-intro-done) AX 글자 가운데에서 클릭과 같은 물결이 한 번 번집니다(2026-12-04 사용자 지시).
+ document.addEventListener('hero-intro-done',()=>{if(reduced.matches)return;const c=axC||{x:w/2,y:h/2};ripples.push({x:c.x,y:c.y,r:0,k:1});moving=true;dirty=true;run()});
  host.addEventListener('pointerleave',()=>{user=false;if(axC){mx=axC.x;my=axC.y;active=true}else active=false;moving=true;run()});
  new IntersectionObserver(es=>{visible=es[0].isIntersecting;if(visible)run()},{threshold:0}).observe(host);
  document.addEventListener('visibilitychange',run);

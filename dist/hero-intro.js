@@ -28,6 +28,7 @@ async function run(){
  await sleep(200);add('intro-bgfade'); // 배경 선은 사진이 선명해지는 동안 서서히
  await sleep(600);shine();
  await sleep(1000);finish();
+ document.dispatchEvent(new Event('hero-intro-done')); // 연출이 끝나면 점 격자(hero-grid.js)가 AX 가운데에서 물결을 한 번 퍼뜨림(12-04)
 }
 // 빛은 이후 6초마다 반복합니다(비주얼 영역이 화면에 보이고 탭이 활성일 때만).
 function loop(){if(!h1||reduced)return;const hero=h1.closest('.hero-revised');setInterval(()=>{if(document.hidden)return;const r=hero.getBoundingClientRect();if(r.bottom>innerHeight*.3&&r.top<innerHeight*.5)shine()},6000)}
