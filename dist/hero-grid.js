@@ -12,7 +12,7 @@
 // 첫 화면이 보일 때만 움직이고, 동작 줄이기 설정에서는 정적인 격자만 그립니다.
 const host=document.querySelector('.hero-profile'),canvas=document.querySelector('.hero-dot-grid');
 if(host&&canvas){const ctx=canvas.getContext('2d');const reduced=matchMedia('(prefers-reduced-motion: reduce)');
- const GAP=12,BASE=.05,PEAK=.22,CORE_R=95,R=290,PUSH=40,PUSH_A=30,RIP=380,CLICK_RIP=520,BIG_RIP=600,BIG_GAIN=1.15,ORBIT=0,ORBIT_USER=30,ORBIT_MS=12000,BREATH_MS=4000,BREATH=.25,WAVE=10,ANCHOR=false,LETTER=.3,K=.11,DAMP=.8,AGENTS=0,STEP_MS=150;
+ const GAP=12,BASE=.05,PEAK=.22,CORE_R=95,R=290,PUSH=40,PUSH_A=30,RIP=380,CLICK_RIP=520,BIG_RIP=600,BIG_GAIN=1.15,BREATH_MS=4000,BREATH=.25,WAVE=10,ANCHOR=false,LETTER=.3,K=.11,DAMP=.8,AGENTS=0,STEP_MS=150;
  let mask=null,mW=0,mH=0,heatOn=false,core=0,w=0,h=0,cols=0,rows=0,ox=0,oy=0,mx=-9999,my=-9999,active=false,user=false,axC=null,raf=0,visible=true,dots=[],heat=new Float32Array(0),agents=[],waved=[],ripples=[],nextRipple=0,last=0,idleB=1,orbitT0=0,pX=0,pY=0;
  const idx=(i,j)=>j*cols+i;
  const rmax=rp=>rp.big?BIG_RIP:rp.k?CLICK_RIP:RIP; // big: 첫 진입 연출 뒤 AX 물결(클릭보다 크고 진함)
@@ -53,9 +53,9 @@ if(host&&canvas){const ctx=canvas.getContext('2d');const reduced=matchMedia('(pr
  let letters=[],dirty=true,moving=true;/* moving: 마우스가 움직였거나 점이 아직 출렁이는 중일 때만 스프링 계산 */
  const frame=now=>{raf=0;const dt=Math.min(64,now-(last||now));last=now;const pc=core;core+=((active?1:0)-core)*.1;if(Math.abs(core-pc)>.001)dirty=true;
   if(!reduced.matches){
-   // 맴돌기·숨쉬기: 밀려난 원의 중심이 기준점(마우스가 있으면 마우스 위치, 없으면 AX) 둘레를 천천히 맴돌고(12초 한 바퀴), 크기·밝기가 4초 주기로 숨 쉬듯 변합니다. 마우스를 움직이는 중에도 계속됩니다.
-   const cen=user?{x:pX,y:pY}:axC,orb=user?ORBIT_USER:ORBIT;
-   if(cen){if(!orbitT0)orbitT0=now;const ramp=Math.min(1,(now-orbitT0)/3000),a=now*6.2832/ORBIT_MS;mx=cen.x+orb*ramp*Math.cos(a);my=cen.y+orb*ramp*Math.sin(a);idleB=1+BREATH*ramp*Math.sin(now*6.2832/BREATH_MS);active=true;moving=true;dirty=true}else{orbitT0=0;idleB=1}
+   // 숨쉬기: 밀려난 원의 중심은 기준점(마우스가 있으면 마우스 위치, 없으면 AX 정가운데)에 그대로 두고, 크기·밝기만 4초 주기로 숨 쉬듯 변합니다(맴돌기 없음).
+   const cen=user?{x:pX,y:pY}:axC;
+   if(cen){if(!orbitT0)orbitT0=now;const ramp=Math.min(1,(now-orbitT0)/3000);mx=cen.x;my=cen.y;idleB=1+BREATH*ramp*Math.sin(now*6.2832/BREATH_MS);active=true;moving=true;dirty=true}else{orbitT0=0;idleB=1}
    for(const a of agents){a.t+=dt;while(a.t>=STEP_MS){a.t-=STEP_MS;moveAgent(a)}}
    if(now>nextRipple){const src=letters.length?letters[Math.floor(Math.random()*letters.length)]:{x:ox+Math.random()*(w-2*ox),y:oy+Math.random()*(h-2*oy)};ripples.push({x:src.x,y:src.y,r:0});nextRipple=now+5000+Math.random()*3000}
    if(ripples.length||heatOn){const decay=Math.pow(.955,dt/16.7);let any=false;for(let n=0;n<heat.length;n++){if(heat[n]>.001){heat[n]*=decay;any=true}else heat[n]=0}heatOn=any;if(any)dirty=true}
