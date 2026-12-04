@@ -1759,22 +1759,23 @@ section#project-records .mp-row.has-page:hover .mp-link:not(:hover){color:#111!i
 .closing-flow:before,.closing-flow:after{content:"";position:absolute;left:4px;right:4px;top:4px;height:1px;background:rgba(255,255,255,.18)}
 .closing-flow:after{background:var(--section-accent);transform-origin:left;transform:scaleX(var(--fl))}
 .closing-flow li{position:relative;display:flex;flex-direction:column;align-items:center;gap:10px;width:9px}
-.closing-flow li i{display:block;width:9px;height:9px;border-radius:50%;background:#111;border:1px solid rgba(255,255,255,.45);position:relative;z-index:1}
+.closing-flow li i{display:block;width:9px;height:9px;border-radius:50%;background:#5f5f5f;border:0;position:relative;z-index:1}
 .closing-flow li span{color:#8a8a8a;font-size:12px;font-weight:600;letter-spacing:.04em;white-space:nowrap}
-.closing-flow li.is-now i{background:var(--section-accent);border-color:var(--section-accent)}
-.closing-flow li.is-now i:after{content:"";position:absolute;inset:-1px;border-radius:50%;border:1px solid var(--section-accent);opacity:0}
+.closing-flow li.is-now i{background:var(--section-accent)}
+.closing-flow li.is-now i:after{content:"";position:absolute;inset:0;border-radius:50%;border:1px solid var(--section-accent);opacity:0}
 .closing-flow li.is-now.hit i:after{animation:closingPulse 1.2s cubic-bezier(.2,.65,.25,1) 1}
 /* 여정 신호(closing-grid.js): 선 위를 이동하는 빛 점, 지나간 점은 잠깐 흰색으로 밝아짐 */
 .closing-signal{position:absolute;left:4px;top:4px;width:7px;height:7px;margin:-3px 0 0 -3px;border-radius:50%;background:var(--section-accent);box-shadow:0 0 12px 3px color-mix(in srgb,var(--section-accent) 65%,transparent);opacity:0;pointer-events:none;z-index:2}
-.closing-flow li.pass i{border-color:#fff;background:#fff}
+.closing-flow li.pass i{background:#fff}
 .closing-flow li.pass span{color:#fff}
 .closing-flow li i,.closing-flow li span{transition:border-color .5s ease,background-color .5s ease,color .5s ease}
 .closing-flow li.is-now span{color:#fff}
 @keyframes closingPulse{0%{transform:scale(1);opacity:.9}100%{transform:scale(3.2);opacity:0}}
-.closing-contact{list-style:none;margin:56px 0 0;padding:0;display:flex;gap:44px}
-.closing-contact a{display:inline-flex;align-items:center;gap:7px;color:#c9c9c9;font-size:15px;font-weight:500;text-decoration:none;transition:color .25s ease}
-.closing-contact svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.closing-contact{list-style:none;margin:76px 0 0;padding:0;display:flex;gap:44px}
+.closing-contact a{display:inline-flex;align-items:center;gap:7px;color:#fff;font-size:15px;font-weight:500;text-decoration:none;transition:color .25s ease}
+.closing-contact svg{width:19px;height:19px;fill:none;stroke:#7d7d7d;transition:stroke .25s ease;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;flex:none}
 .closing-contact a:hover,.closing-contact a:focus-visible{color:var(--section-accent)}
+.closing-contact a:hover svg,.closing-contact a:focus-visible svg{stroke:var(--section-accent)}
 .closing-contact a:hover span,.closing-contact a:focus-visible span{text-decoration:underline 1px;text-underline-offset:5px}
 .closing-copy{position:absolute;left:0;right:0;bottom:40px;z-index:1;margin:0;text-align:center;color:#7d7d7d;font-size:13px;pointer-events:none}
 /* 도착 등장(데스크톱·동작 줄이기 해제에서만 closing-grid.js가 .cl-anim을 붙임): 가이드 5장 등장 값과 같음 */

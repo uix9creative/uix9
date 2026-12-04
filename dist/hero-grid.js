@@ -1,5 +1,5 @@
 // 첫 화면 배경: 거의 안 보이는 촘촘한 점 격자.
-// 1) 가만히 있을 때: 3~5초마다 AX 글자 안의 한 점에서 옅은 푸른 잔물결이 퍼집니다(AX가 신호를 내보내는 중심).
+// 1) 가만히 있을 때: 3~5초마다 AX 글자 안의 한 점에서 옅은 푸른 잔물결이 퍼집니다(AX가 신호를 내보내는 중심). 퍼질수록 빨라지는 가속형(약 1.1초).
 //    격자를 따라 흐르던 직선 신호는 AGENTS=0으로 꺼 두었습니다.
 // 2) 사진 왼쪽에 큰 AX 글자가 점으로 은은하게 새겨져 있고, 인물과 겹친 부분은 사진 뒤로 숨습니다.
 //    (ANCHOR=true로 바꾸면) 사진 뒤에 가상의 마우스가 있는 것처럼 인물 둘레로 점들이 은은하게 밀려나 배경과 사진이 이어져 보입니다.
@@ -12,7 +12,7 @@
 // 첫 화면이 보일 때만 움직이고, 동작 줄이기 설정에서는 정적인 격자만 그립니다.
 const host=document.querySelector('.hero-profile'),canvas=document.querySelector('.hero-dot-grid');
 if(host&&canvas){const ctx=canvas.getContext('2d');const reduced=matchMedia('(prefers-reduced-motion: reduce)');
- const GAP=12,BASE=.05,PEAK=.22,CORE_R=95,R=290,PUSH=40,PUSH_A=30,RIP=380,CLICK_RIP=520,BIG_RIP=600,BIG_GAIN=1.15,BREATH_MS=4000,BREATH=.25,PLX_P=6,PLX_G=3,WAVE=10,ANCHOR=false,LETTER=.3,K=.11,DAMP=.8,AGENTS=0,STEP_MS=150;
+ const GAP=12,BASE=.05,PEAK=.22,CORE_R=95,R=290,PUSH=40,PUSH_A=30,RIP=380,CLICK_RIP=520,BIG_RIP=760,BIG_GAIN=1.15,BREATH_MS=4000,BREATH=.25,PLX_P=6,PLX_G=3,WAVE=10,ANCHOR=false,LETTER=.3,K=.11,DAMP=.8,AGENTS=0,STEP_MS=150;
  let mask=null,mW=0,mH=0,heatOn=false,core=0,w=0,h=0,cols=0,rows=0,ox=0,oy=0,mx=-9999,my=-9999,active=false,user=false,axC=null,raf=0,visible=true,dots=[],heat=new Float32Array(0),agents=[],waved=[],ripples=[],nextRipple=0,last=0,idleB=1,orbitT0=0,pX=0,pY=0,plx=0,ply=0,tpx=0,tpy=0,relX=0,relY=0;
  const portraitBox=host.querySelector('.hero-portrait'),finePointer=matchMedia('(hover:hover) and (pointer:fine)');
  const idx=(i,j)=>j*cols+i;
@@ -44,7 +44,7 @@ if(host&&canvas){const ctx=canvas.getContext('2d');const reduced=matchMedia('(pr
  const colorCache=new Map();const color=(q,a)=>{const k=Math.round(q*40)*1000+Math.round(Math.min(1,a)*200);let v=colorCache.get(k);if(!v){const qq=Math.round(q*40)/40,aa=Math.round(Math.min(1,a)*200)/200;v=`rgba(${Math.round(255-115*qq)},${Math.round(255-75*qq)},255,${aa})`;colorCache.set(k,v)}return v};
  const PLAIN=`rgba(255,255,255,${BASE})`,LETT=`rgba(255,255,255,${BASE+LETTER})`;
  const draw=()=>{ctx.clearRect(0,0,w,h);const plain=new Path2D(),letter=new Path2D(),rP=.7,rL=1.1,coreOn=core>.01;
-  for(let n=0;n<dots.length;n++){const d=dots[n];const px=d.x+d.dx,py=d.y+d.dy;if(d.hid&&!d.dx&&!d.dy&&!relX&&!relY)continue;if(onPhoto(px-relX,py-relY))continue;const ddx=d.dx,ddy=d.dy,mm=ddx*ddx+ddy*ddy,m=mm>0?Math.min(1,Math.sqrt(mm)/PUSH):0,hq=d.wv>heat[n]?d.wv:heat[n];
+  for(let n=0;n<dots.length;n++){const d=dots[n];const px=d.x+d.dx,py=d.y+d.dy;if(d.hid&&!d.dx&&!d.dy&&!relX&&!relY)continue;if(onPhoto(px-relX,py-relY))continue;const ddx=d.dx,ddy=d.dy,mm=ddx*ddx+ddy*ddy,ww=d.wx||d.wy?Math.min(1,Math.hypot(d.wx,d.wy)/WAVE):0,m=Math.max(mm>0?Math.min(1,Math.sqrt(mm)/PUSH):0,ww),/* 물결이 미는 점은 마무리 장면과 같은 기준(10px=최대)으로 밝게 */hq=d.wv>heat[n]?d.wv:heat[n];
    let c=0;if(coreOn){const ex=d.x-mx,ey=d.y-my;if(ex>-CORE_R&&ex<CORE_R&&ey>-CORE_R&&ey<CORE_R){const dist=Math.sqrt(ex*ex+ey*ey);if(dist<CORE_R)c=core*idleB*(1-dist/CORE_R)**1.5}}
    // 변화가 없는 점은 한 번에 모아 그려 성능을 아낍니다(점 간격이 촘촘해져 개수가 많기 때문).
    if(m<.01&&hq<.01&&c<.01){const P=d.l?letter:plain,r=d.l?rL:rP;P.moveTo(px+r,py);P.arc(px,py,r,0,6.2832);continue}
@@ -65,7 +65,7 @@ if(host&&canvas){const ctx=canvas.getContext('2d');const reduced=matchMedia('(pr
    if(ripples.length||heatOn){const decay=Math.pow(.955,dt/16.7);let any=false;for(let n=0;n<heat.length;n++){if(heat[n]>.001){heat[n]*=decay;any=true}else heat[n]=0}heatOn=any;if(any)dirty=true}
    // 클릭 물결(rp.k): 고리 모양으로만 밝게 빛나며(잔상 없이) 바깥으로 퍼지고, 고리가 지나가는 점을 잠깐 바깥으로 밀었다 놓아 수면처럼 출렁입니다.
    if(waved.length){for(const d of waved){d.wv=0;d.wx=0;d.wy=0}waved=[];dirty=true;moving=true}
-   for(const rp of ripples){const max=rmax(rp);rp.r+=dt*(rp.big?.25+1.1*rp.r/max:rp.k?.32:.2);const amp=(1-rp.r/max)**(rp.big?1.5:rp.k?1.1:2);/* 첫 물결(big): 처음엔 천천히, 퍼질수록 빨라지며 더 빨리 옅어짐(2026-12-04) */if(amp<=0)continue;dirty=true;const band=rp.big?24:rp.k?22:14,i0=Math.max(0,Math.floor((rp.x-rp.r-band-ox)/GAP)),i1=Math.min(cols-1,Math.ceil((rp.x+rp.r+band-ox)/GAP)),j0=Math.max(0,Math.floor((rp.y-rp.r-band-oy)/GAP)),j1=Math.min(rows-1,Math.ceil((rp.y+rp.r+band-oy)/GAP));if(!rp.k)heatOn=true;else moving=true;
+   for(const rp of ripples){const max=rmax(rp);rp.r+=dt*(rp.big?.25+1.1*rp.r/max:rp.k?.32:.12+.6*rp.r/max);const amp=(1-rp.r/max)**(rp.big?1.5:rp.k?1.1:2);/* 첫 물결(big): 처음엔 천천히, 퍼질수록 빨라지며 더 빨리 옅어짐(2026-12-04) */if(amp<=0)continue;dirty=true;const band=rp.big?24:rp.k?22:14,i0=Math.max(0,Math.floor((rp.x-rp.r-band-ox)/GAP)),i1=Math.min(cols-1,Math.ceil((rp.x+rp.r+band-ox)/GAP)),j0=Math.max(0,Math.floor((rp.y-rp.r-band-oy)/GAP)),j1=Math.min(rows-1,Math.ceil((rp.y+rp.r+band-oy)/GAP));if(!rp.k)heatOn=true;else moving=true;
     for(let j=j0;j<=j1;j++)for(let i=i0;i<=i1;i++){const n=idx(i,j),d=dots[n],ex=d.x-rp.x,ey=d.y-rp.y,dist=Math.sqrt(ex*ex+ey*ey),dd=Math.abs(dist-rp.r);if(dd>=band)continue;const f=1-dd/band;
      if(!rp.k){heat[n]=Math.min(1,Math.max(heat[n],amp*f));continue}
      const v=amp*f*f*(rp.big?BIG_GAIN:1);if(!d.wv)waved.push(d);if(v>(d.wv||0))d.wv=v;if(dist>.01){const o=WAVE*v;d.wx=(d.wx||0)+ex/dist*o;d.wy=(d.wy||0)+ey/dist*o}}}
