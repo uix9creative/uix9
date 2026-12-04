@@ -1,5 +1,5 @@
 // 첫 화면 배경: 거의 안 보이는 촘촘한 점 격자.
-// 1) 가만히 있을 때: 5~8초마다 AX 글자 안의 한 점에서 옅은 푸른 잔물결이 퍼집니다(AX가 신호를 내보내는 중심).
+// 1) 가만히 있을 때: 3~5초마다 AX 글자 안의 한 점에서 옅은 푸른 잔물결이 퍼집니다(AX가 신호를 내보내는 중심).
 //    격자를 따라 흐르던 직선 신호는 AGENTS=0으로 꺼 두었습니다.
 // 2) 사진 왼쪽에 큰 AX 글자가 점으로 은은하게 새겨져 있고, 인물과 겹친 부분은 사진 뒤로 숨습니다.
 //    (ANCHOR=true로 바꾸면) 사진 뒤에 가상의 마우스가 있는 것처럼 인물 둘레로 점들이 은은하게 밀려나 배경과 사진이 이어져 보입니다.
@@ -61,7 +61,7 @@ if(host&&canvas){const ctx=canvas.getContext('2d');const reduced=matchMedia('(pr
    const kp=1-Math.pow(.94,dt/16.7);plx+=(tpx-plx)*kp;ply+=(tpy-ply)*kp;if(Math.abs(tpx-plx)<.001)plx=tpx;if(Math.abs(tpy-ply)<.001)ply=tpy;const nX=plx*(PLX_P+PLX_G),nY=ply*(PLX_P+PLX_G);
    if(nX!==relX||nY!==relY){relX=nX;relY=nY;if(portraitBox)portraitBox.style.translate=`${(plx*PLX_P).toFixed(2)}px ${(ply*PLX_P).toFixed(2)}px`;canvas.style.translate=`${(-plx*PLX_G).toFixed(2)}px ${(-ply*PLX_G).toFixed(2)}px`;dirty=true}
    for(const a of agents){a.t+=dt;while(a.t>=STEP_MS){a.t-=STEP_MS;moveAgent(a)}}
-   if(now>nextRipple){const src=letters.length?letters[Math.floor(Math.random()*letters.length)]:{x:ox+Math.random()*(w-2*ox),y:oy+Math.random()*(h-2*oy)};ripples.push({x:src.x,y:src.y,r:0});nextRipple=now+5000+Math.random()*3000}
+   if(now>nextRipple){const src=letters.length?letters[Math.floor(Math.random()*letters.length)]:{x:ox+Math.random()*(w-2*ox),y:oy+Math.random()*(h-2*oy)};ripples.push({x:src.x,y:src.y,r:0});nextRipple=now+3000+Math.random()*2000}
    if(ripples.length||heatOn){const decay=Math.pow(.955,dt/16.7);let any=false;for(let n=0;n<heat.length;n++){if(heat[n]>.001){heat[n]*=decay;any=true}else heat[n]=0}heatOn=any;if(any)dirty=true}
    // 클릭 물결(rp.k): 고리 모양으로만 밝게 빛나며(잔상 없이) 바깥으로 퍼지고, 고리가 지나가는 점을 잠깐 바깥으로 밀었다 놓아 수면처럼 출렁입니다.
    if(waved.length){for(const d of waved){d.wv=0;d.wx=0;d.wy=0}waved=[];dirty=true;moving=true}
