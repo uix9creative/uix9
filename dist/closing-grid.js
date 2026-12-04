@@ -34,10 +34,10 @@ if(host&&canvas){const ctx=canvas.getContext('2d');
  const dot=flow&&Object.assign(document.createElement('b'),{className:'closing-signal'});if(dot){dot.setAttribute('aria-hidden','true');flow.appendChild(dot)}
  const hit=li=>{if(!li)return;li.classList.remove('hit');void li.offsetWidth;li.classList.add('hit')}; // 점 둘레 고리 1회
  const fire=()=>{if(!dot||sig)return;const L=Math.max(0,flow.offsetWidth-8);
-  // 이동은 처음부터 끝까지 하나의 부드러운 곡선(천천히 출발 → 가운데 가장 빠름 → 부드럽게 도착), 투명도는 따로 켜고 끕니다.
+  // 이동은 하나의 부드러운 곡선: 천천히 출발해 점점 빨라지고 AX에 닿기 직전이 가장 빠름(도착 순간 물결로 이어지게). 투명도는 따로 켜고 끕니다.
   dot.animate([{opacity:0},{opacity:1,offset:.1},{opacity:1,offset:.9},{opacity:0}],{duration:SIG_MS});
-  sig=dot.animate([{transform:'translateX(0)'},{transform:`translateX(${L}px)`}],{duration:SIG_MS,easing:'cubic-bezier(.45,.05,.55,.95)'});
-  const t1=setTimeout(()=>hit(steps[1]),SIG_MS*.5);
+  sig=dot.animate([{transform:'translateX(0)'},{transform:`translateX(${L}px)`}],{duration:SIG_MS,easing:'cubic-bezier(.35,.1,.75,.55)'});
+  const t1=setTimeout(()=>hit(steps[1]),SIG_MS*.66);/* 이 곡선에서 DX(절반 지점)를 지나는 시점 */
   sig.onfinish=()=>{sig=null;hit(steps[steps.length-1]);
    const p=centerOf('.closing-flow .is-now i');ripples.push({x:p.x,y:p.y,r:0,k:1,fade:1.8});moving=true;dirty=true;run()};/* AX 도착 물결: 일정한 속도로 퍼지고 끝부분만 더 빨리 옅어짐 */
   sig.oncancel=()=>{sig=null;clearTimeout(t1)}};
