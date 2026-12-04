@@ -10,7 +10,7 @@ const host=document.querySelector('.closing-scene'),canvas=host&&host.querySelec
 if(host&&canvas){const ctx=canvas.getContext('2d');
  const reduced=matchMedia('(prefers-reduced-motion: reduce)'),wide=matchMedia('(min-width: 761px)');
  const anim=()=>wide.matches&&!reduced.matches;
- const GAP=12,BASE=.05,LETTER=.16,K=.11,DAMP=.8,WAVE=10,RIP=380,SIG_RIP=560,BIG_RIP=760,BIG_GAIN=1.15,SIG_MS=1800,SIG_EVERY=6000;
+ const GAP=12,BASE=.05,LETTER=.16,K=.11,DAMP=.8,WAVE=10,RIP=380,SIG_RIP=560,BIG_RIP=760,BIG_GAIN=1.5,SIG_MS=1800,SIG_EVERY=6000;
  let w=0,h=0,cols=0,rows=0,ox=0,oy=0,dots=[],heat=new Float32Array(0),waved=[],ripples=[],raf=0,last=0,visible=false,dirty=true,moving=false,heatOn=false,nextSignal=0,shown=false,sig=null;
  const idx=(i,j)=>j*cols+i,rmax=rp=>rp.big?BIG_RIP:rp.k?SIG_RIP:RIP;
  const colorCache=new Map(),color=(q,a)=>{const k=Math.round(q*40)*1000+Math.round(Math.min(1,a)*200);let v=colorCache.get(k);if(!v){const qq=Math.round(q*40)/40,aa=Math.round(Math.min(1,a)*200)/200;v=`rgba(${Math.round(255-115*qq)},${Math.round(255-75*qq)},255,${aa})`;colorCache.set(k,v)}return v};
@@ -46,8 +46,8 @@ if(host&&canvas){const ctx=canvas.getContext('2d');
    if(shown&&now>nextSignal){fire();nextSignal=now+SIG_EVERY}
    if(ripples.length||heatOn){const decay=Math.pow(.955,dt/16.7);let any=false;for(let n=0;n<heat.length;n++){if(heat[n]>.001){heat[n]*=decay;any=true}else heat[n]=0}heatOn=any;if(any)dirty=true}
    if(waved.length){for(const d of waved){d.wv=0;d.wx=0;d.wy=0}waved=[];dirty=true;moving=true}
-   // 첫 물결(big): 처음엔 천천히, 퍼질수록 빨라지며 더 빨리 옅어짐(메인과 같은 값)
-   for(const rp of ripples){const max=rmax(rp);rp.r+=dt*(rp.big?.25+1.1*rp.r/max:rp.k?.32:.2);const amp=(1-rp.r/max)**(rp.fade||(rp.big?1.5:rp.k?1.1:2));if(amp<=0)continue;dirty=true;const band=rp.big?24:rp.k?22:14,i0=Math.max(0,Math.floor((rp.x-rp.r-band-ox)/GAP)),i1=Math.min(cols-1,Math.ceil((rp.x+rp.r+band-ox)/GAP)),j0=Math.max(0,Math.floor((rp.y-rp.r-band-oy)/GAP)),j1=Math.min(rows-1,Math.ceil((rp.y+rp.r+band-oy)/GAP));if(!rp.k)heatOn=true;else moving=true;
+   // 첫 물결(big): 반복 AX 물결처럼 일정한 속도로 퍼지고 끝부분만 빨리 옅어짐, 반복 물결보다 진하게(밝기 1.5배). 메인과 같은 값
+   for(const rp of ripples){const max=rmax(rp);rp.r+=dt*(rp.big?.34:rp.k?.32:.2);const amp=(1-rp.r/max)**(rp.fade||(rp.big?1.8:rp.k?1.1:2));if(amp<=0)continue;dirty=true;const band=rp.big?24:rp.k?22:14,i0=Math.max(0,Math.floor((rp.x-rp.r-band-ox)/GAP)),i1=Math.min(cols-1,Math.ceil((rp.x+rp.r+band-ox)/GAP)),j0=Math.max(0,Math.floor((rp.y-rp.r-band-oy)/GAP)),j1=Math.min(rows-1,Math.ceil((rp.y+rp.r+band-oy)/GAP));if(!rp.k)heatOn=true;else moving=true;
     for(let j=j0;j<=j1;j++)for(let i=i0;i<=i1;i++){const n=idx(i,j),d=dots[n],ex=d.x-rp.x,ey=d.y-rp.y,dist=Math.sqrt(ex*ex+ey*ey),dd=Math.abs(dist-rp.r);if(dd>=band)continue;const f=1-dd/band;
      if(!rp.k){heat[n]=Math.min(1,Math.max(heat[n],amp*f));continue}
      const v=amp*f*f*(rp.big?BIG_GAIN:1);if(!d.wv)waved.push(d);if(v>d.wv)d.wv=v;if(dist>.01){const o=WAVE*v;d.wx+=ex/dist*o;d.wy+=ey/dist*o}}}

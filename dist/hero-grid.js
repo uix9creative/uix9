@@ -12,7 +12,7 @@
 // 첫 화면이 보일 때만 움직이고, 동작 줄이기 설정에서는 정적인 격자만 그립니다.
 const host=document.querySelector('.hero-profile'),canvas=document.querySelector('.hero-dot-grid');
 if(host&&canvas){const ctx=canvas.getContext('2d');const reduced=matchMedia('(prefers-reduced-motion: reduce)');
- const GAP=12,BASE=.05,PEAK=.22,CORE_R=95,R=290,PUSH=40,PUSH_A=30,RIP=380,CLICK_RIP=520,BIG_RIP=760,BIG_GAIN=1.15,BREATH_MS=4000,BREATH=.25,PLX_P=6,PLX_G=3,WAVE=10,ANCHOR=false,LETTER=.3,K=.11,DAMP=.8,AGENTS=0,STEP_MS=150;
+ const GAP=12,BASE=.05,PEAK=.22,CORE_R=95,R=290,PUSH=40,PUSH_A=30,RIP=380,CLICK_RIP=520,BIG_RIP=760,BIG_GAIN=1.5,BREATH_MS=4000,BREATH=.25,PLX_P=6,PLX_G=3,WAVE=10,ANCHOR=false,LETTER=.3,K=.11,DAMP=.8,AGENTS=0,STEP_MS=150;
  let calmF=1,calmUntil=0,mask=null,mW=0,mH=0,heatOn=false,core=0,w=0,h=0,cols=0,rows=0,ox=0,oy=0,mx=-9999,my=-9999,active=false,user=false,axC=null,raf=0,visible=true,dots=[],heat=new Float32Array(0),agents=[],waved=[],ripples=[],nextRipple=0,last=0,idleB=1,orbitT0=0,pX=0,pY=0,plx=0,ply=0,tpx=0,tpy=0,relX=0,relY=0;
  const portraitBox=host.querySelector('.hero-portrait'),finePointer=matchMedia('(hover:hover) and (pointer:fine)');
  const idx=(i,j)=>j*cols+i;
@@ -57,7 +57,7 @@ if(host&&canvas){const ctx=canvas.getContext('2d');const reduced=matchMedia('(pr
    // 숨쉬기: 밀려난 원의 중심은 기준점(마우스가 있으면 마우스 위치, 없으면 AX 정가운데)에 그대로 두고, 크기·밝기만 4초 주기로 숨 쉬듯 변합니다(맴돌기 없음).
    const cen=user?{x:pX,y:pY}:axC;
    if(cen){if(!orbitT0)orbitT0=now;const ramp=Math.min(1,(now-orbitT0)/3000);mx=cen.x;my=cen.y;idleB=1+BREATH*ramp*Math.sin(now*6.2832/BREATH_MS);active=true;moving=true;dirty=true}else{orbitT0=0;idleB=1}
-   // 첫 물결이 퍼지는 동안(1.2초)은 숨 쉬는 원을 15%로 줄였다가 다시 키워, 마무리 장면 도착 물결과 같은 모습으로 보이게 합니다.
+   // 첫 물결이 퍼지는 동안(1.8초)은 숨 쉬는 원을 15%로 줄였다가 다시 키워, 마무리 장면 도착 물결과 같은 모습으로 보이게 합니다.
    {const ct=now<calmUntil?.15:1;if(Math.abs(ct-calmF)>.002){calmF+=(ct-calmF)*(1-Math.pow(.88,dt/16.7));moving=true;dirty=true}else calmF=ct;idleB*=calmF}
    // 마우스 깊이감: 사진은 마우스 쪽으로 최대 6px, 점 격자는 반대로 3px 천천히 따라갑니다. 사진 판별 위치도 같은 만큼 옮깁니다.
    const kp=1-Math.pow(.94,dt/16.7);plx+=(tpx-plx)*kp;ply+=(tpy-ply)*kp;if(Math.abs(tpx-plx)<.001)plx=tpx;if(Math.abs(tpy-ply)<.001)ply=tpy;const nX=plx*(PLX_P+PLX_G),nY=ply*(PLX_P+PLX_G);
@@ -67,7 +67,7 @@ if(host&&canvas){const ctx=canvas.getContext('2d');const reduced=matchMedia('(pr
    if(ripples.length||heatOn){const decay=Math.pow(.955,dt/16.7);let any=false;for(let n=0;n<heat.length;n++){if(heat[n]>.001){heat[n]*=decay;any=true}else heat[n]=0}heatOn=any;if(any)dirty=true}
    // 클릭 물결(rp.k): 고리 모양으로만 밝게 빛나며(잔상 없이) 바깥으로 퍼지고, 고리가 지나가는 점을 잠깐 바깥으로 밀었다 놓아 수면처럼 출렁입니다.
    if(waved.length){for(const d of waved){d.wv=0;d.wx=0;d.wy=0}waved=[];dirty=true;moving=true}
-   for(const rp of ripples){const max=rmax(rp);rp.r+=dt*(rp.big?.25+1.1*rp.r/max:rp.k?.32:.2);const amp=(1-rp.r/max)**(rp.big?1.5:rp.k?1.1:2.4);/* 주기 잔물결: 일정한 속도(물방울처럼 퍼짐), 끝부분만 조금 더 빨리 옅어짐(지수 2→2.4) *//* 첫 물결(big): 처음엔 천천히, 퍼질수록 빨라지며 더 빨리 옅어짐(2026-12-04) */if(amp<=0)continue;dirty=true;const band=rp.big?24:rp.k?22:14,i0=Math.max(0,Math.floor((rp.x-rp.r-band-ox)/GAP)),i1=Math.min(cols-1,Math.ceil((rp.x+rp.r+band-ox)/GAP)),j0=Math.max(0,Math.floor((rp.y-rp.r-band-oy)/GAP)),j1=Math.min(rows-1,Math.ceil((rp.y+rp.r+band-oy)/GAP));if(!rp.k)heatOn=true;else moving=true;
+   for(const rp of ripples){const max=rmax(rp);rp.r+=dt*(rp.big?.34:rp.k?.32:.2);const amp=(1-rp.r/max)**(rp.big?1.8:rp.k?1.1:2.4);/* 주기 잔물결: 일정한 속도(물방울처럼 퍼짐), 끝부분만 조금 더 빨리 옅어짐(지수 2→2.4) *//* 첫 물결(big): 처음엔 천천히, 퍼질수록 빨라지며 더 빨리 옅어짐(2026-12-04) */if(amp<=0)continue;dirty=true;const band=rp.big?24:rp.k?22:14,i0=Math.max(0,Math.floor((rp.x-rp.r-band-ox)/GAP)),i1=Math.min(cols-1,Math.ceil((rp.x+rp.r+band-ox)/GAP)),j0=Math.max(0,Math.floor((rp.y-rp.r-band-oy)/GAP)),j1=Math.min(rows-1,Math.ceil((rp.y+rp.r+band-oy)/GAP));if(!rp.k)heatOn=true;else moving=true;
     for(let j=j0;j<=j1;j++)for(let i=i0;i<=i1;i++){const n=idx(i,j),d=dots[n],ex=d.x-rp.x,ey=d.y-rp.y,dist=Math.sqrt(ex*ex+ey*ey),dd=Math.abs(dist-rp.r);if(dd>=band)continue;const f=1-dd/band;
      if(!rp.k){heat[n]=Math.min(1,Math.max(heat[n],amp*f));continue}
      const v=amp*f*f*(rp.big?BIG_GAIN:1);if(!d.wv)waved.push(d);if(v>(d.wv||0))d.wv=v;if(dist>.01){const o=WAVE*v;d.wx=(d.wx||0)+ex/dist*o;d.wy=(d.wy||0)+ey/dist*o}}}
@@ -87,7 +87,7 @@ if(host&&canvas){const ctx=canvas.getContext('2d');const reduced=matchMedia('(pr
  // 클릭(누르기)하면 그 자리에서 물결이 퍼집니다. 동작 줄이기 설정에서는 동작하지 않습니다.
  host.addEventListener('pointerdown',e=>{if(reduced.matches||e.button>0)return;const r=canvas.getBoundingClientRect();ripples.push({x:e.clientX-r.left,y:e.clientY-r.top,r:0,k:1});if(ripples.length>6)ripples.shift();moving=true;dirty=true;run()},{passive:true});
  // 첫 진입 연출이 끝나면(hero-intro.js의 hero-intro-done) AX 글자 가운데에서 클릭 물결보다 크고(반경 760px, 클릭 520px) 진한(밝기 1.6배) 물결이 한 번 번집니다(2026-12-04 사용자 지시).
- document.addEventListener('hero-intro-done',()=>{if(reduced.matches)return;const c=axC||{x:w/2,y:h/2};calmUntil=performance.now()+1200;ripples.push({x:c.x,y:c.y,r:0,k:1,big:1});moving=true;dirty=true;run();setTimeout(relayout,900)});/* 사진 확대 연출이 끝난 뒤 AX 기준점을 한 번 더 확정해, 이후에는 위치가 바뀌지 않게 합니다 */
+ document.addEventListener('hero-intro-done',()=>{if(reduced.matches)return;const c=axC||{x:w/2,y:h/2};calmUntil=performance.now()+1800;ripples.push({x:c.x,y:c.y,r:0,k:1,big:1});moving=true;dirty=true;run();setTimeout(relayout,900)});/* 사진 확대 연출이 끝난 뒤 AX 기준점을 한 번 더 확정해, 이후에는 위치가 바뀌지 않게 합니다 */
  host.addEventListener('pointerleave',()=>{user=false;orbitT0=0;tpx=tpy=0;if(axC){mx=axC.x;my=axC.y;active=true}else active=false;moving=true;run()});
  new IntersectionObserver(es=>{visible=es[0].isIntersecting;if(visible)run()},{threshold:0}).observe(host);
  document.addEventListener('visibilitychange',run);
