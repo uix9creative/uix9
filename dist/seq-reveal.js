@@ -1,4 +1,4 @@
-// 대표 작업·AX 수행 범위·하단 영역의 순차 등장: 묶음 상단이 화면 85% 위로 올라오면 요소가 순서대로(90ms 간격)
+// 대표 작업·AX 수행 범위의 순차 등장(마무리 장면은 closing-grid.js): 묶음 상단이 화면 85% 위로 올라오면 요소가 순서대로(90ms 간격)
 // 흐림·투명·아래에서 떠오르고, 묶음이 화면 아래로 완전히 내려가면(보이지 않을 때) 다시 숨겨 다음에 또 재생합니다.
 // 데스크톱(761px 이상)·동작 줄이기 해제 상태에서만 동작하며, 그 외에는 일반 흐름으로 바로 보입니다.
 const reduced=matchMedia('(prefers-reduced-motion: reduce)'),wide=matchMedia('(min-width: 761px)');
@@ -10,8 +10,7 @@ const defs=[
  ['.two-stories',':scope>article'],
  ['.work-contact-sheet',':scope>img'],
  ['.archive-reference',':scope>*'],
- ['.agent-scope','.section-label,.agent-heading h2,.agent-heading p,.agent-group,.agent-toolchain'],
- ['.resume-footer',':scope>div>*']
+ ['.agent-scope','.section-label,.agent-heading h2,.agent-heading p,.agent-group,.agent-toolchain']
 ];
 const groups=defs.map(([g,q])=>{const el=document.querySelector(g);return el&&{el,items:[...el.querySelectorAll(q)],shown:null}}).filter(Boolean);
 let active=null,queued=false;

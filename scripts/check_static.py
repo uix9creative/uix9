@@ -30,7 +30,7 @@ for page in pages:
     assert not check.stack, (page, check.stack)
     refs += check.refs
 for ref in refs:
-    if ref.startswith(('http:', 'https:', '#', 'mailto:', 'data:')):
+    if ref.startswith(('http:', 'https:', '#', 'mailto:', 'tel:', 'data:')):
         continue
     path = ref.split('?')[0].split('#')[0]
     assert not path or (ROOT / path).exists(), f'Missing asset: {path}'
