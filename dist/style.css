@@ -1740,8 +1740,6 @@ section#project-records .mp-row.has-page .mp-link:before{margin-left:10px}
 .hero-intro .hero-revised .hero-portrait img{transition:filter 1.13s cubic-bezier(.35,0,.25,1),scale 1.27s cubic-bezier(.35,0,.25,1)}
 .hero-intro .hero-revised .hero-statement .hc{transition:opacity .6s ease var(--d),filter .73s cubic-bezier(.2,.7,.2,1) var(--d),translate .8s cubic-bezier(.16,1,.3,1) var(--d)}
 .hero-intro .hero-revised .ax-dot{transition:scale .4s cubic-bezier(.34,1.8,.5,1) var(--d)}
-/* 주요 프로젝트 화살표(2026-12-04 사용자 지시): 평소 파란 원 + 흰 화살표, 마우스 오버 시 원·아이콘이 함께 살짝 커지고(1.15배) 프로젝트명·밑줄이 파란색. 이동 없음 */
-section#project-records .mp-row.has-page .mp-link:before{transform:scale(1)!important;transition:transform .25s cubic-bezier(.2,.7,.2,1)}
-section#project-records .mp-row.has-page:hover .mp-link:before{transform:scale(1.15)!important}
+/* 주요 프로젝트 화살표(2026-12-04 사용자 지시): 평소 파란 원 + 흰 화살표, 마우스 오버 시 프로젝트명·밑줄만 파란색. 화살표 크기·위치 변화 없음 */
+section#project-records .mp-row.has-page .mp-link:before{transform:none!important;transition:none}
 section#project-records .mp-row.has-page:hover .mp-link{color:var(--section-accent)!important}
-@media(prefers-reduced-motion:reduce){section#project-records .mp-row.has-page .mp-link:before{transition:none}}
