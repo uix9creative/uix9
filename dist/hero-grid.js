@@ -13,7 +13,7 @@
 const host=document.querySelector('.hero-profile'),canvas=document.querySelector('.hero-dot-grid');
 if(host&&canvas){const ctx=canvas.getContext('2d');const reduced=matchMedia('(prefers-reduced-motion: reduce)');
  const GAP=12,BASE=.05,PEAK=.22,CORE_R=95,R=290,PUSH=40,PUSH_A=30,RIP=380,CLICK_RIP=520,BIG_RIP=600,BIG_GAIN=1.15,ORBIT=60,ORBIT_MS=12000,BREATH_MS=4000,WAVE=10,ANCHOR=false,LETTER=.3,K=.11,DAMP=.8,AGENTS=0,STEP_MS=150;
- let mask=null,mW=0,mH=0,heatOn=false,core=0,w=0,h=0,cols=0,rows=0,ox=0,oy=0,mx=-9999,my=-9999,active=false,user=false,axC=null,raf=0,visible=true,dots=[],heat=new Float32Array(0),agents=[],waved=[],ripples=[],nextRipple=0,last=0,idleB=1,orbitT0=0;
+ let mask=null,mW=0,mH=0,heatOn=false,core=0,w=0,h=0,cols=0,rows=0,ox=0,oy=0,mx=-9999,my=-9999,active=false,user=false,axC=null,raf=0,visible=true,dots=[],heat=new Float32Array(0),agents=[],waved=[],ripples=[],nextRipple=0,last=0,idleB=1,orbitT0=0,lastMove=0,pX=0,pY=0;
  const idx=(i,j)=>j*cols+i;
  const rmax=rp=>rp.big?BIG_RIP:rp.k?CLICK_RIP:RIP; // big: 첫 진입 연출 뒤 AX 물결(클릭보다 크고 진함)
  const portraitAnchor=()=>{const pt=host.querySelector('.hero-portrait img');if(!pt||!pt.naturalWidth)return null;const c=canvas.getBoundingClientRect(),r=pt.getBoundingClientRect(),sc=Math.min(r.width/pt.naturalWidth,r.height/pt.naturalHeight),iw=pt.naturalWidth*sc,ih=pt.naturalHeight*sc;return {x:r.left-c.left+r.width/2,y:r.top-c.top+r.height-ih*.62,r:Math.max(iw,ih*.55)*.95}};
@@ -48,8 +48,9 @@ if(host&&canvas){const ctx=canvas.getContext('2d');const reduced=matchMedia('(pr
  let letters=[],dirty=true,moving=true;/* moving: 마우스가 움직였거나 점이 아직 출렁이는 중일 때만 스프링 계산 */
  const frame=now=>{raf=0;const dt=Math.min(64,now-(last||now));last=now;const pc=core;core+=((active?1:0)-core)*.1;if(Math.abs(core-pc)>.001)dirty=true;
   if(!reduced.matches){
-   // 대기 움직임: 마우스가 없으면 밀려난 원의 중심이 AX 둘레를 천천히 맴돌고(12초 한 바퀴), 크기·밝기가 4초 주기로 숨 쉬듯 변합니다.
-   if(!user&&axC){if(!orbitT0)orbitT0=now;const ramp=Math.min(1,(now-orbitT0)/3000),a=now*6.2832/ORBIT_MS;mx=axC.x+ORBIT*ramp*Math.cos(a);my=axC.y+ORBIT*ramp*Math.sin(a);idleB=1+.12*ramp*Math.sin(now*6.2832/BREATH_MS);active=true;moving=true;dirty=true}else{orbitT0=0;idleB=1}
+   // 대기 움직임: 마우스가 없거나 1.5초 이상 멈춰 있으면 밀려난 원의 중심이 기준점(마우스가 없으면 AX, 멈췄으면 마지막 마우스 위치) 둘레를 천천히 맴돌고(12초 한 바퀴), 크기·밝기가 4초 주기로 숨 쉬듯 변합니다.
+   const cen=user?(now-lastMove>1500?{x:pX,y:pY}:null):axC;
+   if(cen){if(!orbitT0)orbitT0=now;const ramp=Math.min(1,(now-orbitT0)/3000),a=now*6.2832/ORBIT_MS;mx=cen.x+ORBIT*ramp*Math.cos(a);my=cen.y+ORBIT*ramp*Math.sin(a);idleB=1+.12*ramp*Math.sin(now*6.2832/BREATH_MS);active=true;moving=true;dirty=true}else{orbitT0=0;idleB=1}
    for(const a of agents){a.t+=dt;while(a.t>=STEP_MS){a.t-=STEP_MS;moveAgent(a)}}
    if(now>nextRipple){const src=letters.length?letters[Math.floor(Math.random()*letters.length)]:{x:ox+Math.random()*(w-2*ox),y:oy+Math.random()*(h-2*oy)};ripples.push({x:src.x,y:src.y,r:0});nextRipple=now+5000+Math.random()*3000}
    if(ripples.length||heatOn){const decay=Math.pow(.955,dt/16.7);let any=false;for(let n=0;n<heat.length;n++){if(heat[n]>.001){heat[n]*=decay;any=true}else heat[n]=0}heatOn=any;if(any)dirty=true}
@@ -71,12 +72,12 @@ if(host&&canvas){const ctx=canvas.getContext('2d');const reduced=matchMedia('(pr
  const run=()=>{if(!raf&&visible&&!document.hidden&&!reduced.matches){last=0;raf=requestAnimationFrame(frame)}};
  const resize=()=>{const r=canvas.getBoundingClientRect();w=r.width;h=r.height;const ratio=Math.min(devicePixelRatio||1,2);canvas.width=Math.round(w*ratio);canvas.height=Math.round(h*ratio);ctx.setTransform(ratio,0,0,ratio,0,0);build();draw()};
  // 기본 상태: AX 글자 정가운데에 가상의 마우스가 놓인 것처럼 효과를 보여 주고, 실제 마우스가 들어오면 그 위치를 따라갑니다. 마우스가 나가면 다시 AX 가운데로 돌아갑니다.
- host.addEventListener('pointermove',e=>{const r=canvas.getBoundingClientRect();mx=e.clientX-r.left;my=e.clientY-r.top;user=true;active=true;moving=true;run()},{passive:true});
+ host.addEventListener('pointermove',e=>{const r=canvas.getBoundingClientRect();mx=pX=e.clientX-r.left;my=pY=e.clientY-r.top;lastMove=performance.now();orbitT0=0;user=true;active=true;moving=true;run()},{passive:true});
  // 클릭(누르기)하면 그 자리에서 물결이 퍼집니다. 동작 줄이기 설정에서는 동작하지 않습니다.
  host.addEventListener('pointerdown',e=>{if(reduced.matches||e.button>0)return;const r=canvas.getBoundingClientRect();ripples.push({x:e.clientX-r.left,y:e.clientY-r.top,r:0,k:1});if(ripples.length>6)ripples.shift();moving=true;dirty=true;run()},{passive:true});
  // 첫 진입 연출이 끝나면(hero-intro.js의 hero-intro-done) AX 글자 가운데에서 클릭 물결보다 크고(반경 760px, 클릭 520px) 진한(밝기 1.6배) 물결이 한 번 번집니다(2026-12-04 사용자 지시).
  document.addEventListener('hero-intro-done',()=>{if(reduced.matches)return;const c=axC||{x:w/2,y:h/2};ripples.push({x:c.x,y:c.y,r:0,k:1,big:1});moving=true;dirty=true;run()});
- host.addEventListener('pointerleave',()=>{user=false;if(axC){mx=axC.x;my=axC.y;active=true}else active=false;moving=true;run()});
+ host.addEventListener('pointerleave',()=>{user=false;orbitT0=0;if(axC){mx=axC.x;my=axC.y;active=true}else active=false;moving=true;run()});
  new IntersectionObserver(es=>{visible=es[0].isIntersecting;if(visible)run()},{threshold:0}).observe(host);
  document.addEventListener('visibilitychange',run);
  new ResizeObserver(resize).observe(canvas);const pi=host.querySelector('.hero-portrait img');const relayout=()=>{markLetters();markMask();letters=dots.filter(d=>d.l&&!d.hid);dirty=true;moving=true;draw()};if(pi&&!pi.complete)pi.addEventListener('load',relayout,{once:true});addEventListener('load',relayout);document.fonts&&document.fonts.ready.then(relayout);setTimeout(relayout,9500);resize();run()}
