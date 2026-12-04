@@ -12,17 +12,22 @@
 // 첫 화면이 보일 때만 움직이고, 동작 줄이기 설정에서는 정적인 격자만 그립니다.
 const host=document.querySelector('.hero-profile'),canvas=document.querySelector('.hero-dot-grid');
 if(host&&canvas){const ctx=canvas.getContext('2d');const reduced=matchMedia('(prefers-reduced-motion: reduce)');
- const GAP=12,BASE=.05,PEAK=.22,CORE_R=95,R=290,PUSH=40,PUSH_A=30,RIP=380,CLICK_RIP=520,BIG_RIP=600,BIG_GAIN=1.15,ORBIT=60,ORBIT_MS=12000,BREATH_MS=4000,BREATH=.25,WAVE=10,ANCHOR=false,LETTER=.3,K=.11,DAMP=.8,AGENTS=0,STEP_MS=150;
+ const GAP=12,BASE=.05,PEAK=.22,CORE_R=95,R=290,PUSH=40,PUSH_A=30,RIP=380,CLICK_RIP=520,BIG_RIP=600,BIG_GAIN=1.15,ORBIT=60,ORBIT_USER=30,ORBIT_MS=12000,BREATH_MS=4000,BREATH=.25,WAVE=10,ANCHOR=false,LETTER=.3,K=.11,DAMP=.8,AGENTS=0,STEP_MS=150;
  let mask=null,mW=0,mH=0,heatOn=false,core=0,w=0,h=0,cols=0,rows=0,ox=0,oy=0,mx=-9999,my=-9999,active=false,user=false,axC=null,raf=0,visible=true,dots=[],heat=new Float32Array(0),agents=[],waved=[],ripples=[],nextRipple=0,last=0,idleB=1,orbitT0=0,pX=0,pY=0;
  const idx=(i,j)=>j*cols+i;
  const rmax=rp=>rp.big?BIG_RIP:rp.k?CLICK_RIP:RIP; // big: 첫 진입 연출 뒤 AX 물결(클릭보다 크고 진함)
  const portraitAnchor=()=>{const pt=host.querySelector('.hero-portrait img');if(!pt||!pt.naturalWidth)return null;const c=canvas.getBoundingClientRect(),r=pt.getBoundingClientRect(),sc=Math.min(r.width/pt.naturalWidth,r.height/pt.naturalHeight),iw=pt.naturalWidth*sc,ih=pt.naturalHeight*sc;return {x:r.left-c.left+r.width/2,y:r.top-c.top+r.height-ih*.62,r:Math.max(iw,ih*.55)*.95}};
- const build=()=>{cols=Math.ceil(w/GAP);rows=Math.ceil(h/GAP);ox=(w-(cols-1)*GAP)/2;oy=(h-(rows-1)*GAP)/2;dots=[];for(let j=0;j<rows;j++)for(let i=0;i<cols;i++)dots.push({x:ox+i*GAP,y:oy+j*GAP,dx:0,dy:0,vx:0,vy:0,wv:0,wx:0,wy:0});heat=new Float32Array(dots.length);waved=[];markLetters();markMask();letters=dots.filter(d=>d.l&&!d.hid);dirty=true;moving=true;moving=true;
+ const build=()=>{cols=Math.ceil(w/GAP);rows=Math.ceil(h/GAP);ox=(w-(cols-1)*GAP)/2;oy=(h-(rows-1)*GAP)/2;dots=[];for(let j=0;j<rows;j++)for(let i=0;i<cols;i++)dots.push({x:ox+i*GAP,y:oy+j*GAP,dx:0,dy:0,vx:0,vy:0,wv:0,wx:0,wy:0});heat=new Float32Array(dots.length);waved=[];markLetters();markMask();letters=dots.filter(d=>d.l&&!d.hid);setAx();dirty=true;moving=true;moving=true;
   agents=Array.from({length:AGENTS},()=>({i:Math.floor(Math.random()*cols),j:Math.floor(Math.random()*rows),di:Math.random()<.5?1:-1,dj:0,t:Math.random()*STEP_MS}))};
  // 사진 왼쪽 빈 공간에서 인물과 겹치도록 큰 "AX" 글자를 점으로 표현(글자 안의 점만 조금 더 밝게). 인물에 가려진 부분은 사진 뒤에 있는 것처럼 보입니다.
+ // 효과의 기준점(AX 중심)은 화면에 실제로 보이는 AX 점들(인물에 가려진 부분 제외)의 상하좌우 끝 가운데로 잡습니다.
+ const setAx=()=>{if(!letters.length)return;let x1=1e9,x2=-1e9,y1=1e9,y2=-1e9;for(const d of letters){if(d.x<x1)x1=d.x;if(d.x>x2)x2=d.x;if(d.y<y1)y1=d.y;if(d.y>y2)y2=d.y}axC={x:(x1+x2)/2,y:(y1+y2)/2};if(!user){mx=axC.x;my=axC.y;active=true}};
  const markLetters=()=>{const pt=host.querySelector('.hero-portrait img');for(const d of dots)d.l=0;if(!pt||!pt.naturalWidth||!w)return;const c=canvas.getBoundingClientRect(),r=pt.getBoundingClientRect(),sc=Math.min(r.width/pt.naturalWidth,r.height/pt.naturalHeight),ih=pt.naturalHeight*sc;
   const size=Math.round(Math.min(340,ih*.5)),cx=r.left-c.left+r.width/2,cy=r.top-c.top+r.height-ih*.6;const off=document.createElement('canvas');off.width=Math.ceil(w);off.height=Math.ceil(h);const o=off.getContext('2d');
-  o.font=`800 ${size}px 'Pretendard Variable',Pretendard,sans-serif`;o.textBaseline='middle';o.textAlign='left';o.fillStyle='#fff';const wa=o.measureText('A').width,wx=o.measureText('X').width,tr=-size*.09,x0=cx-size*.02-(wa+tr+wx);o.fillText('A',x0,cy);o.fillText('X',x0+wa+tr,cy);axC={x:x0+(wa+tr+wx)/2,y:cy};if(!user){mx=axC.x;my=axC.y;active=true}const img=o.getImageData(0,0,off.width,off.height).data;
+  o.font=`800 ${size}px 'Pretendard Variable',Pretendard,sans-serif`;o.textBaseline='middle';o.textAlign='left';o.fillStyle='#fff';const wa=o.measureText('A').width,wx=o.measureText('X').width,tr=-size*.09,x0=cx-size*.02-(wa+tr+wx);o.fillText('A',x0,cy);o.fillText('X',x0+wa+tr,cy);const img=o.getImageData(0,0,off.width,off.height).data;
+  // AX 중심은 글자 폭 계산값이 아니라 실제로 그려진 글자 모양의 상하좌우 끝을 재서 그 가운데로 잡습니다(글자 여백·기준선 차이로 어긋나지 않게).
+  let x1=1e9,x2=-1,y1=1e9,y2=-1;const W=off.width,X0=Math.max(0,Math.floor(x0-size*.2)),X1=Math.min(W-1,Math.ceil(x0+wa+wx+size*.2)),Y0=Math.max(0,Math.floor(cy-size)),Y1=Math.min(off.height-1,Math.ceil(cy+size));for(let y=Y0;y<=Y1;y++)for(let x=X0;x<=X1;x++)if(img[(y*W+x)*4+3]>128){if(x<x1)x1=x;if(x>x2)x2=x;if(y<y1)y1=y;if(y>y2)y2=y}
+  axC=x2>=0?{x:(x1+x2)/2,y:(y1+y2)/2}:{x:x0+(wa+tr+wx)/2,y:cy};if(!user){mx=axC.x;my=axC.y;active=true}
   for(const d of dots){const x=Math.round(d.x),y=Math.round(d.y);if(x>=0&&y>=0&&x<off.width&&y<off.height)d.l=img[(y*off.width+x)*4+3]>128?1:0}};
  const DIRS=[[1,0],[-1,0],[0,1],[0,-1]];
  const moveAgent=a=>{if(Math.random()<.28){const turn=DIRS.filter(d=>d[0]!==-a.di||d[1]!==-a.dj);[a.di,a.dj]=turn[Math.floor(Math.random()*turn.length)]}
@@ -49,8 +54,8 @@ if(host&&canvas){const ctx=canvas.getContext('2d');const reduced=matchMedia('(pr
  const frame=now=>{raf=0;const dt=Math.min(64,now-(last||now));last=now;const pc=core;core+=((active?1:0)-core)*.1;if(Math.abs(core-pc)>.001)dirty=true;
   if(!reduced.matches){
    // 맴돌기·숨쉬기: 밀려난 원의 중심이 기준점(마우스가 있으면 마우스 위치, 없으면 AX) 둘레를 천천히 맴돌고(12초 한 바퀴), 크기·밝기가 4초 주기로 숨 쉬듯 변합니다. 마우스를 움직이는 중에도 계속됩니다.
-   const cen=user?{x:pX,y:pY}:axC;
-   if(cen){if(!orbitT0)orbitT0=now;const ramp=Math.min(1,(now-orbitT0)/3000),a=now*6.2832/ORBIT_MS;mx=cen.x+ORBIT*ramp*Math.cos(a);my=cen.y+ORBIT*ramp*Math.sin(a);idleB=1+BREATH*ramp*Math.sin(now*6.2832/BREATH_MS);active=true;moving=true;dirty=true}else{orbitT0=0;idleB=1}
+   const cen=user?{x:pX,y:pY}:axC,orb=user?ORBIT_USER:ORBIT;
+   if(cen){if(!orbitT0)orbitT0=now;const ramp=Math.min(1,(now-orbitT0)/3000),a=now*6.2832/ORBIT_MS;mx=cen.x+orb*ramp*Math.cos(a);my=cen.y+orb*ramp*Math.sin(a);idleB=1+BREATH*ramp*Math.sin(now*6.2832/BREATH_MS);active=true;moving=true;dirty=true}else{orbitT0=0;idleB=1}
    for(const a of agents){a.t+=dt;while(a.t>=STEP_MS){a.t-=STEP_MS;moveAgent(a)}}
    if(now>nextRipple){const src=letters.length?letters[Math.floor(Math.random()*letters.length)]:{x:ox+Math.random()*(w-2*ox),y:oy+Math.random()*(h-2*oy)};ripples.push({x:src.x,y:src.y,r:0});nextRipple=now+5000+Math.random()*3000}
    if(ripples.length||heatOn){const decay=Math.pow(.955,dt/16.7);let any=false;for(let n=0;n<heat.length;n++){if(heat[n]>.001){heat[n]*=decay;any=true}else heat[n]=0}heatOn=any;if(any)dirty=true}
@@ -80,4 +85,4 @@ if(host&&canvas){const ctx=canvas.getContext('2d');const reduced=matchMedia('(pr
  host.addEventListener('pointerleave',()=>{user=false;orbitT0=0;if(axC){mx=axC.x;my=axC.y;active=true}else active=false;moving=true;run()});
  new IntersectionObserver(es=>{visible=es[0].isIntersecting;if(visible)run()},{threshold:0}).observe(host);
  document.addEventListener('visibilitychange',run);
- new ResizeObserver(resize).observe(canvas);const pi=host.querySelector('.hero-portrait img');const relayout=()=>{markLetters();markMask();letters=dots.filter(d=>d.l&&!d.hid);dirty=true;moving=true;draw()};if(pi&&!pi.complete)pi.addEventListener('load',relayout,{once:true});addEventListener('load',relayout);document.fonts&&document.fonts.ready.then(relayout);setTimeout(relayout,9500);resize();run()}
+ new ResizeObserver(resize).observe(canvas);const pi=host.querySelector('.hero-portrait img');const relayout=()=>{markLetters();markMask();letters=dots.filter(d=>d.l&&!d.hid);setAx();dirty=true;moving=true;draw()};if(pi&&!pi.complete)pi.addEventListener('load',relayout,{once:true});addEventListener('load',relayout);document.fonts&&document.fonts.ready.then(relayout);setTimeout(relayout,9500);resize();run()}
