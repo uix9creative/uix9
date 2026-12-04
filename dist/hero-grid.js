@@ -12,7 +12,7 @@
 // 첫 화면이 보일 때만 움직이고, 동작 줄이기 설정에서는 정적인 격자만 그립니다.
 const host=document.querySelector('.hero-profile'),canvas=document.querySelector('.hero-dot-grid');
 if(host&&canvas){const ctx=canvas.getContext('2d');const reduced=matchMedia('(prefers-reduced-motion: reduce)');
- const GAP=12,BASE=.05,PEAK=.22,CORE_R=95,R=290,PUSH=40,PUSH_A=30,RIP=380,CLICK_RIP=520,BIG_RIP=760,BIG_GAIN=1.5,BREATH_MS=4000,BREATH=.25,PLX_P=6,PLX_G=3,WAVE=10,ANCHOR=false,LETTER=.3,K=.11,DAMP=.8,AGENTS=0,STEP_MS=150;
+ const GAP=12,BASE=.05,PEAK=.22,CORE_R=95,R=290,PUSH=40,PUSH_A=30,RIP=380,CLICK_RIP=520,BIG_RIP=760,BIG_GAIN=1.3,BREATH_MS=4000,BREATH=.25,PLX_P=6,PLX_G=3,WAVE=10,ANCHOR=false,LETTER=.3,K=.11,DAMP=.8,AGENTS=0,STEP_MS=150;
  let calmF=1,calmUntil=0,mask=null,mW=0,mH=0,heatOn=false,core=0,w=0,h=0,cols=0,rows=0,ox=0,oy=0,mx=-9999,my=-9999,active=false,user=false,axC=null,raf=0,visible=true,dots=[],heat=new Float32Array(0),agents=[],waved=[],ripples=[],nextRipple=0,last=0,idleB=1,orbitT0=0,pX=0,pY=0,plx=0,ply=0,tpx=0,tpy=0,relX=0,relY=0;
  const portraitBox=host.querySelector('.hero-portrait'),finePointer=matchMedia('(hover:hover) and (pointer:fine)');
  const idx=(i,j)=>j*cols+i;

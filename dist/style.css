@@ -1757,12 +1757,12 @@ section#project-records .mp-row.has-page:hover .mp-link:not(:hover){color:#111!i
 .closing-role i{font-style:normal;color:#5a5a5a;margin:0 .4em}
 .closing-flow{--fl:0;list-style:none;margin:48px 0 0;padding:0;width:300px;display:flex;justify-content:space-between;position:relative}
 .closing-flow:before,.closing-flow:after{content:"";position:absolute;left:4px;right:4px;top:4px;height:1px;background:rgba(255,255,255,.18)}
-.closing-flow:after{background:linear-gradient(90deg,color-mix(in srgb,var(--section-accent) 50%,#111),var(--section-accent));transform-origin:left;transform:scaleX(var(--fl))}
+.closing-flow:after{background:linear-gradient(90deg,color-mix(in srgb,var(--section-accent) 30%,#111),var(--section-accent));transform-origin:left;transform:scaleX(var(--fl))}
 .closing-flow li{position:relative;display:flex;flex-direction:column;align-items:center;gap:10px;width:9px}
-.closing-flow li i{display:block;width:9px;height:9px;border-radius:50%;color:color-mix(in srgb,var(--section-accent) 50%,#111);background:currentColor;border:0;position:relative;z-index:1}
+.closing-flow li i{display:block;width:9px;height:9px;border-radius:50%;color:color-mix(in srgb,var(--section-accent) 30%,#111);background:currentColor;border:0;position:relative;z-index:1}
 .closing-flow li span{color:#8a8a8a;font-size:12px;font-weight:600;letter-spacing:.04em;white-space:nowrap}
-/* 여정 점·선 색: UX 어두운 파랑(영역 색 50%) → DX 중간(75%) → AX 밝은 영역 색(2026-12-04 사용자 지시: 어두운 배경에서 UX가 튀지 않게) */
-.closing-flow li:nth-child(2) i{color:color-mix(in srgb,var(--section-accent) 75%,#111)}
+/* 여정 점·선 색: UX 어두운 파랑(영역 색 30%) → DX 중간(65%) → AX 밝은 영역 색(2026-12-04 사용자 지시: 어두운 배경에서 UX가 튀지 않게) */
+.closing-flow li:nth-child(2) i{color:color-mix(in srgb,var(--section-accent) 65%,#111)}
 .closing-flow li.is-now i{color:var(--section-accent)}
 /* 신호가 지나가면(DX)·도착하면(AX) 점 둘레에 얇은 고리(선 굵기 1px 유지)가 한 번 커지며 사라짐. DX 고리가 조금 더 크게 */
 .closing-flow li i:after{content:"";position:absolute;inset:0;border-radius:50%;border:1px solid currentColor;opacity:0}
