@@ -1723,3 +1723,6 @@ section#project-records .mp-row.has-page .mp-link:before{content:'';order:2;flex
 section#project-records .mp-row.has-page:hover .mp-link:before{transform:translateX(6px)}
 section#project-records .mp-row.has-page.is-nudge .mp-link:before{animation:mhNudge .7s ease-in-out}
 @media(prefers-reduced-motion:reduce){section#project-records .mp-row.has-page .mp-link:before{animation:none!important;transition:none!important}}
+section#project-records .mp-row.has-page .mp-link:before{flex:0 0 24px;width:24px;height:24px;border-radius:50%;background:var(--section-accent) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12h14M13 6l6 6-6 6'/%3E%3C/svg%3E") center/14px 14px no-repeat;-webkit-mask:none;mask:none}
+section#project-records .mp-row.has-page .mp-link{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:5px;text-decoration-color:rgba(17,17,17,.45)}
+section#project-records .mp-row.has-page:hover .mp-link{text-decoration-color:#111}
