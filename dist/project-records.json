@@ -5,7 +5,7 @@
     "month": 5,
     "company": "SK텔레콤",
     "client": "삼성전자",
-    "title": "S-Cloud 운영 프로젝트",
+    "title": "MX 서비스 인프라 운영 (S-Cloud)",
     "role": "PM",
     "tags": [
       "PM/PL",
@@ -167,7 +167,7 @@
     "month": 12,
     "company": "트라이패스",
     "client": "GC케어",
-    "title": "고객상담 AI 챗봇 구축",
+    "title": "고객상담 AI 챗봇 구축 (유사질문 인식 AI 알고리즘 개발)",
     "role": "PM",
     "tags": [
       "PM/PL",
