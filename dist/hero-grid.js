@@ -12,8 +12,8 @@
 // 첫 화면이 보일 때만 움직이고, 동작 줄이기 설정에서는 정적인 격자만 그립니다.
 const host=document.querySelector('.hero-profile'),canvas=document.querySelector('.hero-dot-grid');
 if(host&&canvas){const ctx=canvas.getContext('2d');const reduced=matchMedia('(prefers-reduced-motion: reduce)');
- const GAP=12,BASE=.05,PEAK=.22,CORE_R=95,R=290,PUSH=40,PUSH_A=30,RIP=380,CLICK_RIP=520,BIG_RIP=600,BIG_GAIN=1.15,BREATH_MS=4000,BREATH=.25,RIM_W=34,RIM_C=4,RIM_GAIN=1.3,PLX_P=6,PLX_G=3,WAVE=10,ANCHOR=false,LETTER=.3,K=.11,DAMP=.8,AGENTS=0,STEP_MS=150;
- let mask=null,mW=0,mH=0,heatOn=false,core=0,w=0,h=0,cols=0,rows=0,ox=0,oy=0,mx=-9999,my=-9999,active=false,user=false,axC=null,raf=0,visible=true,dots=[],heat=new Float32Array(0),agents=[],waved=[],ripples=[],nextRipple=0,last=0,idleB=1,orbitT0=0,pX=0,pY=0,rimF=null,rW=0,rH=0,rimK=0,rimStart=document.documentElement.classList.contains('hero-intro')?Infinity:0,plx=0,ply=0,tpx=0,tpy=0,relX=0,relY=0;
+ const GAP=12,BASE=.05,PEAK=.22,CORE_R=95,R=290,PUSH=40,PUSH_A=30,RIP=380,CLICK_RIP=520,BIG_RIP=600,BIG_GAIN=1.15,BREATH_MS=4000,BREATH=.25,PLX_P=6,PLX_G=3,WAVE=10,ANCHOR=false,LETTER=.3,K=.11,DAMP=.8,AGENTS=0,STEP_MS=150;
+ let mask=null,mW=0,mH=0,heatOn=false,core=0,w=0,h=0,cols=0,rows=0,ox=0,oy=0,mx=-9999,my=-9999,active=false,user=false,axC=null,raf=0,visible=true,dots=[],heat=new Float32Array(0),agents=[],waved=[],ripples=[],nextRipple=0,last=0,idleB=1,orbitT0=0,pX=0,pY=0,plx=0,ply=0,tpx=0,tpy=0,relX=0,relY=0;
  const portraitBox=host.querySelector('.hero-portrait'),finePointer=matchMedia('(hover:hover) and (pointer:fine)');
  const idx=(i,j)=>j*cols+i;
  const rmax=rp=>rp.big?BIG_RIP:rp.k?CLICK_RIP:RIP; // big: 첫 진입 연출 뒤 AX 물결(클릭보다 크고 진함)
@@ -37,24 +37,18 @@ if(host&&canvas){const ctx=canvas.getContext('2d');const reduced=matchMedia('(pr
  const markMask=()=>{const pt=host.querySelector('.hero-portrait img');for(const d of dots)d.hid=0;mask=null;if(!pt||!pt.complete||!pt.naturalWidth||!w)return;
   const c=canvas.getBoundingClientRect(),r=pt.getBoundingClientRect(),sc=Math.min(r.width/pt.naturalWidth,r.height/pt.naturalHeight),iw=pt.naturalWidth*sc,ih=pt.naturalHeight*sc;
   const off=document.createElement('canvas');off.width=Math.ceil(w);off.height=Math.ceil(h);const o=off.getContext('2d',{willReadFrequently:true});o.drawImage(pt,r.left-c.left-relX+(r.width-iw)/2,r.top-c.top-relY+r.height-ih,iw,ih);
-  const img=o.getImageData(0,0,off.width,off.height).data;mW=off.width;mH=off.height;mask=new Uint8Array(mW*mH);for(let k=0;k<mask.length;k++)mask[k]=img[k*4+3]>40?1:0;for(const d of dots){const x=Math.round(d.x),y=Math.round(d.y);if(x>=0&&y>=0&&x<mW&&y<mH)d.hid=mask[y*mW+x]}
-  // 실루엣 테두리 빛: 4px 칸 단위로 '인물 윤곽까지의 거리'를 미리 계산해 두고(두 번 훑는 거리 계산), 윤곽에서 34px 안쪽 점일수록 밝게 그립니다.
-  rW=Math.ceil(mW/RIM_C);rH=Math.ceil(mH/RIM_C);const D=new Float32Array(rW*rH),BIG=1e6,S2=1.4142;for(let j=0;j<rH;j++)for(let i=0;i<rW;i++){const x=Math.min(mW-1,i*RIM_C+2),y=Math.min(mH-1,j*RIM_C+2);D[j*rW+i]=mask[y*mW+x]?0:BIG}
-  for(let j=0;j<rH;j++)for(let i=0;i<rW;i++){const k=j*rW+i;let v=D[k];if(!v)continue;if(i>0)v=Math.min(v,D[k-1]+1);if(j>0){v=Math.min(v,D[k-rW]+1);if(i>0)v=Math.min(v,D[k-rW-1]+S2);if(i<rW-1)v=Math.min(v,D[k-rW+1]+S2)}D[k]=v}
-  for(let j=rH-1;j>=0;j--)for(let i=rW-1;i>=0;i--){const k=j*rW+i;let v=D[k];if(!v)continue;if(i<rW-1)v=Math.min(v,D[k+1]+1);if(j<rH-1){v=Math.min(v,D[k+rW]+1);if(i<rW-1)v=Math.min(v,D[k+rW+1]+S2);if(i>0)v=Math.min(v,D[k+rW-1]+S2)}D[k]=v}
-  rimF=new Float32Array(rW*rH);for(let k=0;k<D.length;k++){const px=D[k]*RIM_C;rimF[k]=D[k]&&px<RIM_W?(1-px/RIM_W)**1.6:0}};
- const rimAt=(x,y)=>{if(!rimF)return 0;const i=x/RIM_C|0,j=y/RIM_C|0;return i>=0&&j>=0&&i<rW&&j<rH?rimF[j*rW+i]:0};
+  const img=o.getImageData(0,0,off.width,off.height).data;mW=off.width;mH=off.height;mask=new Uint8Array(mW*mH);for(let k=0;k<mask.length;k++)mask[k]=img[k*4+3]>40?1:0;for(const d of dots){const x=Math.round(d.x),y=Math.round(d.y);if(x>=0&&y>=0&&x<mW&&y<mH)d.hid=mask[y*mW+x]}};
  // 그릴 때는 밀려난 '현재 위치'가 사진(인물) 위인지로 판단합니다. 원래 자리만 보면, 마우스에 밀리거나 커진 점이 인물 위로 넘어가 사진 위에 그려지는 문제가 있었습니다.
  const onPhoto=(x,y)=>{if(!mask)return 0;const xi=x|0,yi=y|0;return xi>=0&&yi>=0&&xi<mW&&yi<mH?mask[yi*mW+xi]:0};
  // 색 문자열 재사용(매 프레임 새 문자열을 만들지 않아 메모리 정리로 인한 끊김을 줄임)
  const colorCache=new Map();const color=(q,a)=>{const k=Math.round(q*40)*1000+Math.round(Math.min(1,a)*200);let v=colorCache.get(k);if(!v){const qq=Math.round(q*40)/40,aa=Math.round(Math.min(1,a)*200)/200;v=`rgba(${Math.round(255-115*qq)},${Math.round(255-75*qq)},255,${aa})`;colorCache.set(k,v)}return v};
  const PLAIN=`rgba(255,255,255,${BASE})`,LETT=`rgba(255,255,255,${BASE+LETTER})`;
  const draw=()=>{ctx.clearRect(0,0,w,h);const plain=new Path2D(),letter=new Path2D(),rP=.7,rL=1.1,coreOn=core>.01;
-  for(let n=0;n<dots.length;n++){const d=dots[n];const px=d.x+d.dx,py=d.y+d.dy;if(d.hid&&!d.dx&&!d.dy&&!relX&&!relY)continue;if(onPhoto(px-relX,py-relY))continue;const rm=rimK>.001?rimAt(px-relX,py-relY)*rimK:0;const ddx=d.dx,ddy=d.dy,mm=ddx*ddx+ddy*ddy,m=mm>0?Math.min(1,Math.sqrt(mm)/PUSH):0,hq=d.wv>heat[n]?d.wv:heat[n];
+  for(let n=0;n<dots.length;n++){const d=dots[n];const px=d.x+d.dx,py=d.y+d.dy;if(d.hid&&!d.dx&&!d.dy&&!relX&&!relY)continue;if(onPhoto(px-relX,py-relY))continue;const ddx=d.dx,ddy=d.dy,mm=ddx*ddx+ddy*ddy,m=mm>0?Math.min(1,Math.sqrt(mm)/PUSH):0,hq=d.wv>heat[n]?d.wv:heat[n];
    let c=0;if(coreOn){const ex=d.x-mx,ey=d.y-my;if(ex>-CORE_R&&ex<CORE_R&&ey>-CORE_R&&ey<CORE_R){const dist=Math.sqrt(ex*ex+ey*ey);if(dist<CORE_R)c=core*idleB*(1-dist/CORE_R)**1.5}}
    // 변화가 없는 점은 한 번에 모아 그려 성능을 아낍니다(점 간격이 촘촘해져 개수가 많기 때문).
-   if(m<.01&&hq<.01&&c<.01&&rm<.01){const P=d.l?letter:plain,r=d.l?rL:rP;P.moveTo(px+r,py);P.arc(px,py,r,0,6.2832);continue}
-   const q=Math.max(hq,.55*c,rm),a=BASE+LETTER*d.l+(PEAK-BASE)*m+.75*hq+.14*c+.6*rm,r=.7+.4*d.l+.8*m+1.1*hq+.6*c+.5*rm;
+   if(m<.01&&hq<.01&&c<.01){const P=d.l?letter:plain,r=d.l?rL:rP;P.moveTo(px+r,py);P.arc(px,py,r,0,6.2832);continue}
+   const q=Math.max(hq,.55*c),a=BASE+LETTER*d.l+(PEAK-BASE)*m+.75*hq+.14*c,r=.7+.4*d.l+.8*m+1.1*hq+.6*c;
    ctx.fillStyle=color(q,a);ctx.beginPath();ctx.arc(px,py,r,0,6.2832);ctx.fill()}
   ctx.fillStyle=PLAIN;ctx.fill(plain);ctx.fillStyle=LETT;ctx.fill(letter)};
  let letters=[],dirty=true,moving=true;/* moving: 마우스가 움직였거나 점이 아직 출렁이는 중일 때만 스프링 계산 */
@@ -63,8 +57,6 @@ if(host&&canvas){const ctx=canvas.getContext('2d');const reduced=matchMedia('(pr
    // 숨쉬기: 밀려난 원의 중심은 기준점(마우스가 있으면 마우스 위치, 없으면 AX 정가운데)에 그대로 두고, 크기·밝기만 4초 주기로 숨 쉬듯 변합니다(맴돌기 없음).
    const cen=user?{x:pX,y:pY}:axC;
    if(cen){if(!orbitT0)orbitT0=now;const ramp=Math.min(1,(now-orbitT0)/3000);mx=cen.x;my=cen.y;idleB=1+BREATH*ramp*Math.sin(now*6.2832/BREATH_MS);active=true;moving=true;dirty=true}else{orbitT0=0;idleB=1}
-   // 테두리 빛은 숨쉬기와 같은 4초 박자로 밝아졌다 어두워집니다(첫 연출이 끝난 뒤 2초에 걸쳐 서서히 켜짐).
-   const rr=Math.max(0,Math.min(1,(now-rimStart)/2000));rimK=rr*RIM_GAIN*(.45+.55*(.5+.5*Math.sin(now*6.2832/BREATH_MS)));
    // 마우스 깊이감: 사진은 마우스 쪽으로 최대 6px, 점 격자는 반대로 3px 천천히 따라갑니다. 사진 판별 위치도 같은 만큼 옮깁니다.
    const kp=1-Math.pow(.94,dt/16.7);plx+=(tpx-plx)*kp;ply+=(tpy-ply)*kp;if(Math.abs(tpx-plx)<.001)plx=tpx;if(Math.abs(tpy-ply)<.001)ply=tpy;const nX=plx*(PLX_P+PLX_G),nY=ply*(PLX_P+PLX_G);
    if(nX!==relX||nY!==relY){relX=nX;relY=nY;if(portraitBox)portraitBox.style.translate=`${(plx*PLX_P).toFixed(2)}px ${(ply*PLX_P).toFixed(2)}px`;canvas.style.translate=`${(-plx*PLX_G).toFixed(2)}px ${(-ply*PLX_G).toFixed(2)}px`;dirty=true}
@@ -93,7 +85,7 @@ if(host&&canvas){const ctx=canvas.getContext('2d');const reduced=matchMedia('(pr
  // 클릭(누르기)하면 그 자리에서 물결이 퍼집니다. 동작 줄이기 설정에서는 동작하지 않습니다.
  host.addEventListener('pointerdown',e=>{if(reduced.matches||e.button>0)return;const r=canvas.getBoundingClientRect();ripples.push({x:e.clientX-r.left,y:e.clientY-r.top,r:0,k:1});if(ripples.length>6)ripples.shift();moving=true;dirty=true;run()},{passive:true});
  // 첫 진입 연출이 끝나면(hero-intro.js의 hero-intro-done) AX 글자 가운데에서 클릭 물결보다 크고(반경 760px, 클릭 520px) 진한(밝기 1.6배) 물결이 한 번 번집니다(2026-12-04 사용자 지시).
- document.addEventListener('hero-intro-done',()=>{rimStart=performance.now()+400;if(reduced.matches)return;const c=axC||{x:w/2,y:h/2};ripples.push({x:c.x,y:c.y,r:0,k:1,big:1});moving=true;dirty=true;run();setTimeout(relayout,900)});/* 사진 확대 연출이 끝난 뒤 AX 기준점을 한 번 더 확정해, 이후에는 위치가 바뀌지 않게 합니다 */
+ document.addEventListener('hero-intro-done',()=>{if(reduced.matches)return;const c=axC||{x:w/2,y:h/2};ripples.push({x:c.x,y:c.y,r:0,k:1,big:1});moving=true;dirty=true;run();setTimeout(relayout,900)});/* 사진 확대 연출이 끝난 뒤 AX 기준점을 한 번 더 확정해, 이후에는 위치가 바뀌지 않게 합니다 */
  host.addEventListener('pointerleave',()=>{user=false;orbitT0=0;tpx=tpy=0;if(axC){mx=axC.x;my=axC.y;active=true}else active=false;moving=true;run()});
  new IntersectionObserver(es=>{visible=es[0].isIntersecting;if(visible)run()},{threshold:0}).observe(host);
  document.addEventListener('visibilitychange',run);
