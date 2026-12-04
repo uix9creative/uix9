@@ -1762,7 +1762,13 @@ section#project-records .mp-row.has-page:hover .mp-link:not(:hover){color:#111!i
 .closing-flow li i{display:block;width:9px;height:9px;border-radius:50%;background:#111;border:1px solid rgba(255,255,255,.45);position:relative;z-index:1}
 .closing-flow li span{color:#8a8a8a;font-size:12px;font-weight:600;letter-spacing:.04em;white-space:nowrap}
 .closing-flow li.is-now i{background:var(--section-accent);border-color:var(--section-accent)}
-.closing-flow li.is-now i:after{content:"";position:absolute;inset:-1px;border-radius:50%;border:1px solid var(--section-accent);animation:closingPulse 2.4s cubic-bezier(.2,.65,.25,1) infinite}
+.closing-flow li.is-now i:after{content:"";position:absolute;inset:-1px;border-radius:50%;border:1px solid var(--section-accent);opacity:0}
+.closing-flow li.is-now.hit i:after{animation:closingPulse 1.2s cubic-bezier(.2,.65,.25,1) 1}
+/* 여정 신호(closing-grid.js): 선 위를 이동하는 빛 점, 지나간 점은 잠깐 흰색으로 밝아짐 */
+.closing-signal{position:absolute;left:4px;top:4px;width:7px;height:7px;margin:-3px 0 0 -3px;border-radius:50%;background:var(--section-accent);box-shadow:0 0 12px 3px color-mix(in srgb,var(--section-accent) 65%,transparent);opacity:0;pointer-events:none;z-index:2}
+.closing-flow li.pass i{border-color:#fff;background:#fff}
+.closing-flow li.pass span{color:#fff}
+.closing-flow li i,.closing-flow li span{transition:border-color .5s ease,background-color .5s ease,color .5s ease}
 .closing-flow li.is-now span{color:#fff}
 @keyframes closingPulse{0%{transform:scale(1);opacity:.9}100%{transform:scale(3.2);opacity:0}}
 .closing-contact{list-style:none;margin:56px 0 0;padding:0;display:flex;gap:44px}
@@ -1779,5 +1785,5 @@ section#project-records .mp-row.has-page:hover .mp-link:not(:hover){color:#111!i
 .closing-scene.cl-anim:not(.is-in) .closing-flow:after{transition:none}
 .closing-scene:not(.cl-anim) .closing-flow{--fl:1}
 .closing-scene.cl-anim .closing-flow li i,.closing-scene.cl-anim .closing-flow li span{transition:border-color .4s ease,background-color .4s ease,color .4s ease}
-@media(prefers-reduced-motion:reduce){.closing-flow li.is-now i:after{animation:none;opacity:0}}
+@media(prefers-reduced-motion:reduce){.closing-flow li.is-now i:after{animation:none;opacity:0}.closing-signal{display:none}}
 @media(max-width:760px){.closing-scene{height:auto;min-height:100svh;padding:120px 6% 96px}.closing-body{position:static;transform:none;width:100%!important;max-width:none!important;margin:0!important}.closing-name{font-size:32px;line-height:40px;white-space:normal}.closing-flow{width:min(300px,100%)}.closing-contact{flex-direction:column;align-items:center;gap:18px}.closing-copy{bottom:32px}}

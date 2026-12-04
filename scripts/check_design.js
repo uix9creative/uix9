@@ -5,7 +5,7 @@ const SCALE=[12,13,14,15,16,17,18,20,21,22,23,26,30,32,34,42,48,84];
 const [VW,VH]=(process.argv[2]||'1920x1080').split('x').map(Number);
 (async()=>{const b=await chromium.launch();const p=await (await b.newContext({viewport:{width:VW,height:VH}})).newPage();
 await p.goto('http://localhost:4173/');await p.waitForTimeout(1500);
-const ids=await p.evaluate(()=>[...document.querySelectorAll('.dot-nav a[data-target]')].map(a=>a.dataset.target).filter(x=>x!=='top'));
+const ids=await p.evaluate(()=>[...document.querySelectorAll('.dot-nav a[data-target]')].map(a=>a.dataset.target).filter(x=>x!=='top'&&x!=='closing'));/* 메인·마무리(CONTACT)는 제목 배치 대상이 아님 */
 let fail=0;
 for(const id of ids){await p.evaluate(id=>document.querySelector('.dot-nav a[data-target="'+id+'"]').click(),id);await p.waitForTimeout(2800);
  const r=await p.evaluate(([id,SCALE])=>{const s=document.getElementById(id),h2=s.querySelector('h2'),k=s.querySelector('.kicker');const out=[];
