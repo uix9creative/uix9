@@ -2,11 +2,11 @@
 // 1) 장면이 화면에 60% 이상 들어오면 이름 정가운데에서 큰 물결이 한 번 퍼지고, 이름·역할·흐름·연락처가 차례로 떠오릅니다.
 //    화면 밖으로 완전히 나가면 다시 숨겨 두었다가 다음에 들어올 때 또 재생합니다.
 // 2) 들어와 있는 동안 4~6초마다 UX → DX → AX 흐름의 AX 점에서 옅은 잔물결이 번집니다(AX가 신호를 내보내는 중심, 메인과 같은 방식).
-// 3) 마우스 둘레의 점은 스프링처럼 밀려나고 바로 아래 점은 옅은 파랑으로 커지며, 클릭하면 그 자리에서 고리 물결이 퍼집니다.
+// 3) 마우스·클릭 효과는 넣지 않습니다(2026-12-04 사용자 지시: 배경 움직임만 유지).
 // 모바일(760px 이하)·동작 줄이기에서는 정적인 격자와 내용만 보여 줍니다. 화면에 보일 때만 그립니다.
 const host=document.querySelector('.closing-scene'),canvas=host&&host.querySelector('.closing-grid');
 if(host&&canvas){const ctx=canvas.getContext('2d');
- const reduced=matchMedia('(prefers-reduced-motion: reduce)'),wide=matchMedia('(min-width: 761px)'),fine=matchMedia('(hover:hover) and (pointer:fine)');
+ const reduced=matchMedia('(prefers-reduced-motion: reduce)'),wide=matchMedia('(min-width: 761px)');
  const anim=()=>wide.matches&&!reduced.matches;
  const GAP=12,BASE=.05,CORE_R=95,R=260,PUSH=36,K=.11,DAMP=.8,WAVE=10,RIP=380,CLICK_RIP=520,BIG_RIP=760,BIG_GAIN=1.15;
  let w=0,h=0,cols=0,rows=0,ox=0,oy=0,dots=[],heat=new Float32Array(0),waved=[],ripples=[],mx=-9999,my=-9999,active=false,core=0,raf=0,last=0,visible=false,dirty=true,moving=false,heatOn=false,nextRipple=0,shown=false;
@@ -45,8 +45,5 @@ if(host&&canvas){const ctx=canvas.getContext('2d');
  const setMode=()=>{host.classList.toggle('cl-anim',anim());if(!anim()){host.classList.remove('is-in');shown=false;active=false;ripples=[];heat.fill(0);for(const d of dots){d.dx=d.dy=d.vx=d.vy=d.wv=d.wx=d.wy=0}dirty=true;draw()}else run()};
  const arrive=()=>{if(shown||!anim())return;shown=true;host.classList.add('is-in');const p=centerOf('.closing-name');ripples.push({x:p.x,y:p.y,r:0,k:1,big:1});nextRipple=performance.now()+4500;moving=true;dirty=true;run()};
  new IntersectionObserver(es=>{for(const e of es){visible=e.isIntersecting;if(e.intersectionRatio>=.6)arrive();else if(!e.isIntersecting&&shown){shown=false;host.classList.remove('is-in')}}if(visible)run()},{threshold:[0,.6]}).observe(host);
- host.addEventListener('pointermove',e=>{if(!anim()||!fine.matches)return;const r=canvas.getBoundingClientRect();mx=e.clientX-r.left;my=e.clientY-r.top;active=true;moving=true;run()},{passive:true});
- host.addEventListener('pointerleave',()=>{active=false;moving=true;run()});
- host.addEventListener('pointerdown',e=>{if(!anim()||e.button>0||e.target.closest('a'))return;const r=canvas.getBoundingClientRect();ripples.push({x:e.clientX-r.left,y:e.clientY-r.top,r:0,k:1});if(ripples.length>6)ripples.shift();moving=true;dirty=true;run()},{passive:true});
  document.addEventListener('visibilitychange',run);reduced.addEventListener('change',setMode);wide.addEventListener('change',setMode);
  new ResizeObserver(resize).observe(canvas);resize();setMode()}
