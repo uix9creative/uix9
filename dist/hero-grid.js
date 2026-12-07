@@ -13,18 +13,23 @@
 const host=document.querySelector('.hero-profile'),canvas=document.querySelector('.hero-dot-grid');
 if(host&&canvas){const ctx=canvas.getContext('2d');const reduced=matchMedia('(prefers-reduced-motion: reduce)');
  const GAP=12,BASE=.05,PEAK=.22,CORE_R=95,R=290,PUSH=40,PUSH_A=30,RIP=380,CLICK_RIP=520,BIG_RIP=760,BIG_GAIN=1.3,BREATH_MS=4000,BREATH=.25,PLX_P=6,PLX_G=3,WAVE=10,ANCHOR=false,LETTER=.3,K=.11,DAMP=.8,AGENTS=0,STEP_MS=150;
- let calmF=1,calmUntil=0,mask=null,mW=0,mH=0,heatOn=false,core=0,w=0,h=0,cols=0,rows=0,ox=0,oy=0,mx=-9999,my=-9999,active=false,user=false,axC=null,raf=0,visible=true,dots=[],heat=new Float32Array(0),agents=[],waved=[],ripples=[],nextRipple=0,last=0,idleB=1,orbitT0=0,pX=0,pY=0,plx=0,ply=0,tpx=0,tpy=0,relX=0,relY=0;
+ let calmF=1,calmUntil=0,appear=0,mask=null,mW=0,mH=0,heatOn=false,core=0,w=0,h=0,cols=0,rows=0,ox=0,oy=0,mx=-9999,my=-9999,active=false,user=false,axC=null,raf=0,visible=true,dots=[],heat=new Float32Array(0),agents=[],waved=[],ripples=[],nextRipple=document.documentElement.classList.contains('hero-intro')?Infinity:0,last=0,idleB=1,orbitT0=0,pX=0,pY=0,plx=0,ply=0,tpx=0,tpy=0,relX=0,relY=0;
  const portraitBox=host.querySelector('.hero-portrait'),finePointer=matchMedia('(hover:hover) and (pointer:fine)');
  const idx=(i,j)=>j*cols+i;
+ // 사진·캔버스 위치는 화면상 크기(진입 연출의 사진 축소·마우스 깊이감 이동 포함)가 아니라 원래 배치 기준으로 잽니다.
+ // 진입 중 사진이 1.04배에서 1배로 줄어드는 동안 AX 글자·사진 뒤 숨김이 계산되면, 연출이 끝난 뒤 다시 계산할 때 글자·효과 중심이 툭 움직였기 때문입니다.
+ const lay=e=>{let x=0,y=0;for(let n=e;n;n=n.offsetParent){x+=n.offsetLeft;y+=n.offsetTop}const t=getComputedStyle(e).translate.split(' ').map(parseFloat);if(t[0])x+=t[0];if(t[1])y+=t[1];/* 요소 자신의 고정 위치 보정(사진 translate 0 −10px)은 반영 */return {left:x,top:y,width:e.offsetWidth,height:e.offsetHeight}};
+ // 첫 등장: 점 격자가 나타나기 시작할 때부터 1.8초 동안 밀려난 원·빛을 0에서 서서히 키웁니다(처음부터 다 밀려난 상태로 툭 나타나지 않게).
+ const introOn=()=>document.documentElement.classList.contains('hero-intro');let appearT0=0;
  const rmax=rp=>rp.big?BIG_RIP:rp.k?CLICK_RIP:RIP; // big: 첫 진입 연출 뒤 AX 물결(클릭보다 크고 진함)
- const portraitAnchor=()=>{const pt=host.querySelector('.hero-portrait img');if(!pt||!pt.naturalWidth)return null;const c=canvas.getBoundingClientRect(),r=pt.getBoundingClientRect(),sc=Math.min(r.width/pt.naturalWidth,r.height/pt.naturalHeight),iw=pt.naturalWidth*sc,ih=pt.naturalHeight*sc;return {x:r.left-c.left+r.width/2,y:r.top-c.top+r.height-ih*.62,r:Math.max(iw,ih*.55)*.95}};
+ const portraitAnchor=()=>{const pt=host.querySelector('.hero-portrait img');if(!pt||!pt.naturalWidth)return null;const c=lay(canvas),r=lay(pt),sc=Math.min(r.width/pt.naturalWidth,r.height/pt.naturalHeight),iw=pt.naturalWidth*sc,ih=pt.naturalHeight*sc;return {x:r.left-c.left+r.width/2,y:r.top-c.top+r.height-ih*.62,r:Math.max(iw,ih*.55)*.95}};
  const build=()=>{cols=Math.ceil(w/GAP);rows=Math.ceil(h/GAP);ox=(w-(cols-1)*GAP)/2;oy=(h-(rows-1)*GAP)/2;dots=[];for(let j=0;j<rows;j++)for(let i=0;i<cols;i++)dots.push({x:ox+i*GAP,y:oy+j*GAP,dx:0,dy:0,vx:0,vy:0,wv:0,wx:0,wy:0});heat=new Float32Array(dots.length);waved=[];markLetters();markMask();letters=dots.filter(d=>d.l&&!d.hid);setAx();dirty=true;moving=true;moving=true;
   agents=Array.from({length:AGENTS},()=>({i:Math.floor(Math.random()*cols),j:Math.floor(Math.random()*rows),di:Math.random()<.5?1:-1,dj:0,t:Math.random()*STEP_MS}))};
  // 사진 왼쪽 빈 공간에서 인물과 겹치도록 큰 "AX" 글자를 점으로 표현(글자 안의 점만 조금 더 밝게). 인물에 가려진 부분은 사진 뒤에 있는 것처럼 보입니다.
  // 효과의 기준점(AX 중심)은 화면에 실제로 보이는 AX 점들(인물에 가려진 부분 제외)의 상하좌우 끝 가운데로 잡습니다.
  const setAx=()=>{if(!letters.length)return;let x1=1e9,x2=-1e9,y1=1e9,y2=-1e9;for(const d of letters){if(d.x<x1)x1=d.x;if(d.x>x2)x2=d.x;if(d.y<y1)y1=d.y;if(d.y>y2)y2=d.y}axC={x:(x1+x2)/2,y:(y1+y2)/2};if(!user){mx=axC.x;my=axC.y;active=true}};
- const markLetters=()=>{const pt=host.querySelector('.hero-portrait img');for(const d of dots)d.l=0;if(!pt||!pt.naturalWidth||!w)return;const c=canvas.getBoundingClientRect(),r=pt.getBoundingClientRect(),sc=Math.min(r.width/pt.naturalWidth,r.height/pt.naturalHeight),ih=pt.naturalHeight*sc;
-  const size=Math.round(Math.min(340,ih*.5)),cx=r.left-c.left-relX+r.width/2,cy=r.top-c.top-relY+r.height-ih*.6;const off=document.createElement('canvas');off.width=Math.ceil(w);off.height=Math.ceil(h);const o=off.getContext('2d');
+ const markLetters=()=>{const pt=host.querySelector('.hero-portrait img');for(const d of dots)d.l=0;if(!pt||!pt.naturalWidth||!w)return;const c=lay(canvas),r=lay(pt),sc=Math.min(r.width/pt.naturalWidth,r.height/pt.naturalHeight),ih=pt.naturalHeight*sc;
+  const size=Math.round(Math.min(340,ih*.5)),cx=r.left-c.left+r.width/2,cy=r.top-c.top+r.height-ih*.6;const off=document.createElement('canvas');off.width=Math.ceil(w);off.height=Math.ceil(h);const o=off.getContext('2d');
   o.font=`800 ${size}px 'Pretendard Variable',Pretendard,sans-serif`;o.textBaseline='middle';o.textAlign='left';o.fillStyle='#fff';const wa=o.measureText('A').width,wx=o.measureText('X').width,tr=-size*.09,x0=cx-size*.02-(wa+tr+wx);o.fillText('A',x0,cy);o.fillText('X',x0+wa+tr,cy);const img=o.getImageData(0,0,off.width,off.height).data;
   // AX 중심은 글자 폭 계산값이 아니라 실제로 그려진 글자 모양의 상하좌우 끝을 재서 그 가운데로 잡습니다(글자 여백·기준선 차이로 어긋나지 않게).
   let x1=1e9,x2=-1,y1=1e9,y2=-1;const W=off.width,X0=Math.max(0,Math.floor(x0-size*.2)),X1=Math.min(W-1,Math.ceil(x0+wa+wx+size*.2)),Y0=Math.max(0,Math.floor(cy-size)),Y1=Math.min(off.height-1,Math.ceil(cy+size));for(let y=Y0;y<=Y1;y++)for(let x=X0;x<=X1;x++)if(img[(y*W+x)*4+3]>128){if(x<x1)x1=x;if(x>x2)x2=x;if(y<y1)y1=y;if(y>y2)y2=y}
@@ -35,8 +40,8 @@ if(host&&canvas){const ctx=canvas.getContext('2d');const reduced=matchMedia('(pr
   a.i+=a.di;a.j+=a.dj;if(a.i<0||a.i>=cols){a.di*=-1;a.i=Math.max(0,Math.min(cols-1,a.i))}if(a.j<0||a.j>=rows){a.dj*=-1;a.j=Math.max(0,Math.min(rows-1,a.j))}heat[idx(a.i,a.j)]=1};
  // 사진 뒤 숨김: 매 프레임 사진을 지우개로 덮던 방식(무거움) 대신, 크기·배치가 바뀔 때만 점마다 '사진 뒤인지'를 미리 계산해 둡니다.
  const markMask=()=>{const pt=host.querySelector('.hero-portrait img');for(const d of dots)d.hid=0;mask=null;if(!pt||!pt.complete||!pt.naturalWidth||!w)return;
-  const c=canvas.getBoundingClientRect(),r=pt.getBoundingClientRect(),sc=Math.min(r.width/pt.naturalWidth,r.height/pt.naturalHeight),iw=pt.naturalWidth*sc,ih=pt.naturalHeight*sc;
-  const off=document.createElement('canvas');off.width=Math.ceil(w);off.height=Math.ceil(h);const o=off.getContext('2d',{willReadFrequently:true});o.drawImage(pt,r.left-c.left-relX+(r.width-iw)/2,r.top-c.top-relY+r.height-ih,iw,ih);
+  const c=lay(canvas),r=lay(pt),sc=Math.min(r.width/pt.naturalWidth,r.height/pt.naturalHeight),iw=pt.naturalWidth*sc,ih=pt.naturalHeight*sc;
+  const off=document.createElement('canvas');off.width=Math.ceil(w);off.height=Math.ceil(h);const o=off.getContext('2d',{willReadFrequently:true});o.drawImage(pt,r.left-c.left+(r.width-iw)/2,r.top-c.top+r.height-ih,iw,ih);
   const img=o.getImageData(0,0,off.width,off.height).data;mW=off.width;mH=off.height;mask=new Uint8Array(mW*mH);for(let k=0;k<mask.length;k++)mask[k]=img[k*4+3]>40?1:0;for(const d of dots){const x=Math.round(d.x),y=Math.round(d.y);if(x>=0&&y>=0&&x<mW&&y<mH)d.hid=mask[y*mW+x]}};
  // 그릴 때는 밀려난 '현재 위치'가 사진(인물) 위인지로 판단합니다. 원래 자리만 보면, 마우스에 밀리거나 커진 점이 인물 위로 넘어가 사진 위에 그려지는 문제가 있었습니다.
  const onPhoto=(x,y)=>{if(!mask)return 0;const xi=x|0,yi=y|0;return xi>=0&&yi>=0&&xi<mW&&yi<mH?mask[yi*mW+xi]:0};
@@ -59,6 +64,8 @@ if(host&&canvas){const ctx=canvas.getContext('2d');const reduced=matchMedia('(pr
    if(cen){if(!orbitT0)orbitT0=now;const ramp=Math.min(1,(now-orbitT0)/3000);mx=cen.x;my=cen.y;idleB=1+BREATH*ramp*Math.sin(now*6.2832/BREATH_MS);active=true;moving=true;dirty=true}else{orbitT0=0;idleB=1}
    // 첫 물결이 퍼지는 동안(1.8초)은 숨 쉬는 원을 15%로 줄였다가 다시 키워, 마무리 장면 도착 물결과 같은 모습으로 보이게 합니다.
    {const ct=now<calmUntil?.15:1;if(Math.abs(ct-calmF)>.002){calmF+=(ct-calmF)*(1-Math.pow(.88,dt/16.7));moving=true;dirty=true}else calmF=ct;idleB*=calmF}
+   if(appear<1){const html=document.documentElement.classList;if(!appearT0&&(!introOn()||html.contains('intro-bgfade')))appearT0=now;const t=appearT0?Math.min(1,(now-appearT0)/1800):0;appear=t*t*(3-2*t);idleB*=appear;moving=true;dirty=true}
+   if(nextRipple===Infinity&&!introOn())nextRipple=now+3000;
    // 마우스 깊이감: 사진은 마우스 쪽으로 최대 6px, 점 격자는 반대로 3px 천천히 따라갑니다. 사진 판별 위치도 같은 만큼 옮깁니다.
    const kp=1-Math.pow(.94,dt/16.7);plx+=(tpx-plx)*kp;ply+=(tpy-ply)*kp;if(Math.abs(tpx-plx)<.001)plx=tpx;if(Math.abs(tpy-ply)<.001)ply=tpy;const nX=plx*(PLX_P+PLX_G),nY=ply*(PLX_P+PLX_G);
    if(nX!==relX||nY!==relY){relX=nX;relY=nY;if(portraitBox)portraitBox.style.translate=`${(plx*PLX_P).toFixed(2)}px ${(ply*PLX_P).toFixed(2)}px`;canvas.style.translate=`${(-plx*PLX_G).toFixed(2)}px ${(-ply*PLX_G).toFixed(2)}px`;dirty=true}
