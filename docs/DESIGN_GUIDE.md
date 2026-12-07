@@ -36,7 +36,7 @@
 | 1 | 전문 역량 `#expertise` | 흰 | 빨강 |
 | 2 | 학력 `#education` | 어두운 | 주황 |
 | 3 | 경력 `#career` | 흰 | 노랑 |
-| 4 | 조직 및 팀 리더십 `#certifications` | 어두운 | 초록 |
+| 4 | 조직 리더 경력 `#certifications` | 어두운 | 초록 |
 | 5 | 주요 프로젝트 `#project-records` | 흰 | 파랑 |
 | 6 | 임원 보고 투자 승인 성과 `#certifications-2` | 어두운 | 연파랑 |
 | 7 | 수상 / 자격 / 강의 / 교육 `#awards` | 흰 | 보라 |
