@@ -1790,3 +1790,6 @@ section#project-records .mp-row.has-page:hover .mp-link:not(:hover){color:#111!i
 .closing-scene.cl-anim .closing-flow li i,.closing-scene.cl-anim .closing-flow li span{transition:border-color .4s ease,background-color .4s ease,color .4s ease}
 @media(prefers-reduced-motion:reduce){.closing-flow li i:after{animation:none!important;opacity:0}.closing-signal{display:none}}
 @media(max-width:760px){.closing-scene{height:auto;min-height:100svh;padding:120px 6% 96px}.closing-body{position:static;transform:none;width:100%!important;max-width:none!important;margin:0!important}.closing-name{font-size:32px;line-height:40px;white-space:normal}.closing-flow{width:min(300px,100%)}.closing-contact{flex-direction:column;align-items:center;gap:18px}.closing-copy{bottom:32px}}
+
+/* 2026-12-09 전문 역량 설명: 문구가 길어져 말줄임으로 잘리지 않게 칸 너비 전체를 쓰고 줄 수 제한 해제 */
+#expertise .expertise-item p{max-width:none;height:auto;max-height:none;display:block;-webkit-line-clamp:unset;line-clamp:none;overflow:visible}
