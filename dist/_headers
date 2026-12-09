@@ -1,0 +1,6 @@
+# Cloudflare Pages 응답 헤더 (resume.uix9.com: 링크를 받은 사람만 보는 상세 포트폴리오)
+# 검색 엔진 수집·색인 차단. 공개로 바꿀 때는 아래 X-Robots-Tag 줄과 각 HTML의 robots 메타를 함께 지웁니다.
+/*
+  X-Robots-Tag: noindex, nofollow
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
