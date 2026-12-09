@@ -1,0 +1,8 @@
+// Cloudflare Workers 정적 배포 설정 (resume.uix9.com). 서버 코드 없이 dist/ 파일만 내보냅니다.
+{
+  "name": "ksh-resume",
+  "compatibility_date": "2026-11-01",
+  "assets": {
+    "directory": "./dist"
+  }
+}

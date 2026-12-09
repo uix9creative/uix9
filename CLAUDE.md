@@ -28,7 +28,7 @@
 
 ## 독립 호스팅 이전 (2026-12-09 사용자 결정, 진행 중)
 
-- 이 저장소(상세 포트폴리오)는 **Cloudflare Pages**로 옮깁니다: 저장소 연결 방식(토큰 없음), 빌드 명령 없음, 출력 폴더 `dist`, 운영 브랜치 `main`. 주소는 `resume.uix9.com`(링크를 받은 사람만 보는 용도).
+- 이 저장소(상세 포트폴리오)는 **Cloudflare Workers 정적 배포**로 옮깁니다(대시보드에 Pages 새 프로젝트 입구가 없어 Workers 방식으로 변경): 저장소 연결 방식(토큰 없음), 빌드 명령 없음, 배포 명령 `npx wrangler deploy`, 설정 파일 `wrangler.jsonc`(프로젝트 이름 `ksh-resume`, 내보내는 폴더 `dist`), 운영 브랜치 `main`. 사용자 지정 도메인은 `uix9.com` 네임서버를 Cloudflare로 옮긴 뒤 연결합니다. 주소는 `resume.uix9.com`(링크를 받은 사람만 보는 용도).
 - 검색 차단: `dist/_headers`의 `X-Robots-Tag`와 각 HTML의 `robots` 메타(`noindex,nofollow`). 사용자 지시 없이 지우지 않습니다.
 - 확정 구성: `uix9.com` = 요약 페이지(새로 제작, 전체 공개) / `resume.uix9.com` = 이 저장소 / `ksh.uix9.com` = 기존 홈페이지를 고친 UX 포트폴리오(별도 저장소 예정). 이 구성이 완료되면 11항(기존 `uix9.com` 덮어쓰기 금지)과 12항(Artifact 배포)을 새 방식으로 고칩니다. **Pages 배포가 확인되기 전까지는 12항의 Artifact 배포를 계속 씁니다.**
 - 우비호스팅: 도메인 등록은 유지(만기 2027-01-18, 연장 필요), 웹호스팅은 세 사이트 이전 확인 뒤 해지 검토. 메일은 쓰지 않습니다.
