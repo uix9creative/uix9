@@ -27,7 +27,9 @@
  const release=()=>{clearTimeout(unlockTimer);const wait=QUIET-(performance.now()-lastInput);if(!animating&&wait<=0){locked=false;return}unlockTimer=setTimeout(release,Math.max(16,wait))};
  const go=y=>{const from=scrollY,dist=y-from;if(Math.abs(dist)<2){release();return}
   const dur=Math.min(MAX_MS,Math.max(MIN_MS,MIN_MS+Math.abs(dist)/innerHeight*120)),t0=performance.now();locked=true;animating=true;cancelAnimationFrame(raf);
-  const step=now=>{const t=Math.min(1,(now-t0)/dur);scrollTo({top:Math.round(from+dist*ease(t)),behavior:'instant'});if(t<1)raf=requestAnimationFrame(step);else{animating=false;release()}};
+  // 이동 중에 다른 코드가 화면 위치를 옮기면(펼친 영역이 지나간 뒤 자동으로 접히며 문서 길이가 줄어드는 경우) 그만큼 기준을 함께 옮겨, 예전 좌표로 덮어써서 화면이 튀는 일을 막습니다.
+  let last=from,shift=0;
+  const step=now=>{const cur=scrollY;if(Math.abs(cur-last)>2)shift+=cur-last;const t=Math.min(1,(now-t0)/dur);scrollTo({top:Math.round(from+shift+dist*ease(t)),behavior:'instant'});last=scrollY;if(t<1)raf=requestAnimationFrame(step);else{animating=false;release()}};
   raf=requestAnimationFrame(step)};
  const target=dir=>{const {stops}=layout(),y=scrollY;if(dir>0){for(const s of stops)if(s>y+2)return s;return null}for(let i=stops.length-1;i>=0;i--)if(stops[i]<y-2)return stops[i];return null};
  const inFree=(dir)=>{const y=scrollY;return layout().free.some(([a,b])=>dir>0?(y>=a-1&&y<b-1):(y>a+1&&y<=b+1))};
