@@ -30,12 +30,13 @@
 
 - 이 저장소(상세 포트폴리오)는 **Cloudflare Workers 정적 배포**로 옮깁니다(대시보드에 Pages 새 프로젝트 입구가 없어 Workers 방식으로 변경): 저장소 연결 방식(토큰 없음), 빌드 명령 없음, 배포 명령 `npx wrangler deploy`, 설정 파일 `wrangler.jsonc`(프로젝트 이름 `ksh-resume`, 내보내는 폴더 `dist`), 운영 브랜치 `main`. 사용자 지정 도메인은 `uix9.com` 네임서버를 Cloudflare로 옮긴 뒤 연결합니다. 주소는 `resume.uix9.com`(링크를 받은 사람만 보는 용도).
 - **현재 상태(2026-12-09)**: Workers 배포 완료, 임시 주소 `https://ksh-resume.vocalistar.workers.dev`(크롬 계열에서 화면·영상·검색 차단 확인). `main`에 올리면 바로 배포되므로 **`main` 반영은 사용자가 말할 때만** 합니다(작업 브랜치에서 수정·검증). 아티팩트 미리보기는 계속 유지합니다.
-- **도메인 연결은 보류(사용자 결정)**: Cloudflare에 `uix9.com` 추가와 기록 3줄(`@` A `182.162.94.39`, `www`·`m` CNAME `uix9.com`, 모두 DNS only) 준비까지 끝났고, 우비 화면의 네임서버 `[변경]`이 동작하지 않아 멈췄습니다. 바꿀 값: `kianchau.ns.cloudflare.com`, `shubhi.ns.cloudflare.com`(기존 `ns1~3.woobi.co.kr`). 우비의 `aiops`·`studio`·메일 기록은 쓰지 않아 옮기지 않습니다. 재개 시 우비 고객센터 요청 → Active 확인 → `ksh-resume`에 `resume.uix9.com` 연결 순서입니다.
+- **도메인 연결은 보류(사용자 결정)**: Cloudflare에 `uix9.com` 추가와 기록 3줄(`@` A `182.162.94.39`, `www`·`m` CNAME `uix9.com`, 모두 DNS only) 준비까지 끝났고, 우비 화면의 네임서버 `[변경]`이 동작하지 않아 멈췄습니다. 바꿀 값: `kianchau.ns.cloudflare.com`, `shubhi.ns.cloudflare.com`(기존 `ns1~3.woobi.co.kr`). 우비의 `aiops`·`studio`·메일 기록은 쓰지 않아 옮기지 않습니다. 재개 시 우비 고객센터 요청 → Active 확인 → `ksh-resume`에 `resume.uix9.com` 연결 순서입니다. **2026-12-09 갱신**: 우비 고객센터가 네임서버를 직접 바꿔 주기로 했습니다(최대 48시간). 사용자가 Cloudflare 화면이 Active로 바뀌었다고 알리면 `resume.uix9.com` 연결을 진행합니다.
 - 미확인: 이 서버는 영상 부분 전송 요청에 전체 파일로 응답합니다. 사파리(아이폰·맥)에서 배경 영상이 재생되는지 사용자가 확인하기로 했습니다.
 - 검색 차단: `dist/_headers`의 `X-Robots-Tag`와 각 HTML의 `robots` 메타(`noindex,nofollow`). 사용자 지시 없이 지우지 않습니다.
 - 확정 구성: `uix9.com` = 요약 페이지(새로 제작, 전체 공개) / `resume.uix9.com` = 이 저장소 / `ksh.uix9.com` = 기존 홈페이지를 고친 UX 포트폴리오(별도 저장소 예정). 이 구성이 완료되면 11항(기존 `uix9.com` 덮어쓰기 금지)과 12항(Artifact 배포)을 새 방식으로 고칩니다. **Pages 배포가 확인되기 전까지는 12항의 Artifact 배포를 계속 씁니다.**
 - 우비호스팅: 도메인 등록은 유지(만기 2027-01-18, 연장 필요), 웹호스팅은 세 사이트 이전 확인 뒤 해지 검토. 메일은 쓰지 않습니다.
 - 하단의 `http://www.uix9.com` 링크는 도메인 연결 때 정리합니다.
+- 요약 페이지 초안은 `summary/`에 있습니다(배포 대상 아님, `dist/`와 분리). 휴대폰 우선 구성이며 **사용자 지시로 보류**(상세 페이지를 먼저 마무리). 재개 시 분량 축소(경력 최근 4곳, 강의 삭제 권장안)와 문구 확인부터 합니다.
 
 ## 작업 중 검증 범위 (2026-12-01 사용자 지시)
 
