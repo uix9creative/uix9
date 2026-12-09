@@ -1793,3 +1793,4 @@ section#project-records .mp-row.has-page:hover .mp-link:not(:hover){color:#111!i
 
 /* 2026-12-09 전문 역량 설명: 문구가 길어져 말줄임으로 잘리지 않게 칸 너비 전체를 쓰고 줄 수 제한 해제 */
 #expertise .expertise-item p{max-width:none;height:auto;max-height:none;display:block;-webkit-line-clamp:unset;line-clamp:none;overflow:visible}
+#expertise .expertise-item p .ex-keep{white-space:nowrap}
