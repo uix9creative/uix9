@@ -42,18 +42,23 @@ if(host&&canvas){const ctx=canvas.getContext('2d');const reduced=matchMedia('(pr
  const markMask=()=>{const pt=host.querySelector('.hero-portrait img');for(const d of dots)d.hid=0;mask=null;if(!pt||!pt.complete||!pt.naturalWidth||!w)return;
   const c=lay(canvas),r=lay(pt),sc=Math.min(r.width/pt.naturalWidth,r.height/pt.naturalHeight),iw=pt.naturalWidth*sc,ih=pt.naturalHeight*sc;
   const off=document.createElement('canvas');off.width=Math.ceil(w);off.height=Math.ceil(h);const o=off.getContext('2d',{willReadFrequently:true});o.drawImage(pt,r.left-c.left+(r.width-iw)/2,r.top-c.top+r.height-ih,iw,ih);
-  const img=o.getImageData(0,0,off.width,off.height).data;mW=off.width;mH=off.height;mask=new Uint8Array(mW*mH);for(let k=0;k<mask.length;k++)mask[k]=img[k*4+3]>40?1:0;for(const d of dots){const x=Math.round(d.x),y=Math.round(d.y);if(x>=0&&y>=0&&x<mW&&y<mH)d.hid=mask[y*mW+x]}};
+  const img=o.getImageData(0,0,off.width,off.height).data;mW=off.width;mH=off.height;mask=new Uint8Array(mW*mH);for(let k=0;k<mask.length;k++)mask[k]=img[k*4+3]>40?255:0;
+  // 2026-12-10: 가장자리를 부드럽게(가로·세로 각 ±5px 평균). 숨 쉬는 원에 밀려 인물 윤곽을 넘나드는 점이 켜졌다 꺼졌다 깜빡이던 문제를, 윤곽에 가까울수록 서서히 옅어지게 바꿔 해결합니다.
+  {const B=5,tmp=new Uint8Array(mW*mH),win=2*B+1;for(let y=0;y<mH;y++){let sum=0;const o0=y*mW;for(let x=-B;x<=B;x++)sum+=mask[o0+Math.min(mW-1,Math.max(0,x))];for(let x=0;x<mW;x++){tmp[o0+x]=sum/win;sum+=mask[o0+Math.min(mW-1,x+B+1)]-mask[o0+Math.max(0,x-B)]}}
+   for(let x=0;x<mW;x++){let sum=0;for(let y=-B;y<=B;y++)sum+=tmp[Math.min(mH-1,Math.max(0,y))*mW+x];for(let y=0;y<mH;y++){mask[y*mW+x]=sum/win;sum+=tmp[Math.min(mH-1,y+B+1)*mW+x]-tmp[Math.max(0,y-B)*mW+x]}}}
+  for(const d of dots){const x=Math.round(d.x),y=Math.round(d.y);if(x>=0&&y>=0&&x<mW&&y<mH)d.hid=mask[y*mW+x]>=128?1:0}};
  // 그릴 때는 밀려난 '현재 위치'가 사진(인물) 위인지로 판단합니다. 원래 자리만 보면, 마우스에 밀리거나 커진 점이 인물 위로 넘어가 사진 위에 그려지는 문제가 있었습니다.
- const onPhoto=(x,y)=>{if(!mask)return 0;const xi=x|0,yi=y|0;return xi>=0&&yi>=0&&xi<mW&&yi<mH?mask[yi*mW+xi]:0};
+ // 보이는 정도(0~1): 인물 위는 0, 윤곽 바깥 몇 px 구간은 서서히 1로(소수점 위치까지 이어지게 주변 4칸을 섞어 읽음).
+ const vis=(x,y)=>{if(!mask)return 1;const xi=Math.floor(x),yi=Math.floor(y);if(xi<0||yi<0||xi>=mW-1||yi>=mH-1)return 1;const fx=x-xi,fy=y-yi,k=yi*mW+xi,sv=(mask[k]*(1-fx)+mask[k+1]*fx)*(1-fy)+(mask[k+mW]*(1-fx)+mask[k+mW+1]*fx)*fy;return sv>=128?0:sv<=8?1:1-(sv-8)/120};
  // 색 문자열 재사용(매 프레임 새 문자열을 만들지 않아 메모리 정리로 인한 끊김을 줄임)
  const colorCache=new Map();const color=(q,a)=>{const k=Math.round(q*40)*1000+Math.round(Math.min(1,a)*200);let v=colorCache.get(k);if(!v){const qq=Math.round(q*40)/40,aa=Math.round(Math.min(1,a)*200)/200;v=`rgba(${Math.round(255-115*qq)},${Math.round(255-75*qq)},255,${aa})`;colorCache.set(k,v)}return v};
  const PLAIN=`rgba(255,255,255,${BASE})`,LETT=`rgba(255,255,255,${BASE+LETTER})`;
  const draw=()=>{ctx.clearRect(0,0,w,h);const plain=new Path2D(),letter=new Path2D(),rP=.7,rL=1.1,coreOn=core>.01;
-  for(let n=0;n<dots.length;n++){const d=dots[n];const px=d.x+d.dx,py=d.y+d.dy;if(d.hid&&!d.dx&&!d.dy&&!relX&&!relY)continue;if(onPhoto(px-relX,py-relY))continue;const ddx=d.dx,ddy=d.dy,mm=ddx*ddx+ddy*ddy,ww=d.wx||d.wy?Math.min(1,Math.hypot(d.wx,d.wy)/WAVE):0,m=Math.max(mm>0?Math.min(1,Math.sqrt(mm)/PUSH):0,ww),/* 물결이 미는 점은 마무리 장면과 같은 기준(10px=최대)으로 밝게 */hq=d.wv>heat[n]?d.wv:heat[n];
+  for(let n=0;n<dots.length;n++){const d=dots[n];const px=d.x+d.dx,py=d.y+d.dy;if(d.hid&&!d.dx&&!d.dy&&!relX&&!relY)continue;const vz=vis(px-relX,py-relY);if(vz<=0)continue;const ddx=d.dx,ddy=d.dy,mm=ddx*ddx+ddy*ddy,ww=d.wx||d.wy?Math.min(1,Math.hypot(d.wx,d.wy)/WAVE):0,m=Math.max(mm>0?Math.min(1,Math.sqrt(mm)/PUSH):0,ww),/* 물결이 미는 점은 마무리 장면과 같은 기준(10px=최대)으로 밝게 */hq=d.wv>heat[n]?d.wv:heat[n];
    let c=0;if(coreOn){const ex=d.x-mx,ey=d.y-my;if(ex>-CORE_R&&ex<CORE_R&&ey>-CORE_R&&ey<CORE_R){const dist=Math.sqrt(ex*ex+ey*ey);if(dist<CORE_R)c=core*idleB*(1-dist/CORE_R)**1.5}}
    // 변화가 없는 점은 한 번에 모아 그려 성능을 아낍니다(점 간격이 촘촘해져 개수가 많기 때문).
-   if(m<.01&&hq<.01&&c<.01){const P=d.l?letter:plain,r=d.l?rL:rP;P.moveTo(px+r,py);P.arc(px,py,r,0,6.2832);continue}
-   const q=Math.max(hq,.55*c),a=BASE+LETTER*d.l+(PEAK-BASE)*m+.75*hq+.14*c,r=.7+.4*d.l+.8*m+1.1*hq+.6*c;
+   if(m<.01&&hq<.01&&c<.01&&vz>=1){const P=d.l?letter:plain,r=d.l?rL:rP;P.moveTo(px+r,py);P.arc(px,py,r,0,6.2832);continue}
+   const q=Math.max(hq,.55*c),a=(BASE+LETTER*d.l+(PEAK-BASE)*m+.75*hq+.14*c)*vz,r=.7+.4*d.l+.8*m+1.1*hq+.6*c;
    ctx.fillStyle=color(q,a);ctx.beginPath();ctx.arc(px,py,r,0,6.2832);ctx.fill()}
   ctx.fillStyle=PLAIN;ctx.fill(plain);ctx.fillStyle=LETT;ctx.fill(letter)};
  let letters=[],dirty=true,moving=true;/* moving: 마우스가 움직였거나 점이 아직 출렁이는 중일 때만 스프링 계산 */
