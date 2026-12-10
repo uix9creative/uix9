@@ -82,7 +82,6 @@ img{display:block;max-width:100%}
 .pj-flow ul li{all:unset;display:block;position:relative;padding-left:12px;font-size:14px;line-height:1.6;color:var(--body)}
 .pj-flow ul li+li{margin-top:6px}
 .pj-flow ul li:before{content:'';position:absolute;left:0;top:.7em;width:4px;height:4px;border-radius:50%;background:var(--muted)}
-.pj-flow-note{margin:16px 0 0;font-size:14px;color:var(--muted)}
 
 /* 04 판단 설계 */
 .pj-chain{display:flex;flex-wrap:wrap;align-items:center;gap:10px 8px;margin:8px 0 0;padding:0;list-style:none}
@@ -90,7 +89,7 @@ img{display:block;max-width:100%}
 .pj-chain li span{display:inline-flex;align-items:center;height:40px;padding:0 16px;border:1px solid var(--line);border-radius:999px;background:#fff}
 .pj-chain li:first-child span{border-color:var(--section-accent);color:var(--section-accent)}
 .pj-chain li:not(:last-child):after{content:'→';color:var(--muted);font-weight:400}
-.pj-chain-cap{margin:12px 0 0;font-size:14px;color:var(--muted)}
+
 .pj-checks{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:40px}
 .pj-check{padding:24px;border-top:2px solid var(--ink);background:#fff}
 .pj-check b{display:block;font-size:17px;font-weight:600}
