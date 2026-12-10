@@ -34,7 +34,7 @@
   {
     "id": 2,
     "year": 2023,
-    "month": null,
+    "month": 9,
     "company": "삼성생명",
     "client": "삼성생명",
     "title": "더헬스·모니모·B2B 건강검진·B2C 건강리포트",
@@ -45,12 +45,12 @@
     ],
     "featured": true,
     "detail": "health",
-    "period": "2023–2026"
+    "period": "2023.09~2026.01"
   },
   {
     "id": 3,
-    "year": null,
-    "month": null,
+    "year": 2025,
+    "month": 8,
     "company": "삼성생명",
     "client": "삼성증권",
     "title": "mPOP 신규 화면·UX/UI 개선",
@@ -61,12 +61,12 @@
     ],
     "featured": true,
     "detail": "finance",
-    "period": "이력서 기재"
+    "period": "2025.08~2026.01"
   },
   {
     "id": 4,
-    "year": 2021,
-    "month": null,
+    "year": 2023,
+    "month": 3,
     "company": "삼성SDS",
     "client": "삼성SDS / SK C&C",
     "title": "I-FACTs Hub·DocSpace",
@@ -78,12 +78,12 @@
     ],
     "featured": true,
     "detail": "enterprise",
-    "period": "2021–2023"
+    "period": "2023.03~2023.09"
   },
   {
     "id": 5,
-    "year": 2021,
-    "month": null,
+    "year": 2022,
+    "month": 3,
     "company": "삼성SDS",
     "client": "삼성SDS / 삼성전자",
     "title": "MX GTM·DevOps·SWDP Portal",
@@ -95,12 +95,12 @@
     ],
     "featured": true,
     "detail": "enterprise",
-    "period": "2021–2023"
+    "period": "2022.03~2023.02"
   },
   {
     "id": 6,
     "year": 2020,
-    "month": null,
+    "month": 10,
     "company": "삼성웰스토리",
     "client": "삼성웰스토리",
     "title": "Welstory+ 고도화·운영",
@@ -111,7 +111,7 @@
     ],
     "featured": true,
     "detail": "enterprise",
-    "period": "2020–2021"
+    "period": "2020.10~2021.09"
   },
   {
     "id": 7,
