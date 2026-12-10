@@ -1794,16 +1794,3 @@ section#project-records .mp-row.has-page:hover .mp-link:not(:hover){color:#111!i
 /* 2026-12-09 전문 역량 설명: 문구가 길어져 말줄임으로 잘리지 않게 칸 너비 전체를 쓰고 줄 수 제한 해제 */
 #expertise .expertise-item p{max-width:none;height:auto;max-height:none;display:block;-webkit-line-clamp:unset;line-clamp:none;overflow:visible}
 @media(max-width:760px){#expertise .expertise-item p br{display:none}}
-
-/* 흰 화면 아래 빈 공간 채우기(2026-12-10): 전문 역량·기술 스택·AX 프로세스는 화면 높이에 맞춰 본문 간격을 넓혀 아래 여유 80px 근처까지 펼침. 글자 크기·제목 위치·제목→본문 42px는 그대로. 어두운 화면은 대상 아님. 내용 폭이 1500px로 고정되는 1700px 이상에서만 적용(그보다 좁으면 줄 수가 달라져 높이를 보장할 수 없음). */
-@media(min-width:1700px){
-:root{--fill:clamp(0px,100vh - 846px,420px)}
-#method{--fill:clamp(0px,100vh - 862px,420px)}
-#expertise .expertise-item{padding-top:calc(23px + var(--fill)/6);padding-bottom:calc(var(--fill)/6)}
-#tech-stack .sw-group+.sw-group{margin-top:calc(var(--fill)*.158)}
-#tech-stack .skill-legend{margin-top:calc(64px + var(--fill)*.4)}
-#method .method-steps{margin-top:calc(56px + var(--fill)*.17)}
-#method .method-step h3{margin-top:calc(3px + var(--fill)*.07)}
-#method .method-step dl{margin-top:calc(26px + var(--fill)*.13);padding-top:calc(28px + var(--fill)*.13)}
-#method .method-panel{margin-top:calc(54px + var(--fill)*.28);min-height:calc(158px + var(--fill)*.17);align-items:center}
-}
