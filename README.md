@@ -21,7 +21,6 @@ python3 -m http.server 4173 --directory dist
 | `dist/index.html` | 원페이지 콘텐츠, 학력·경력·전문 역량, 상세 팝업 템플릿 |
 | `dist/style.css` | 메인 레이아웃·반응형·스크롤 레이어·타이포 |
 | `dist/case-base.css` | 기존 상세 화면 공통 스타일·Google Fonts |
-| `dist/app.js` | 원본 프로젝트·설계서 팝업, AX 방법론 |
 | `dist/hero-profile.js` | 신경망 배경, 인물 마스크, 경력·나이 갱신 |
 | `dist/hero-scroll.js` | 비주얼 스크롤 블러, 사진 하단 크롭 기준 |
 | `dist/resume-sections.js` | 프로젝트 필터·연혁·정보 팝업, 학력 셔터·등장 모션 |

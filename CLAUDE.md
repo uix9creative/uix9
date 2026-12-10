@@ -64,4 +64,4 @@ node scripts/check_design.js            # 기준 1920×1080, 로컬 서버(4173)
 node scripts/check_design.js 1440x900   # 전체 작업 완료 후 한 번만(매번 실행 안 함)
 ```
 
-미사용 JS·이미지·영상은 2026-11-30에 정리했습니다(git 이력으로 복원 가능). `aiops.html`은 상세 페이지 `project-aiops.html`로, `incident.html`은 본문으로 이동하는 예전 링크용 페이지라 유지합니다. 상세 프로젝트 페이지는 `project-*.html`(공통 `project.css`·`project.js`)이며 `docs/DESIGN_GUIDE.md` 7장을 따릅니다. `style.css`에는 삭제된 파일과 관련된 이전 셀렉터(예: `.education-cad`)가 남아 있으며, 8항에 따라 화면 검증 후 정리합니다. `docs/CHANGE_HISTORY_LEGACY.md`는 과거 기록이며 현재 사양이 아닙니다.
+미사용 JS·이미지·영상은 2026-11-30에 정리했습니다(git 이력으로 복원 가능). `aiops.html`은 상세 페이지 `project-aiops.html`로, `incident.html`은 본문 첫 화면으로 이동하는 예전 링크용 페이지라 유지합니다. 숨김 영역이던 대표 프로젝트·AX 수행 범위와 예전 설계서·프로젝트 팝업(`app.js`, `#aiops`·`#incident` 주소로 열리던 팝업 포함)은 2026-12-10 사용자 지시로 삭제했습니다(git 이력으로 복원 가능, 삭제 직전 커밋 `2f8ff49`). 상세 프로젝트 페이지는 `project-*.html`(공통 `project.css`·`project.js`)이며 `docs/DESIGN_GUIDE.md` 7장을 따릅니다. `style.css`에는 삭제된 파일과 관련된 이전 셀렉터(예: `.education-cad`)가 남아 있으며, 8항에 따라 화면 검증 후 정리합니다. `docs/CHANGE_HISTORY_LEGACY.md`는 과거 기록이며 현재 사양이 아닙니다.
