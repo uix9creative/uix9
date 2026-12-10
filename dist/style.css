@@ -1625,3 +1625,8 @@ section#project-records .mp-row.has-page:hover .mp-link:not(:hover){color:#111!i
 /* 2026-12-09 전문 역량 설명: 문구가 길어져 말줄임으로 잘리지 않게 칸 너비 전체를 쓰고 줄 수 제한 해제 */
 #expertise .expertise-item p{max-width:none;height:auto;max-height:none;display:block;-webkit-line-clamp:unset;line-clamp:none;overflow:visible}
 @media(max-width:760px){#expertise .expertise-item p br{display:none}}
+
+/* 2026-12-10 첫 로딩: 왼쪽 메뉴가 혼자 먼저 보이고 가운데 노란 막대가 잠깐 켜지던 문제. 위치·색 계산(is-ready) 전에는 숨기고, 첫 진입 연출에서는 인적 사항과 같은 순서에 서서히 표시. 스크립트가 실패해도 6초 뒤 표시 */
+.dot-nav,.dot-nav-mark{transition:opacity .53s ease}
+.dot-nav-mark{transition:opacity .53s ease,width .32s cubic-bezier(.3,.7,.2,1),height .22s ease,background-color .2s ease}
+.dot-nav:not(.is-ready),.dot-nav-mark:not(.is-ready),.hero-intro:not(.intro-facts) .dot-nav,.hero-intro:not(.intro-facts) .dot-nav-mark{opacity:0;animation:heroIntroSafe .01s 6s forwards}
