@@ -1,5 +1,5 @@
 // 상세 프로젝트 전체 화면 팝업: 목록에서 상세가 있는 행을 누르면 페이지를 옮기지 않고 화면 전체를 덮는 팝업으로 상세를 보여 줍니다.
-// 빠르게 열리도록 본문을 다 불러온 뒤(쉬는 시간) 상세 페이지를 숨겨 둔 팝업 안에 미리 불러 둡니다. 누르면 숨김만 풀어 바로 보여 줍니다.
+// 빠르게 열리도록 본문을 다 불러온 뒤(첫 화면 연출이 끝난 뒤 쉬는 시간에 하나씩) 상세 페이지를 숨겨 둔 팝업 안에 미리 불러 둡니다. 누르면 숨김만 풀어 바로 보여 줍니다.
 // 열 때마다 상세 페이지에 'pj-reset'을 보내 맨 위·처음 상태로 되돌립니다(같은 iframe을 다시 쓰므로 방문 기록도 쌓이지 않음).
 // 닫으면(× 버튼·목록으로 이동·Esc·브라우저 뒤로 가기) 효과 없이 바로 숨기고, 본문은 처음 있던 스크롤 위치 그대로입니다.
 // 상세 페이지 주소(project-*.html)는 그대로 열어도 단독 페이지로 동작합니다.
@@ -8,8 +8,11 @@
  const host=document.createElement('div');host.className='pj-overlay';host.setAttribute('role','dialog');host.setAttribute('aria-modal','true');host.setAttribute('aria-label','프로젝트 상세');document.body.appendChild(host);
  // 미리 불러오기: 링크마다 iframe 하나(숨김 상태로 화면 크기에 맞춰 그려 둠)
  const load=href=>{if(frames.has(href))return frames.get(href);const f=document.createElement('iframe');f.title='프로젝트 상세';f.src=href+(href.includes('?')?'&':'?')+'embed=1';f.tabIndex=-1;host.appendChild(f);const rec={f,ready:false};f.addEventListener('load',()=>{rec.ready=true},{once:true});frames.set(href,rec);return rec};
- const preload=()=>links.forEach(a=>load(a.getAttribute('href')));
- if(document.readyState==='complete')setTimeout(preload,300);else addEventListener('load',()=>setTimeout(preload,300),{once:true});
+ // 2026-12-10: 한꺼번에 불러오면 첫 화면 연출(배경 점 격자가 숨 쉬기 시작하는 구간)이 끊겨 보여, 연출이 끝난 뒤 쉬는 시간에 하나씩 차례로 불러옵니다.
+ const idle=fn=>window.requestIdleCallback?requestIdleCallback(fn,{timeout:2000}):setTimeout(fn,200);
+ const preload=()=>{const q=[...new Set(links.map(a=>a.getAttribute('href')))];const next=()=>{const href=q.shift();if(!href)return;if(frames.has(href))return next();const rec=load(href);const go=()=>setTimeout(()=>idle(next),250);if(rec.ready)go();else rec.f.addEventListener('load',go,{once:true})};idle(next)};
+ const start=()=>setTimeout(preload,document.documentElement.classList.contains('hero-intro')?6000:1500);
+ if(document.readyState==='complete')start();else addEventListener('load',start,{once:true});
  const others=()=>[...document.body.children].filter(n=>n!==host&&n.tagName!=='SCRIPT');
  // 보여 주기: 상세 페이지에 처음 상태로 되돌리라고 알리고, 되돌렸다는 답('pj-ready')을 받으면 숨김을 풉니다(답이 없으면 0.2초 뒤).
  const reveal=rec=>{let done=false;const on=()=>{if(done||cur!==rec)return;done=true;host.classList.remove('is-wait');rec.f.classList.add('is-on');host.classList.add('is-open');rec.f.focus()};rec.on=on;rec.f.contentWindow&&rec.f.contentWindow.postMessage('pj-reset','*');setTimeout(on,200)};
