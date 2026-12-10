@@ -25,6 +25,7 @@
  addEventListener('popstate',()=>{if(cur){pushed=false;closing=true;finish()}});
  links.forEach(a=>{const href=a.getAttribute('href');a.addEventListener('pointerenter',()=>load(href),{once:true});a.addEventListener('focus',()=>load(href),{once:true});
   a.addEventListener('click',e=>{if(e.metaKey||e.ctrlKey||e.shiftKey||e.button!==0)return;e.preventDefault();open(href,a)})});
+ host.addEventListener('click',e=>{if(e.target===host&&cur)close()}); // 팝업 바깥의 어두운 여백을 누르면 닫힘
  addEventListener('keydown',e=>{if(cur&&e.key==='Escape'){e.preventDefault();close()}});
  addEventListener('message',e=>{if(!cur||e.source!==cur.f.contentWindow)return;if(e.data==='pj-close')close();else if(e.data==='pj-ready'&&cur.on)cur.on()});
 })();
