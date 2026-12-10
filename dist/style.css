@@ -1633,7 +1633,13 @@ section#project-records .mp-row.has-page:hover .mp-link:not(:hover){color:#111!i
 
 /* 2026-12-10 프로젝트 상세 팝업: 화면을 꽉 채우지 않고 상하좌우 24px의 어두운 여백(딤)을 두어 본문 위에 떠 있는 팝업으로 보이게 함. 모바일(760px 이하)은 전체 화면 유지 */
 div.pj-overlay{background:rgba(10,11,14,.6)}
-div.pj-overlay iframe{inset:24px auto auto 24px;width:calc(100vw - 48px);height:calc(100% - 48px);border-radius:8px}
+div.pj-overlay iframe{inset:24px auto auto 24px;width:calc(100vw - 48px);height:calc(100% - 48px);border-radius:16px}
 /* 스크롤 막대 자리(오른쪽 약 15px)는 팝업이 덮지 못하므로, 여백과 같은 색으로 칠하고 팝업 너비는 창 전체 기준으로 잡아 좌우 여백이 24px로 같게 보이게 함 */
 html.pj-lock{background-color:#69696b}
 @media(max-width:760px){div.pj-overlay{background:#f7f7f7}div.pj-overlay iframe{inset:0;width:100%;height:100%;border-radius:0}}
+
+/* 2026-12-10 주요 프로젝트: 상세가 있는 행은 밑줄·화살표 원 대신 프로젝트명 옆 '상세 보기' 칩(흰 배경 + 영역 색 테두리·글자, 모서리 4px)으로 구분. 마우스를 올리면 지금처럼 프로젝트명이 영역 색 + 밑줄 */
+section#project-records .mp-row.has-page a.mp-link{display:block;text-decoration:none!important}
+section#project-records .mp-row.has-page a.mp-link:before{content:none!important}
+section#project-records .mp-row.has-page a.mp-link:after{content:'상세 보기'!important;position:static;inset:auto;display:inline-block;vertical-align:middle;margin:-2px 0 0 10px;padding:4px 8px;border:1px solid var(--section-accent);border-radius:4px;background:#fff;color:var(--section-accent);font-size:12px;font-weight:600;line-height:1;letter-spacing:0;white-space:nowrap}
+section#project-records .mp-row.has-page a.mp-link:hover{text-decoration:underline 1px var(--section-accent)!important;text-underline-offset:5px}

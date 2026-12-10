@@ -189,3 +189,6 @@ img{display:block;max-width:100%}
 .pj-kicker .tg-ai{background:#0057ff}
 .pj-kicker .tg-dx{background:#111}
 .pj-kicker-role{font-size:13px;font-weight:600;letter-spacing:0;color:var(--ink);text-transform:none}
+
+/* 2026-12-10 팝업 안 상단 막대: 팝업 모서리에 맞춰 제목은 왼쪽 끝, × 버튼은 오른쪽 끝(좌우 32px)에 배치. 단독 페이지는 본문 여백 그대로 */
+.is-embed .pj-bar{padding:0 32px}
