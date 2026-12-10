@@ -190,5 +190,10 @@ img{display:block;max-width:100%}
 .pj-kicker .tg-dx{background:#111}
 .pj-kicker-role{font-size:13px;font-weight:600;letter-spacing:0;color:var(--ink);text-transform:none}
 
-/* 2026-12-10 팝업 안 상단 막대: 팝업 모서리에 맞춰 제목은 왼쪽 끝, × 버튼은 오른쪽 끝(좌우 32px)에 배치. 단독 페이지는 본문 여백 그대로 */
-.is-embed .pj-bar{padding:0 32px}
+/* 2026-12-10 팝업 안: 팝업 너비가 내용 폭 1500px + 좌우 24px로 고정되므로 좌우 여백을 24px로 둠. 상단 막대의 제목은 내용 왼쪽 끝, × 아이콘의 보이는 선 끝은 내용 오른쪽 끝에 맞춤(버튼 44px 안에서 선 끝까지 약 13px). 단독 페이지는 본문 여백 그대로 */
+:root.is-embed{--gutter:24px}
+.is-embed .pj-x{margin-right:-13px}
+@media(max-width:760px){:root.is-embed{--gutter:20px}}
+
+/* 2026-12-10 머리말 글자 축소(팝업 너비를 줄인 뒤 프로젝트명·요약이 커 보여서): 제목 48 → 42px, 요약 20 → 17px. 좁은 화면(760px 이하)의 30px·17px는 그대로 */
+@media(min-width:761px){.pj-title{font-size:42px}.pj-lead{font-size:17px;line-height:1.7}}
