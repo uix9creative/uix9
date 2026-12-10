@@ -204,8 +204,9 @@ img{display:block;max-width:100%}
    2) 세로 여백 축소(스크롤 최소화): 머리말·핵심 수치·구역 간격
    3) 하단 '목록으로 이동' 버튼 삭제(상단 ×·목록 링크로 대체), 아래 빈 공간 최소화
    4) 팝업 안 내용 좌우 여백 120px(팝업 너비 1580px 그대로, 내용 폭 1340px) */
-html{scroll-padding-top:140px}
-.pj-head{padding-top:48px}
+html{scroll-padding-top:76px}
+.pj-brand{font-size:18px}
+.pj-head{padding-top:18px}
 .pj-meta{margin-top:36px}
 .pj-kpis{margin-top:40px;padding:28px 0 32px}
 .pj-sec{display:block;padding-top:40px}
@@ -221,7 +222,7 @@ html{scroll-padding-top:140px}
 .pj-end{display:none}
 main{padding-bottom:56px}
 @media(min-width:761px){
- .pj-sec-head{position:sticky;top:64px;z-index:10;display:flex;flex-wrap:wrap;align-items:baseline;gap:0 14px;background:rgba(247,247,247,.92);backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px)}
+ .pj-sec-head{display:flex;flex-wrap:wrap;align-items:baseline;gap:0 14px}
  .pj-sec-head h2,.pj-sec-head p{margin:0}
  .pj-sec-head p{margin-left:6px}
 }
