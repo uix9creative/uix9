@@ -1636,11 +1636,11 @@ div.pj-overlay{background:rgba(10,11,14,.6)}
 /* 너비는 상세 내용 폭 1500px + 좌우 40px = 1580px 고정(창이 좁으면 좌우 24px 여백까지), 창 가운데 정렬 */
 div.pj-overlay iframe{inset:24px auto auto calc(50vw - min(790px,50vw - 24px));width:min(1580px,calc(100vw - 48px));height:calc(100% - 48px);border-radius:16px}
 /* 스크롤 막대 자리(오른쪽 약 15px)는 팝업이 덮지 못하므로, 여백과 같은 색으로 칠하고 팝업 너비는 창 전체 기준으로 잡아 좌우 여백이 24px로 같게 보이게 함 */
-html.pj-lock{background-color:#69696b}
+html.pj-lock{background-color:var(--pj-gutter,#69696b)}
 @media(max-width:760px){div.pj-overlay{background:#f7f7f7}div.pj-overlay iframe{inset:0;width:100%;height:100%;border-radius:0}}
 
 /* 2026-12-10 주요 프로젝트: 상세가 있는 행은 밑줄·화살표 원 대신 프로젝트명 옆 '상세' 칩(옅은 영역 색 배경 8% + 영역 색 테두리·글자, 모서리 6px)으로 구분. 마우스를 올리면 지금처럼 프로젝트명이 영역 색 + 밑줄 */
 section#project-records .mp-row.has-page a.mp-link{display:block;text-decoration:none!important}
 section#project-records .mp-row.has-page a.mp-link:before{content:none!important}
-section#project-records .mp-row.has-page a.mp-link:after{content:'상세'!important;position:static;inset:auto;display:inline-block;vertical-align:middle;margin:-2px 0 0 10px;padding:4px 8px;border:1px solid var(--section-accent);border-radius:6px;background:color-mix(in srgb,var(--section-accent) 8%,#fff);color:var(--section-accent);font-size:12px;font-weight:600;line-height:1;letter-spacing:0;white-space:nowrap}
+section#project-records .mp-row.has-page a.mp-link:after{content:'상세'!important;position:static;inset:auto;display:inline-block;vertical-align:middle;margin:-2px 0 0 8px;padding:3px 6px;border:1px solid var(--section-accent);border-radius:5px;background:color-mix(in srgb,var(--section-accent) 8%,#fff);color:var(--section-accent);font-size:10px;font-weight:600;line-height:1;letter-spacing:0;white-space:nowrap}
 section#project-records .mp-row.has-page a.mp-link:hover{text-decoration:underline 1px var(--section-accent)!important;text-underline-offset:5px}

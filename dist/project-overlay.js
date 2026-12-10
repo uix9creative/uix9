@@ -16,7 +16,9 @@
  const others=()=>[...document.body.children].filter(n=>n!==host&&n.tagName!=='SCRIPT');
  // 보여 주기: 상세 페이지에 처음 상태로 되돌리라고 알리고, 되돌렸다는 답('pj-ready')을 받으면 숨김을 풉니다(답이 없으면 0.2초 뒤).
  const reveal=rec=>{let done=false;const on=()=>{if(done||cur!==rec)return;done=true;host.classList.remove('is-wait');rec.f.classList.add('is-on');host.classList.add('is-open');rec.f.focus()};rec.on=on;rec.f.contentWindow&&rec.f.contentWindow.postMessage('pj-reset','*');setTimeout(on,200)};
- const open=(href,link)=>{from=link;closing=false;const rec=load(href);cur=rec;root.classList.add('pj-lock');others().forEach(n=>n.inert=true);
+ // 스크롤 막대 자리(팝업이 덮지 못하는 오른쪽 띠)를 그 순간 화면 배경에 어두운 여백을 겹친 색으로 칠해, 밝은 영역·어두운 영역 어디서 열어도 여백과 이어져 보이게 합니다.
+ const gutter=()=>{let el=document.elementFromPoint(Math.max(0,root.clientWidth-30),innerHeight/2),c=[247,247,247];while(el){const m=getComputedStyle(el).backgroundColor.match(/[\d.]+/g);if(m&&(m.length<4||+m[3]>.5)){c=m.slice(0,3).map(Number);break}el=el.parentElement}root.style.setProperty('--pj-gutter','rgb('+c.map((v,i)=>Math.round(v*.4+[10,11,14][i]*.6)).join(',')+')')};
+ const open=(href,link)=>{from=link;closing=false;gutter();const rec=load(href);cur=rec;root.classList.add('pj-lock');others().forEach(n=>n.inert=true);
   try{history.pushState({pjOverlay:1},'');pushed=true}catch(e){pushed=false}
   if(rec.ready)reveal(rec);else{host.classList.add('is-wait');rec.f.addEventListener('load',()=>{if(cur===rec)reveal(rec)},{once:true})}};
  const finish=()=>{if(!cur)return;host.classList.remove('is-open','is-wait');cur.f.classList.remove('is-on');cur=null;others().forEach(n=>n.inert=false);root.classList.remove('pj-lock');from&&from.focus({preventScroll:true})};
