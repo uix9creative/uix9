@@ -33,9 +33,9 @@
 - **도메인 연결은 보류(사용자 결정)**: Cloudflare에 `uix9.com` 추가와 기록 3줄(`@` A `182.162.94.39`, `www`·`m` CNAME `uix9.com`, 모두 DNS only) 준비까지 끝났고, 우비 화면의 네임서버 `[변경]`이 동작하지 않아 멈췄습니다. 바꿀 값: `kianchau.ns.cloudflare.com`, `shubhi.ns.cloudflare.com`(기존 `ns1~3.woobi.co.kr`). 우비의 `aiops`·`studio`·메일 기록은 쓰지 않아 옮기지 않습니다. 재개 시 우비 고객센터 요청 → Active 확인 → `ksh-resume`에 `resume.uix9.com` 연결 순서입니다. **2026-12-09 완료**: 네임서버가 Cloudflare로 바뀌어 Active가 됐고, `ksh-resume`에 `resume.uix9.com`을 연결했습니다(화면·상세 페이지·영상·검색 차단 헤더 확인). 운영 주소는 `https://resume.uix9.com`이며 임시 주소 `ksh-resume.vocalistar.workers.dev`도 아직 켜져 있습니다. Cloudflare가 `robots.txt`를 자동으로 붙입니다(검색 수집 허용 + AI 학습 수집 차단). 검색 노출은 `X-Robots-Tag`·`robots` 메타로 막으므로 `robots.txt`에서 검색 수집을 막지 않습니다(막으면 검색 엔진이 차단 표시를 읽지 못함). `uix9.com`·`www`·`m` 기록은 DNS only로 유지합니다(기존 홈페이지가 http 전용).
 - 미확인: 이 서버는 영상 부분 전송 요청에 전체 파일로 응답합니다. 사파리(아이폰·맥)에서 배경 영상이 재생되는지 사용자가 확인하기로 했습니다.
 - 검색 차단: `dist/_headers`의 `X-Robots-Tag`와 각 HTML의 `robots` 메타(`noindex,nofollow`). 사용자 지시 없이 지우지 않습니다.
-- 확정 구성: `uix9.com` = 요약 페이지(새로 제작, 전체 공개) / `resume.uix9.com` = 이 저장소 / `ksh.uix9.com` = 기존 홈페이지를 고친 UX 포트폴리오(별도 저장소 예정). 이 구성이 완료되면 11항(기존 `uix9.com` 덮어쓰기 금지)과 12항(Artifact 배포)을 새 방식으로 고칩니다. **Pages 배포가 확인되기 전까지는 12항의 Artifact 배포를 계속 씁니다.**
-- 우비호스팅: 도메인 등록은 유지(만기 2027-01-18, 연장 필요), 웹호스팅은 세 사이트 이전 확인 뒤 해지 검토. 메일은 쓰지 않습니다.
-- 하단의 `http://www.uix9.com` 링크는 도메인 연결 때 정리합니다.
+- **확정 구성(2026-12-10 사용자 변경, 완료)**: `uix9.com`·`www.uix9.com` = UX 포트폴리오(기존 홈페이지, 저장소 `uix9creative/ksh-portfolio`, Cloudflare Workers 프로젝트 `ksh-portfolio`, 사이트 파일은 `public/`, `main`에 올리면 배포) / `resume.uix9.com` = 이 저장소. `ksh.uix9.com`과 요약 페이지 계획은 폐기(요약 초안 `summary/`는 보관만). 우비 서버를 가리키던 기록(`@`·`www`·`m`)은 삭제했고 `m.uix9.com`은 다시 만들지 않았습니다. 기존 홈페이지는 광고·구버전 통계 코드를 지우고 이미지를 WebP로 바꿔 옮겼습니다(통계는 `G-1VDDWMRSTH`만 유지). 따라서 11항의 "기존 `uix9.com` 홈페이지"는 이제 `ksh-portfolio` 저장소이며, 사용자 지시 없이 그 저장소의 `main`을 바꾸지 않습니다. 12항의 Artifact 미리보기는 계속 씁니다.
+- 우비호스팅: 도메인 등록은 유지(만기 2027-01-18, 연장 필요), 웹호스팅(프로모션형, 2년 85,800원, 만기 2028-10-12)은 이전이 끝나 해지·환불 신청 가능(메뉴가 없어 고객센터 문의, 며칠 지켜본 뒤 진행). 메일은 쓰지 않습니다.
+- 하단의 UX 포트폴리오 링크는 `https://uix9.com/`으로 바꿨습니다(2026-12-10).
 - 요약 페이지 초안은 `summary/`에 있습니다(배포 대상 아님, `dist/`와 분리). 휴대폰 우선 구성이며 **사용자 지시로 보류**(상세 페이지를 먼저 마무리). 재개 시 분량 축소(경력 최근 4곳, 강의 삭제 권장안)와 문구 확인부터 합니다.
 
 ## 작업 중 검증 범위 (2026-12-01 사용자 지시)
