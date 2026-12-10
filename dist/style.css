@@ -1633,8 +1633,8 @@ section#project-records .mp-row.has-page:hover .mp-link:not(:hover){color:#111!i
 
 /* 2026-12-10 프로젝트 상세 팝업: 화면을 꽉 채우지 않고 상하좌우 24px의 어두운 여백(딤)을 두어 본문 위에 떠 있는 팝업으로 보이게 함. 모바일(760px 이하)은 전체 화면 유지 */
 div.pj-overlay{background:rgba(10,11,14,.6)}
-/* 너비는 상세 내용 폭 1500px + 좌우 24px = 1548px 고정(창이 좁으면 좌우 24px 여백까지), 창 가운데 정렬 */
-div.pj-overlay iframe{inset:24px auto auto calc(50vw - min(774px,50vw - 24px));width:min(1548px,calc(100vw - 48px));height:calc(100% - 48px);border-radius:16px}
+/* 너비는 상세 내용 폭 1500px + 좌우 40px = 1580px 고정(창이 좁으면 좌우 24px 여백까지), 창 가운데 정렬 */
+div.pj-overlay iframe{inset:24px auto auto calc(50vw - min(790px,50vw - 24px));width:min(1580px,calc(100vw - 48px));height:calc(100% - 48px);border-radius:16px}
 /* 스크롤 막대 자리(오른쪽 약 15px)는 팝업이 덮지 못하므로, 여백과 같은 색으로 칠하고 팝업 너비는 창 전체 기준으로 잡아 좌우 여백이 24px로 같게 보이게 함 */
 html.pj-lock{background-color:#69696b}
 @media(max-width:760px){div.pj-overlay{background:#f7f7f7}div.pj-overlay iframe{inset:0;width:100%;height:100%;border-radius:0}}
