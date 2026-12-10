@@ -231,5 +231,7 @@ main{padding-bottom:56px}
 @media(max-width:1300px){:root.is-embed{--gutter:40px}}
 @media(max-width:760px){:root.is-embed{--gutter:20px}}
 
-/* ===== 2026-12-10 사용자 지시: 구역 번호를 목록 번호(14px 영역 색)와 구분되게 제목과 같은 크기의 옅은 회색으로 ===== */
-.pj-sec-head .pj-num{font-size:30px;line-height:1.4;font-weight:300;letter-spacing:-.02em;color:#b4b6bb}
+/* ===== 2026-12-10 사용자 지시: 구역 번호를 목록 번호(14px 영역 색)와 구분되게 제목과 같은 글자(30px/600 검정)로, 번호 뒤에 점(01. 과제) ===== */
+.pj-sec-head .pj-num{font-size:30px;line-height:1.4;font-weight:600;letter-spacing:-.05em;color:var(--ink)}
+.pj-sec-head .pj-num:after{content:'.'}
+@media(min-width:761px){.pj-sec-head .pj-num{margin-right:-5px}}
