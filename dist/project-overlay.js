@@ -11,7 +11,11 @@
  // 2026-12-10: 한꺼번에 불러오면 첫 화면 연출(배경 점 격자가 숨 쉬기 시작하는 구간)이 끊겨 보여, 연출이 끝난 뒤 쉬는 시간에 하나씩 차례로 불러옵니다.
  const idle=fn=>window.requestIdleCallback?requestIdleCallback(fn,{timeout:2000}):setTimeout(fn,200);
  const preload=()=>{const q=[...new Set(links.map(a=>a.getAttribute('href')))];const next=()=>{const href=q.shift();if(!href)return;if(frames.has(href))return next();const rec=load(href);const go=()=>setTimeout(()=>idle(next),250);if(rec.ready)go();else rec.f.addEventListener('load',go,{once:true})};idle(next)};
- const start=()=>setTimeout(preload,document.documentElement.classList.contains('hero-intro')?6000:1500);
+ // 2026-12-18: 처음 접속할 때 배경 영상 받기·스크롤 전환과 겹치지 않도록, 배경 영상을 다 받은 뒤('bg-videos-ready') 시작합니다. 주요 프로젝트 목록이 가까워지면 기다리지 않고 바로 시작하고, 행에 마우스를 올리면 그 상세를 먼저 불러옵니다.
+ let began=false;const begin=()=>{if(began)return;began=true;preload()};
+ const start=()=>{if(window.__bgVideosReady)setTimeout(begin,500);else{addEventListener('bg-videos-ready',()=>setTimeout(begin,500),{once:true});setTimeout(begin,30000)}
+  const sec=document.querySelector('#project-records');if(sec&&window.IntersectionObserver){const io=new IntersectionObserver(es=>{if(es.some(e=>e.isIntersecting)){io.disconnect();begin()}},{rootMargin:'100% 0px'});io.observe(sec)}};
+ links.forEach(a=>a.addEventListener('pointerenter',()=>load(a.getAttribute('href')),{once:true}));
  if(document.readyState==='complete')start();else addEventListener('load',start,{once:true});
  const others=()=>[...document.body.children].filter(n=>n!==host&&n.tagName!=='SCRIPT');
  // 보여 주기: 상세 페이지에 처음 상태로 되돌리라고 알리고, 되돌렸다는 답('pj-ready')을 받으면 숨김을 풉니다(답이 없으면 0.2초 뒤).
