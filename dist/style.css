@@ -1573,6 +1573,6 @@ section#project-records .mp-row.has-page .mp-link:before{margin-left:10px}
 /* 2026-12-10 주요 프로젝트: 상세가 있는 행은 밑줄·화살표 원 대신 프로젝트명 옆 '상세' 칩(옅은 영역 색 배경 8% + 영역 색 테두리·글자, 모서리 6px)으로 구분. 마우스를 올리면 지금처럼 프로젝트명이 영역 색 + 밑줄 *//* ===== 2026-12-10 사용자 지시: '상세' 칩 글자 오른쪽에 > 아이콘(영역 색 #0057ff, 6×8px 선 1.4px) ===== */
 
 /* ===== 2026-12-23 사용자 지시: 전체 구성 변경 =====
-   대표 프로젝트 5개 탭(#certifications-2) · 대표 수상 성과에 AX 경진대회 합침(#certifications-3) · 업무 주요 성과(#overseas: 투자 승인 2건 + 해외 개발) · AX 경진대회 단독 영역과 상세 페이지 삭제 */
+   대표 프로젝트 5개 탭(#certifications-2) · 대표 수상 성과에 AX 경진대회 합침(#certifications-3) · 주요 업무 성과(#overseas: 투자 승인 2건 + 해외 개발) · AX 경진대회 단독 영역과 상세 페이지 삭제 */
 /* 마지막 묶음(AX 프로세스)은 뒤에서 드러나는 화면 없이 머무는 구간 뒤 마무리 장면이 올라옵니다. */
 @media(min-width:761px) and (prefers-reduced-motion:no-preference){.resume-foreground>.shutter-stage.is-last{height:calc(var(--fg-height,100svh) + var(--dwell,0px))!important}}
