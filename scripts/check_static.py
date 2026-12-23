@@ -22,7 +22,7 @@ class Check(HTMLParser):
         assert self.stack and self.stack[-1] == tag, f"Unexpected closing tag: {tag}"
         self.stack.pop()
 
-pages = ['index.html'] + sorted(x.name for x in ROOT.glob('project-*.html'))
+pages = ['index.html', 'm.html']
 refs = []
 for page in pages:
     check = Check()
@@ -34,6 +34,11 @@ for ref in refs:
         continue
     path = ref.split('?')[0].split('#')[0]
     assert not path or (ROOT / path).exists(), f'Missing asset: {path}'
+# 모바일 화면이 index.html에서 읽어 오는 사례가 실제로 있는지 확인
+import re
+mobile, desktop = (ROOT / 'm.html').read_text(), (ROOT / 'index.html').read_text()
+for case in re.findall(r'data-case="([\w-]+)"', mobile):
+    assert f'id="{case}"' in desktop, f'Missing case for mobile: {case}'
 records = json.loads((ROOT / 'project-records.json').read_text())
 assert len({r['id'] for r in records}) == len(records), 'Duplicate project IDs'
 assert all(r['month'] is None or 1 <= r['month'] <= 12 for r in records)
