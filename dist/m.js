@@ -52,13 +52,51 @@ $$('[data-list]').forEach(b=>b.addEventListener('click',()=>load(b,b.textContent
 $('.menu-btn').onclick=()=>{const n=$('#menu').content.cloneNode(true);$$('a',n).forEach(a=>a.onclick=e=>{e.preventDefault();const to=document.getElementById(a.getAttribute('href').slice(1));after=()=>to.scrollIntoView({behavior:calm.matches?'auto':'smooth'});hide()});show('메뉴',n,'#4088ff')};
 addEventListener('load',()=>setTimeout(()=>web().catch(()=>{}),1500));
 
-// 첫 화면 점 격자: 웹 첫 화면과 같은 언어(AX 글자가 점으로 떠오르고 물결이 지나감). 화면에 보일 때만 그립니다.
-const cv=$('.hero-dots'),cx=cv.getContext('2d');let dots=[],W=0,H=0,raf=0,seen=true,lastT=0;
-const build=()=>{const r=cv.getBoundingClientRect(),d=Math.min(2,devicePixelRatio||1);W=r.width;H=r.height;cv.width=W*d;cv.height=H*d;cx.setTransform(d,0,0,d,0,0);
- const g=12,o=document.createElement('canvas');o.width=W;o.height=H;const c=o.getContext('2d',{willReadFrequently:true}),fs=Math.min(W*.62,260),my=H*.52;c.font=`800 ${fs}px 'Pretendard Variable',Pretendard,sans-serif`;c.textAlign='center';c.textBaseline='middle';c.fillText('AX',W*.42,my);const px=c.getImageData(0,0,W,H).data;dots=[];
- for(let y=g/2;y<H;y+=g)for(let x=g/2;x<W;x+=g){const f=1-Math.hypot((x-W*.45)/(W*.75),(y-my)/(H*.42));if(f<=0)continue;dots.push([x,y,Math.min(1,f*1.6),px[((y|0)*(W|0)+(x|0))*4+3]>90])}};
-const draw=t=>{cx.clearRect(0,0,W,H);for(const [x,y,f,on] of dots){const w=calm.matches?0:Math.max(0,Math.sin((x+y*.7)*.012-t*.0011))**6;cx.fillStyle=on?`rgba(${190-90*w|0},${205-40*w|0},255,${f*(.34+.4*w)})`:`rgba(255,255,255,${f*(.07+.07*w)})`;cx.beginPath();cx.arc(x,y,(on?1.35:.9)+w*.5,0,7);cx.fill()}};
-const loop=t=>{raf=0;if(t-lastT>32){lastT=t;draw(t)}if(seen&&!calm.matches&&!document.hidden)raf=requestAnimationFrame(loop)};
-const wake=()=>{if(!raf)raf=requestAnimationFrame(loop)};
-new IntersectionObserver(e=>{seen=e[0].isIntersecting;if(seen)wake()}).observe(cv);document.addEventListener('visibilitychange',wake);
-let lw=0;const fit=()=>{if(innerWidth===lw)return;lw=innerWidth;build();draw(0);wake()};addEventListener('resize',fit);fit();document.fonts&&document.fonts.ready.then(()=>{build();wake()});
+// 숫자 세기: 화면에 들어올 때 0에서 올라갑니다(0은 그대로).
+if('IntersectionObserver' in window&&!calm.matches){const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;io.unobserve(e.target);const n=e.target.firstChild,full=n.data,to=parseFloat(full.replace(/,/g,'')),dec=(full.split('.')[1]||'').length;if(!to)return;const t0=performance.now();
+ const step=t=>{const k=Math.min(1,(t-t0)/1100),v=to*(1-(1-k)**4);n.data=k<1?v.toLocaleString('en-US',{minimumFractionDigits:dec,maximumFractionDigits:dec}):full;if(k<1)requestAnimationFrame(step)};requestAnimationFrame(step)}),{threshold:.6});$$('.kpi b,.row-num').forEach(e=>io.observe(e))}
+
+// 스크롤 연출: 스크롤 위치를 CSS 변수로만 넘깁니다. 화면 밖 요소는 건너뜁니다.
+const hero=$('.hero'),hc=$('.hero-copy'),hp=$('.hero-photo img'),films=$$('.film-bg').map(e=>({e,s:e.parentElement})),bands=$$('.band'),clamp=(v,a=0,b=1)=>Math.min(b,Math.max(a,v));
+const lit=$$('.exp li,.career li,.steps li'),lines=$$('.career');let sq=0,vh=innerHeight,hh=0;
+const sizeUp=()=>{vh=innerHeight;hh=hero.offsetHeight;hero.style.setProperty('--hero-top',Math.min(0,vh-hh)+'px')};
+const scene=()=>{sq=0;const y=scrollY;if(!calm.matches){
+ if(y<hh+50){const p=clamp(y/hh);hc.style.translate=`0 ${-p*70}px`;hc.style.opacity=1-p*1.1;hp.style.translate=`${p*14}px ${p*36}px`}
+ for(const {e,s} of films){const r=s.getBoundingClientRect();if(r.bottom<0||r.top>vh)continue;e.style.setProperty('--in',clamp(r.top/vh/.8).toFixed(3));e.style.setProperty('--dim',(.06+.66*clamp((-r.top-vh*.12)/(vh*.5))).toFixed(3))}
+ for(const b of bands){const r=b.getBoundingClientRect();if(r.bottom<0||r.top>vh)continue;b.style.setProperty('--in',b.closest('#awards')?0:clamp((r.top-vh*.25)/(vh*.6)).toFixed(3));b.style.setProperty('--y',clamp(1-(r.top+r.height)/(vh+r.height)).toFixed(3))}
+ for(const l of lines){const r=l.getBoundingClientRect();if(r.bottom<0||r.top>vh)continue;l.style.setProperty('--line',clamp((vh*.68-r.top)/r.height).toFixed(3))}}
+ for(const e of lit){const r=e.getBoundingClientRect();if(r.top<vh&&r.bottom>0)e.classList.toggle('lit',calm.matches||r.top<vh*.7)}};
+const ask=()=>{if(!sq)sq=requestAnimationFrame(scene)};addEventListener('scroll',ask,{passive:true});let sw=0;const re=()=>{if(innerWidth!==sw||Math.abs(innerHeight-vh)>140){sw=innerWidth;sizeUp()}ask()};addEventListener('resize',re);re();
+document.fonts&&document.fonts.ready.then(()=>{sizeUp();ask()});$('.bar a').onclick=e=>{e.preventDefault();scrollTo({top:0,behavior:calm.matches?'auto':'smooth'})};
+if(!calm.matches)$$('.track').forEach(t=>{const cs=[...t.children];let q=0;const f=()=>{q=0;const w=cs[0].offsetWidth+12;cs.forEach((c,i)=>{const d=clamp((c.offsetLeft-cs[0].offsetLeft-t.scrollLeft)/w,-1,1);c.style.setProperty('--t',d.toFixed(3));c.style.setProperty('--a',Math.abs(d).toFixed(3))})};t.addEventListener('scroll',()=>{if(!q)q=requestAnimationFrame(f)},{passive:true});f()});
+
+// 배경 영상: 세로 화면용으로 줄인 파일을 가까워질 때 받아 보이는 동안만 재생합니다. 서버가 부분 전송을 지원하지 않아 통째로 받은 뒤 재생합니다(사파리 대응).
+// 동작 줄이기·데이터 절약 설정이거나 자동 재생이 막히면 정지 화면이 그대로 보입니다.
+if(!calm.matches&&!(navigator.connection&&navigator.connection.saveData)){const vs=$$('video[data-src]').map(v=>({v,on:false,got:0}));
+ const sync=o=>{if(o.on&&o.got===2&&!document.hidden)o.v.play().then(()=>o.v.classList.add('on')).catch(()=>{});else o.v.pause()};
+ const near=new IntersectionObserver(es=>es.forEach(e=>{const o=vs.find(x=>x.v===e.target);if(!e.isIntersecting||o.got)return;o.got=1;fetch(o.v.dataset.src).then(r=>{if(!r.ok)throw 0;return r.blob()}).then(b=>{o.v.muted=true;o.v.src=URL.createObjectURL(b);o.got=2;sync(o)}).catch(()=>{o.got=0})}),{rootMargin:'120% 0px'});
+ const see=new IntersectionObserver(es=>es.forEach(e=>{const o=vs.find(x=>x.v===e.target);o.on=e.isIntersecting;sync(o)}));vs.forEach(o=>{near.observe(o.v);see.observe(o.v)});
+ document.addEventListener('visibilitychange',()=>vs.forEach(sync));addEventListener('touchend',()=>vs.forEach(o=>{if(o.on&&o.v.paused)sync(o)}),{passive:true})}
+
+// 점 격자(첫 화면·마무리): AX에서 물결이 퍼지며 점을 밀어내고, 보이지 않는 렌즈가 떠다닙니다. 손가락으로 누르면 물결, 끌면 점들이 밀려납니다.
+const field=(cv,host,{letters,origin,strength=1})=>{const cx=cv.getContext('2d'),G=12;let D=[],src=[],W=0,H=0,raf=0,seen=false,last=0,next=0,rip=[],tx=0,ty=0,tk=0,down=false,w0=0;
+ const build=()=>{const d=Math.min(2,devicePixelRatio||1);W=cv.clientWidth;H=cv.clientHeight;if(!W)return;cv.width=W*d;cv.height=H*d;cx.setTransform(d,0,0,d,0,0);let px=null;
+  if(letters){const o=document.createElement('canvas');o.width=W;o.height=H;const c=o.getContext('2d',{willReadFrequently:true}),my=H*.5;c.font=`800 ${Math.min(W*.72,300)}px 'Pretendard Variable',Pretendard,sans-serif`;c.textAlign='center';c.textBaseline='middle';c.fillText('AX',W*.46,my);px=c.getImageData(0,0,W,H).data}
+  D=[];for(let y=(H%G)/2;y<H;y+=G)for(let x=(W%G)/2;x<W;x+=G)D.push([x,y,px&&px[((y|0)*(W|0)+(x|0))*4+3]>90?1:0]);src=D.filter(p=>p[2]&&p[0]<W*.55)};
+ const wave=(x,y,g)=>{rip.push({x,y,g,t:performance.now()});if(rip.length>5)rip.shift()};
+ const draw=t=>{cx.clearRect(0,0,W,H);const s=t/1000,lx=W*(.42+.34*Math.sin(s*.55)),ly=H*(.5+.24*Math.sin(s*.83+1)),R=95+16*Math.sin(s*1.6);tk+=((down?1:0)-tk)*.1;const rs=rip.map(r=>{const a=(t-r.t)/1000;return{x:r.x,y:r.y,r:a*250,g:r.g*Math.max(0,1-a/2.4)}});
+  const base=new Path2D(),bk=[];/* 밝기 14단계로 묶어 한 번에 그려 휴대폰 부담을 줄임 */for(const [x,y,l] of D){let dx=0,dy=0,q=0;
+   if(!calm.matches){let ex=x-lx,ey=y-ly,m=Math.hypot(ex,ey);if(m<R&&m>.1){const k=(1-m/R)**1.4;dx+=ex/m*k*13;dy+=ey/m*k*13;q+=k*.42}
+    if(tk>.02){ex=x-tx;ey=y-ty;m=Math.hypot(ex,ey);if(m<120&&m>.1){const k=(1-m/120)**1.3*tk;dx+=ex/m*k*26;dy+=ey/m*k*26;q+=k}}
+    for(const r of rs){if(r.g<=0)continue;ex=x-r.x;ey=y-r.y;m=Math.hypot(ex,ey);const b=(m-r.r)/30;if(b>-2.4&&b<2.4&&m>.1){const k=Math.exp(-b*b)*r.g;dx+=ex/m*k*11;dy+=ey/m*k*11;q+=k*.85}}}
+   q=Math.min(1,q*strength);const X=x+dx,Y=y+dy;if(q<.03&&!l){base.moveTo(X+.75,Y);base.arc(X,Y,.75,0,7);continue}
+   const n=Math.round(q*13)*2+l,P=bk[n]||(bk[n]=new Path2D()),z=.75+l*.55+q*1.5;P.moveTo(X+z,Y);P.arc(X,Y,z,0,7)}
+  bk.forEach((P,n)=>{const l=n&1,q=(n>>1)/13;cx.fillStyle=`rgba(${230-166*q|0},${235-99*q|0},255,${Math.min(1,.07+l*.3+q*.72)})`;cx.fill(P)});
+  cx.fillStyle='rgba(255,255,255,.075)';cx.fill(base)};
+ const loop=t=>{raf=0;if(!seen||document.hidden)return;if(t-last>=15){last=t;if(t>next&&!calm.matches){const o=origin?origin():src.length?src[Math.random()*src.length|0]:[W/2,H/2];wave(o[0],o[1],next?1:1.5);next=t+1900+Math.random()*900}rip=rip.filter(r=>t-r.t<2400);draw(t)}if(!calm.matches)raf=requestAnimationFrame(loop)};
+ const wake=()=>{if(!raf&&seen)raf=requestAnimationFrame(loop)};const at=e=>{const r=cv.getBoundingClientRect();tx=e.clientX-r.left;ty=e.clientY-r.top};
+ host.addEventListener('pointerdown',e=>{at(e);down=true;wave(tx,ty,1.4)},{passive:true});host.addEventListener('pointermove',e=>{if(down)at(e)},{passive:true});['pointerup','pointercancel','pointerleave'].forEach(n=>host.addEventListener(n,()=>{down=false}));
+ const fit=()=>{if(cv.clientWidth===w0)return;w0=cv.clientWidth;build();if(calm.matches)draw(0);wake()};addEventListener('resize',fit);fit();document.fonts&&document.fonts.ready.then(()=>{build();if(calm.matches)draw(0);wake()});document.addEventListener('visibilitychange',wake);
+ return v=>{if(v!==seen){seen=v;wake()}}};
+const hv=field($('.hero-dots'),hero,{letters:true}),foot=$('.closing'),flow=$('.flow'),cv2=field($('.closing-dots'),foot,{strength:.8,origin:()=>[flow.offsetLeft+flow.offsetWidth-11,flow.offsetTop+4]});
+hv(true);addEventListener('scroll',()=>hv(scrollY<hh),{passive:true});new IntersectionObserver(e=>cv2(e[0].isIntersecting)).observe(foot);
