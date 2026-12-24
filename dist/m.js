@@ -1,4 +1,4 @@
-// 모바일 전용 화면 동작: 경력 자동 계산, 카드 넘기기 표시, 아래에서 올라오는 창, 첫 화면 점 격자.
+// 모바일 전용 화면 동작: 경력 자동 계산, 쌓이는 카드, 아래에서 올라오는 창, 첫 화면 점 격자.
 import {profileAt,seoulCalendar} from './profile-dates.js';
 const $=(s,p=document)=>p.querySelector(s),$$=(s,p=document)=>[...p.querySelectorAll(s)],calm=matchMedia('(prefers-reduced-motion: reduce)');
 document.documentElement.classList.add('js');
@@ -13,12 +13,8 @@ const onScroll=()=>{q=0;const y=scrollY,max=document.documentElement.scrollHeigh
 addEventListener('scroll',()=>{if(!q)q=requestAnimationFrame(onScroll)},{passive:true});onScroll();
 
 // 등장
-const rise=$$('.sec-head,.exp li,.deck,.rows li,.career li,.intern,.edu,.steps li,.tech,.all,.contact');
+const rise=$$('.sec-head,.exp li,.rows li,.career li,.intern,.edu,.steps li,.tech,.all,.contact');
 if('IntersectionObserver' in window&&!calm.matches){const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{rootMargin:'0px 0px -6% 0px'});rise.forEach(e=>{e.classList.add('rise');io.observe(e)})}
-
-// 카드 넘기기 위치 표시
-$$('[data-deck]').forEach(d=>{const t=$('.track',d),n=t.children.length,b=$('.pager b',d),l=$('.pager span',d);d.style.setProperty('--w',100/n+'%');
- const f=()=>{const r=t.scrollLeft/Math.max(1,t.scrollWidth-t.clientWidth);b.style.setProperty('--x',r*(n-1)*100+'%');l.textContent=`${Math.round(r*(n-1))+1} / ${n}`};t.addEventListener('scroll',f,{passive:true});f()});
 
 // 자세한 내용은 웹 화면(index.html)에서 읽어 옵니다: 문구를 두 번 관리하지 않기 위함입니다.
 let source;const web=()=>source||(source=fetch('index.html').then(r=>{if(!r.ok)throw 0;return r.text()}).then(t=>new DOMParser().parseFromString(t,'text/html')).catch(e=>{source=null;throw e}));
@@ -47,28 +43,28 @@ addEventListener('popstate',()=>{pushed=false;shut()});
 sheet.addEventListener('cancel',e=>{e.preventDefault();hide()});sheet.addEventListener('click',e=>{if(e.target===sheet)hide()});$('.close').onclick=hide;
 let y0=null,dy=0;['.grab','.sheet-head'].forEach(s=>{const g=$(s);g.addEventListener('pointerdown',e=>{if(e.target.closest('button'))return;y0=e.clientY;dy=0;g.setPointerCapture(e.pointerId)});g.addEventListener('pointermove',e=>{if(y0==null)return;dy=Math.max(0,e.clientY-y0);sheet.style.setProperty('--drag',dy+'px')});['pointerup','pointercancel'].forEach(t=>g.addEventListener(t,()=>{if(y0==null)return;y0=null;if(dy>90)hide();else sheet.style.removeProperty('--drag')}))});
 const load=async(btn,name,make)=>{const t=++token,ac=getComputedStyle(btn).getPropertyValue('--ac');show(name,el('p','s-msg','불러오는 중입니다.'),ac);try{const [n,node]=make((await web()).cloneNode(true));if(t===token&&sheet.open)show(n,node)}catch(e){if(t===token)sheetBody.replaceChildren(el('p','s-msg','내용을 불러오지 못했습니다. 잠시 후 다시 눌러 주세요.'))}};
-$$('[data-case]').forEach(b=>b.addEventListener('click',()=>load(b,tx($('.card-title,.row-text b',b)),d=>caseView(d,b.dataset.case))));
+$$('[data-case]').forEach(b=>b.addEventListener('click',()=>load(b,tx($('.row-text b',b)||$('.card-title',b.closest('.card')||b)),d=>caseView(d,b.dataset.case))));
 $$('[data-list]').forEach(b=>b.addEventListener('click',()=>load(b,b.textContent,d=>listView(d,b.dataset.list))));
 $('.menu-btn').onclick=()=>{const n=$('#menu').content.cloneNode(true);$$('a',n).forEach(a=>a.onclick=e=>{e.preventDefault();const to=document.getElementById(a.getAttribute('href').slice(1));after=()=>to.scrollIntoView({behavior:calm.matches?'auto':'smooth'});hide()});show('메뉴',n,'#4088ff')};
 addEventListener('load',()=>setTimeout(()=>web().catch(()=>{}),1500));
 
 // 숫자 세기: 화면에 들어올 때 0에서 올라갑니다(0은 그대로).
 if('IntersectionObserver' in window&&!calm.matches){const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;io.unobserve(e.target);const n=e.target.firstChild,full=n.data,to=parseFloat(full.replace(/,/g,'')),dec=(full.split('.')[1]||'').length;if(!to)return;const t0=performance.now();
- const step=t=>{const k=Math.min(1,(t-t0)/1100),v=to*(1-(1-k)**4);n.data=k<1?v.toLocaleString('en-US',{minimumFractionDigits:dec,maximumFractionDigits:dec}):full;if(k<1)requestAnimationFrame(step)};requestAnimationFrame(step)}),{threshold:.6});$$('.kpi b,.row-num').forEach(e=>io.observe(e))}
+ const step=t=>{const k=Math.min(1,(t-t0)/1100),v=to*(1-(1-k)**4);n.data=k<1?v.toLocaleString('en-US',{minimumFractionDigits:dec,maximumFractionDigits:dec}):full;if(k<1)requestAnimationFrame(step)};requestAnimationFrame(step)}),{threshold:.6});$$('.kpi>b,.row-num').forEach(e=>io.observe(e))}
 
 // 스크롤 연출: 스크롤 위치를 CSS 변수로만 넘깁니다. 화면 밖 요소는 건너뜁니다.
 const hero=$('.hero'),hc=$('.hero-copy'),hp=$('.hero-photo img'),films=$$('.film-bg').map(e=>({e,s:e.parentElement})),bands=$$('.band'),clamp=(v,a=0,b=1)=>Math.min(b,Math.max(a,v));
-const lit=$$('.exp li,.career li,.steps li'),lines=$$('.career');let sq=0,vh=innerHeight,hh=0;
-const sizeUp=()=>{vh=innerHeight;hh=hero.offsetHeight;hero.style.setProperty('--hero-top',Math.min(0,vh-hh)+'px')};
+const lit=$$('.exp li,.career li,.steps li'),lines=$$('.career'),stacks=$$('.stack').map(e=>({e,c:[...e.children]}));let sq=0,vh=innerHeight,hh=0;
+const sizeUp=()=>{vh=innerHeight;hh=hero.offsetHeight;hero.style.setProperty('--hero-top',Math.min(0,vh-hh)+'px');stacks.forEach(({c})=>c.forEach((x,i)=>{x.h=x.offsetHeight;x.style.setProperty('--top',Math.min(62+i*7,vh-x.h-14)+'px')}))};
 const scene=()=>{sq=0;const y=scrollY;if(!calm.matches){
  if(y<hh+50){const p=clamp(y/hh);hc.style.translate=`0 ${-p*70}px`;hc.style.opacity=1-p*1.1;hp.style.translate=`${p*14}px ${p*36}px`}
  for(const {e,s} of films){const r=s.getBoundingClientRect();if(r.bottom<0||r.top>vh)continue;e.style.setProperty('--in',clamp(r.top/vh/.8).toFixed(3));e.style.setProperty('--dim',(.06+.66*clamp((-r.top-vh*.12)/(vh*.5))).toFixed(3))}
  for(const b of bands){const r=b.getBoundingClientRect();if(r.bottom<0||r.top>vh)continue;b.style.setProperty('--in',b.closest('#awards')?0:clamp((r.top-vh*.25)/(vh*.6)).toFixed(3));b.style.setProperty('--y',clamp(1-(r.top+r.height)/(vh+r.height)).toFixed(3))}
+ for(const {e,c} of stacks){const r=e.getBoundingClientRect();if(r.bottom<0||r.top>vh)continue;const t=c.map(x=>x.getBoundingClientRect().top);c.forEach((x,i)=>{if(i<c.length-1)x.style.setProperty('--c',clamp(1-(t[i+1]-t[i])/(x.h*.8)).toFixed(3))})}
  for(const l of lines){const r=l.getBoundingClientRect();if(r.bottom<0||r.top>vh)continue;l.style.setProperty('--line',clamp((vh*.68-r.top)/r.height).toFixed(3))}}
  for(const e of lit){const r=e.getBoundingClientRect();if(r.top<vh&&r.bottom>0)e.classList.toggle('lit',calm.matches||r.top<vh*.7)}};
 const ask=()=>{if(!sq)sq=requestAnimationFrame(scene)};addEventListener('scroll',ask,{passive:true});let sw=0;const re=()=>{if(innerWidth!==sw||Math.abs(innerHeight-vh)>140){sw=innerWidth;sizeUp()}ask()};addEventListener('resize',re);re();
 document.fonts&&document.fonts.ready.then(()=>{sizeUp();ask()});$('.bar a').onclick=e=>{e.preventDefault();scrollTo({top:0,behavior:calm.matches?'auto':'smooth'})};
-if(!calm.matches)$$('.track').forEach(t=>{const cs=[...t.children];let q=0;const f=()=>{q=0;const w=cs[0].offsetWidth+12;cs.forEach((c,i)=>{const d=clamp((c.offsetLeft-cs[0].offsetLeft-t.scrollLeft)/w,-1,1);c.style.setProperty('--t',d.toFixed(3));c.style.setProperty('--a',Math.abs(d).toFixed(3))})};t.addEventListener('scroll',()=>{if(!q)q=requestAnimationFrame(f)},{passive:true});f()});
 
 // 배경 영상: 세로 화면용으로 줄인 파일을 가까워질 때 받아 보이는 동안만 재생합니다. 서버가 부분 전송을 지원하지 않아 통째로 받은 뒤 재생합니다(사파리 대응).
 // 동작 줄이기·데이터 절약 설정이거나 자동 재생이 막히면 정지 화면이 그대로 보입니다.
