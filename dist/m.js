@@ -13,7 +13,7 @@ const onScroll=()=>{q=0;const y=scrollY,max=document.documentElement.scrollHeigh
 addEventListener('scroll',()=>{if(!q)q=requestAnimationFrame(onScroll)},{passive:true});onScroll();
 
 // 등장
-const rise=$$('.sec-head,.exp li,.awards li,.intern,.edu,.steps li,.fl h3,.all,.contact');
+const rise=$$('.exp li,.awards li,.intern,.edu-main,.edu-why li,.edu-sub,.steps li,.fl h3,.all,.contact');
 if('IntersectionObserver' in window&&!calm.matches){const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{rootMargin:'0px 0px -6% 0px'});rise.forEach(e=>{e.classList.add('rise');io.observe(e)})}
 
 // 자세한 내용은 웹 화면(index.html)에서 읽어 옵니다: 문구를 두 번 관리하지 않기 위함입니다.
@@ -47,7 +47,7 @@ $$('[data-case]').forEach(b=>b.addEventListener('click',()=>load(b,tx($('.aw-t b
 $$('[data-list]').forEach(b=>b.addEventListener('click',()=>load(b,b.textContent,d=>listView(d,b.dataset.list))));
 // 전체 화면 메뉴: 닫기 버튼·뒤로 가기·항목 선택으로 닫힙니다.
 const nav=$('.nav-full'),links=$$('ol a',nav);let goTo=null;
-const navShut=()=>{if(!nav.open||nav.classList.contains('closing-now'))return;const end=()=>{nav.close();nav.classList.remove('closing-now');document.documentElement.style.overflow='';const t=goTo;goTo=null;t&&t.scrollIntoView({behavior:calm.matches?'auto':'smooth'})};if(calm.matches)end();else{nav.classList.add('closing-now');setTimeout(end,310)}};
+const navShut=()=>{if(!nav.open||nav.classList.contains('closing-now'))return;const end=()=>{nav.close();nav.classList.remove('closing-now');document.documentElement.style.overflow='';const t=goTo;goTo=null;t&&t.scrollIntoView({behavior:calm.matches?'auto':'smooth'})};if(calm.matches)setTimeout(end,80);else{nav.classList.add('closing-now');setTimeout(end,310)}};
 const navHide=()=>{if(pushed){pushed=false;history.back()}navShut()};
 $('.menu-btn').onclick=()=>{const half=innerHeight*.5,topOf=id=>document.getElementById(id).getBoundingClientRect().top;let now=-1;links.forEach((a,i)=>{const id=a.hash.slice(1);a.style.setProperty('--ac',getComputedStyle(document.getElementById(id)).getPropertyValue('--ac'));if(topOf(id)<half)now=i});if(topOf('closing')<half)now=-1;
  links.forEach((a,i)=>{a.classList.toggle('now',i===now);if(i===now)a.setAttribute('aria-current','true');else a.removeAttribute('aria-current')});
@@ -62,13 +62,13 @@ if(!calm.matches){const box=$('.flowing'),rows=$$('.fl-row').map((e,i)=>{const u
  size();addEventListener('resize',size);document.fonts&&document.fonts.ready.then(size);document.addEventListener('visibilitychange',go);new IntersectionObserver(e=>{on=e[0].isIntersecting;if(on)size();go()}).observe(box)}
 
 // 스크롤 연출: 스크롤 위치를 CSS 변수로만 넘깁니다. 화면 밖 요소는 건너뜁니다.
-const hero=$('.hero'),hc=$('.hero-copy'),hp=$('.hero-photo img'),films=$$('.film-bg').map(e=>({e,s:e.parentElement})),bands=$$('.band'),clamp=(v,a=0,b=1)=>Math.min(b,Math.max(a,v));
+const hero=$('.hero'),hc=$('.hero-copy'),hp=$('.hero-photo img'),wins=$$('.win').map(e=>({e,x:e.firstElementChild,all:e.classList.contains('win-all')})),clamp=(v,a=0,b=1)=>Math.min(b,Math.max(a,v));
 const lit=$$('.exp li,.career li,.steps li'),stacks=$$('.stack').map(e=>({e,c:[...e.children]}));let sq=0,vh=innerHeight,hh=0;
 const sizeUp=()=>{vh=innerHeight;hh=hero.offsetHeight;hero.style.setProperty('--hero-top',Math.min(0,vh-hh)+'px');stacks.forEach(({c})=>c.forEach((x,i)=>{x.h=x.offsetHeight;x.style.setProperty('--top',Math.min(62+i*7,vh-x.h-14)+'px')}))};
-const scene=()=>{sq=0;const y=scrollY;if(!calm.matches){
+const scene=()=>{sq=0;const y=scrollY;if(calm.matches)wins.forEach(w=>w.e.classList.add('on'));else{
  if(y<hh+50){const p=clamp(y/hh);hc.style.translate=`0 ${-p*70}px`;hc.style.opacity=1-p*1.1;hp.style.translate=`${p*14}px ${p*36}px`}
- for(const {e,s} of films){const r=s.getBoundingClientRect();if(r.bottom<0||r.top>vh)continue;e.style.setProperty('--in',clamp(r.top/vh/.8).toFixed(3));e.style.setProperty('--dim',(.36+.38*clamp(-r.top/(vh*.3))).toFixed(3))}
- for(const b of bands){const r=b.getBoundingClientRect();if(r.bottom<0||r.top>vh)continue;b.style.setProperty('--y',clamp(1-(r.top+r.height)/(vh+r.height)).toFixed(3))}
+ // 창문: 화면 아래에서 들어와 위로 나갈 때까지를 0~1로 넘깁니다. 어두운 영역은 카드가 올라오면 제목이 물러납니다.
+ for(const {e,x,all} of wins){const r=e.getBoundingClientRect(),on=r.bottom>-60&&r.top<vh+60;e.classList.toggle('on',on);if(!on)continue;const h=all?vh*.8:r.height;x.style.setProperty('--t',clamp((vh-r.top)/(vh+h)).toFixed(4));if(all){const p=clamp((-r.top/vh-.1)/.26);x.style.setProperty('--o',(1-p).toFixed(3));x.style.setProperty('--dim',(.46+.3*p).toFixed(3))}}
  for(const {e,c} of stacks){const r=e.getBoundingClientRect();if(r.bottom<0||r.top>vh)continue;const t=c.map(x=>x.getBoundingClientRect().top);c.forEach((x,i)=>{if(i<c.length-1)x.style.setProperty('--c',clamp(1-(t[i+1]-t[i])/(x.h*.8)).toFixed(3))})}}
  for(const e of lit){const r=e.getBoundingClientRect();if(r.top<vh&&r.bottom>0)e.classList.toggle('lit',calm.matches||r.top<vh*(e.parentElement.className==='career'?.9:.7))}};
 const ask=()=>{if(!sq)sq=requestAnimationFrame(scene)};addEventListener('scroll',ask,{passive:true});let sw=0;const re=()=>{if(innerWidth!==sw||Math.abs(innerHeight-vh)>140){sw=innerWidth;sizeUp()}ask()};addEventListener('resize',re);re();
@@ -76,10 +76,10 @@ document.fonts&&document.fonts.ready.then(()=>{sizeUp();ask()});$('.bar a').oncl
 
 // 배경 영상: 세로 화면용으로 줄인 파일을 가까워질 때 받아 보이는 동안만 재생합니다. 서버가 부분 전송을 지원하지 않아 통째로 받은 뒤 재생합니다(사파리 대응).
 // 동작 줄이기·데이터 절약 설정이거나 자동 재생이 막히면 정지 화면이 그대로 보입니다.
-if(!calm.matches&&!(navigator.connection&&navigator.connection.saveData)){const vs=$$('video[data-src]').map(v=>({v,on:false,got:0}));
+if(!calm.matches&&!(navigator.connection&&navigator.connection.saveData)){const vs=$$('video[data-src]').map(v=>({v,w:v.closest('.win'),on:false,got:0}));
  const sync=o=>{if(o.on&&o.got===2&&!document.hidden)o.v.play().then(()=>o.v.classList.add('on')).catch(()=>{});else o.v.pause()};
- const near=new IntersectionObserver(es=>es.forEach(e=>{const o=vs.find(x=>x.v===e.target);if(!e.isIntersecting||o.got)return;o.got=1;fetch(o.v.dataset.src).then(r=>{if(!r.ok)throw 0;return r.blob()}).then(b=>{o.v.muted=true;o.v.src=URL.createObjectURL(b);o.got=2;sync(o)}).catch(()=>{o.got=0})}),{rootMargin:'120% 0px'});
- const see=new IntersectionObserver(es=>es.forEach(e=>{const o=vs.find(x=>x.v===e.target);o.on=e.isIntersecting;sync(o)}));vs.forEach(o=>{near.observe(o.v);see.observe(o.v)});
+ const near=new IntersectionObserver(es=>es.forEach(e=>{const o=vs.find(x=>x.w===e.target);if(!e.isIntersecting||o.got)return;o.got=1;fetch(o.v.dataset.src).then(r=>{if(!r.ok)throw 0;return r.blob()}).then(b=>{o.v.muted=true;o.v.src=URL.createObjectURL(b);o.got=2;sync(o)}).catch(()=>{o.got=0})}),{rootMargin:'120% 0px'});
+ const see=new IntersectionObserver(es=>es.forEach(e=>{const o=vs.find(x=>x.w===e.target);o.on=e.isIntersecting;sync(o)}));vs.forEach(o=>{near.observe(o.w);see.observe(o.w)});
  document.addEventListener('visibilitychange',()=>vs.forEach(sync));addEventListener('touchend',()=>vs.forEach(o=>{if(o.on&&o.v.paused)sync(o)}),{passive:true})}
 
 // 점 격자(첫 화면·마무리): AX에서 물결이 퍼지며 점을 밀어내고, 보이지 않는 렌즈가 떠다닙니다. 손가락으로 누르면 물결, 끌면 점들이 밀려납니다.
