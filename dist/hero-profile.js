@@ -1,6 +1,6 @@
 import {profileAt} from './profile-dates.js';
 let lastDay='';
-function refreshProfile(){const p=profileAt(),key=`${p.calendar.year}-${p.calendar.month}-${p.calendar.day}`;if(key===lastDay)return;lastDay=key;const careers=document.querySelectorAll('[data-live-career]'),age=document.querySelector('[data-live-age]');careers.forEach(career=>career.textContent=p.careerText);if(age)age.textContent=p.ageText.replace(/[()]/g,'')}
+function refreshProfile(){const p=profileAt(),key=`${p.calendar.year}-${p.calendar.month}-${p.calendar.day}`;if(key===lastDay)return;lastDay=key;const careers=document.querySelectorAll('[data-live-career]');careers.forEach(career=>career.textContent=p.careerText)}
 refreshProfile();addEventListener('pageshow',refreshProfile);document.addEventListener('visibilitychange',()=>{if(!document.hidden)refreshProfile()});setInterval(()=>{if(!document.hidden)refreshProfile()},60000);
 const host=document.querySelector('.hero-profile'),canvas=document.querySelector('.profile-neural-field');
 if(host&&canvas){
