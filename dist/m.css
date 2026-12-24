@@ -51,10 +51,10 @@ section:not(.hero){padding:72px var(--gut) 76px}
 .c-do li{position:relative;padding:0 0 7px 13px;font-size:14px;line-height:1.55;color:#d9dbe0}.c-do li:before{content:'';position:absolute;left:0;top:9px;width:4px;height:4px;border-radius:50%;background:var(--ac)}
 .c-res{margin-top:9px;padding:12px 14px;border-radius:10px;background:rgba(255,255,255,.06);font-size:14px;line-height:1.5}.c-res b{display:block;font-size:12px;font-weight:500;color:#a9acb3}.c-res span{display:block;font-weight:600}
 .more{display:flex;align-items:center;gap:7px;min-height:44px;margin-top:4px;font-size:13px;font-weight:600;color:var(--ac)}.more:after{content:'';width:9px;height:9px;background:linear-gradient(currentColor,currentColor) center/100% 1.5px no-repeat,linear-gradient(currentColor,currentColor) center/1.5px 100% no-repeat}
-/* 경력·학력: 막대 길이 = 근무 기간. 화면에 들어올 때 왼쪽에서 오른쪽으로 채워집니다. */
+/* 경력·학력: 모든 경력에 같은 효과(구분선이 끝까지 그어지고 내용이 떠오름). 기간 길이를 비교해 보이는 표현은 쓰지 않습니다. */
 .career li{position:relative;padding:16px 0 18px}.career li:before,.career li:after{content:'';position:absolute;left:0;top:0;height:1px;width:100%;background:var(--line)}
-.career li:after{height:3px;top:-1px;width:calc(var(--d,0)*100%);background:#111;transform-origin:0 0}.career li:first-child:after{background:var(--ac)}
-.c-top{display:flex;align-items:baseline;justify-content:space-between;gap:12px}.c-top h3{font-size:18px;font-weight:700;letter-spacing:-.035em}.c-top span{font-size:14px;font-weight:600;white-space:nowrap}
+.career li:after{background:#111;transform-origin:0 0}
+.c-top{display:flex;align-items:baseline;justify-content:space-between;gap:12px}.c-top h3{font-size:18px;font-weight:700;letter-spacing:-.035em}.c-top span{font-size:13px;color:var(--mut);white-space:nowrap}
 .career p{font-size:14px;color:#333}.career small{display:flex;flex-wrap:wrap;gap:0 10px;margin-top:2px;color:var(--mut);font-size:13px}
 .intern{margin:10px 0 0;padding:14px 16px;border-radius:10px;background:#eee;font-size:13px;color:#555}.intern b,.edu-sub b{display:block;color:#111;font-weight:600}
 .edu{margin-top:48px}.edu-main h4{font-size:24px;line-height:1.3;font-weight:700;letter-spacing:-.045em}.edu-main h4 small{margin-left:8px;font-size:14px;font-weight:500;letter-spacing:0;color:var(--mut)}
@@ -109,7 +109,7 @@ video{opacity:0;transition:opacity .6s}video.on{opacity:1}
 /* 스크롤에 따라 그려지는 선과 켜지는 항목 */
 .steps b{transition:background-color .35s,color .35s}.js .steps li:not(.lit) b{background:#e3e3e3;color:#777}.steps li:not(:last-child):after{content:'';position:absolute;left:12.5px;top:28px;bottom:0;width:2px;background:#111;transform:scaleY(0);transform-origin:0 0;transition:transform .5s}.steps li.lit:has(+.lit):after{transform:none}
 .exp li{transition:border-color .4s}.exp li>*{transition:opacity .35s,translate .45s cubic-bezier(.16,1,.3,1)}
-@media(prefers-reduced-motion:no-preference){.js .career li:after{transform:scaleX(0);transition:transform 1s .1s cubic-bezier(.16,1,.3,1)}.js .career li.lit:after{transform:none}.js .career li>*{transition:opacity .5s,translate .6s cubic-bezier(.16,1,.3,1)}.js .career li:not(.lit)>*{opacity:.15;translate:18px 0}.js .exp li:not(.lit)>*{opacity:.32}.js .exp li.lit>div{translate:6px 0}
+@media(prefers-reduced-motion:no-preference){.js .career li:after{transform:scaleX(0);transition:transform 1s .1s cubic-bezier(.16,1,.3,1)}.js .career li.lit:after{transform:none}.js .career li>*{transition:opacity .5s,translate .6s cubic-bezier(.16,1,.3,1)}.js .career li:not(.lit)>*{opacity:0;translate:0 14px}.js .exp li:not(.lit)>*{opacity:.32}.js .exp li.lit>div{translate:6px 0}
 .hero .ln b{animation:line .9s cubic-bezier(.16,1,.3,1) both}.hero .ln:nth-child(2) b{animation-delay:.12s}.hero .ln:nth-child(3) b{animation-delay:.22s}.hero .ln:nth-child(4) b{animation-delay:.32s}
 .hero-photo img{animation:photo 1.5s .25s cubic-bezier(.3,0,.2,1) both}.hero-copy p,.hero-facts div{animation:soft .8s .75s both}.hero-facts div:nth-child(2){animation-delay:.85s}.hero-facts div:nth-child(3){animation-delay:.95s}.hero-facts div:nth-child(4){animation-delay:1.05s}
 .js .rise h2,.js .band h2{clip-path:inset(0 100% 0 0);transition:clip-path .9s .1s cubic-bezier(.16,1,.3,1)}.js .rise.in h2,.js .band .rise.in h2{clip-path:inset(0 -10% 0 0)}

@@ -6,9 +6,6 @@ const career=profileAt().careerText;$$('[data-live-career]').forEach(e=>e.textCo
 const span=m=>[m>=12?`${Math.floor(m/12)}년`:'',m%12?`${m%12}개월`:''].filter(Boolean).join(' ');
 const live=p=>$$('[data-live-since]',p).forEach(e=>{const [y,m]=e.dataset.liveSince.split('.').map(Number),c=seoulCalendar();e.textContent=span((c.year-y)*12+c.month-m+1)});live(document);
 
-// 경력 막대 길이: 가장 긴 근무 기간을 1로 놓고 계산합니다.
-{const m=$$('.career li').map(l=>{const t=$('.c-top span',l).textContent;return (+(t.match(/(\d+)년/)||[])[1]||0)*12+(+(t.match(/(\d+)개월/)||[])[1]||0)}),x=Math.max(...m);$$('.career li').forEach((l,i)=>l.style.setProperty('--d',(m[i]/x).toFixed(3)))}
-
 // 위쪽 막대: 배경과 진행 표시(지금 영역 색)
 const bar=$('.bar'),areas=$$('section,footer');let q=0;
 const onScroll=()=>{q=0;const y=scrollY,max=document.documentElement.scrollHeight-innerHeight;bar.classList.toggle('on',y>24);bar.style.setProperty('--p',max>0?Math.min(1,y/max):0);
@@ -73,7 +70,7 @@ const scene=()=>{sq=0;const y=scrollY;if(!calm.matches){
  for(const {e,s} of films){const r=s.getBoundingClientRect();if(r.bottom<0||r.top>vh)continue;e.style.setProperty('--in',clamp(r.top/vh/.8).toFixed(3));e.style.setProperty('--dim',(.36+.38*clamp(-r.top/(vh*.3))).toFixed(3))}
  for(const b of bands){const r=b.getBoundingClientRect();if(r.bottom<0||r.top>vh)continue;b.style.setProperty('--y',clamp(1-(r.top+r.height)/(vh+r.height)).toFixed(3))}
  for(const {e,c} of stacks){const r=e.getBoundingClientRect();if(r.bottom<0||r.top>vh)continue;const t=c.map(x=>x.getBoundingClientRect().top);c.forEach((x,i)=>{if(i<c.length-1)x.style.setProperty('--c',clamp(1-(t[i+1]-t[i])/(x.h*.8)).toFixed(3))})}}
- for(const e of lit){const r=e.getBoundingClientRect();if(r.top<vh&&r.bottom>0)e.classList.toggle('lit',calm.matches||r.top<vh*.7)}};
+ for(const e of lit){const r=e.getBoundingClientRect();if(r.top<vh&&r.bottom>0)e.classList.toggle('lit',calm.matches||r.top<vh*(e.parentElement.className==='career'?.9:.7))}};
 const ask=()=>{if(!sq)sq=requestAnimationFrame(scene)};addEventListener('scroll',ask,{passive:true});let sw=0;const re=()=>{if(innerWidth!==sw||Math.abs(innerHeight-vh)>140){sw=innerWidth;sizeUp()}ask()};addEventListener('resize',re);re();
 document.fonts&&document.fonts.ready.then(()=>{sizeUp();ask()});$('.bar a').onclick=e=>{e.preventDefault();scrollTo({top:0,behavior:calm.matches?'auto':'smooth'})};
 
