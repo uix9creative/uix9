@@ -45,7 +45,14 @@ let y0=null,dy=0;['.grab','.sheet-head'].forEach(s=>{const g=$(s);g.addEventList
 const load=async(btn,name,make)=>{const t=++token,ac=getComputedStyle(btn).getPropertyValue('--ac');show(name,el('p','s-msg','불러오는 중입니다.'),ac);try{const [n,node]=make((await web()).cloneNode(true));if(t===token&&sheet.open)show(n,node)}catch(e){if(t===token)sheetBody.replaceChildren(el('p','s-msg','내용을 불러오지 못했습니다. 잠시 후 다시 눌러 주세요.'))}};
 $$('[data-case]').forEach(b=>b.addEventListener('click',()=>load(b,tx($('.row-text b',b)||$('.card-title',b.closest('.card')||b)),d=>caseView(d,b.dataset.case))));
 $$('[data-list]').forEach(b=>b.addEventListener('click',()=>load(b,b.textContent,d=>listView(d,b.dataset.list))));
-$('.menu-btn').onclick=()=>{const n=$('#menu').content.cloneNode(true);$$('a',n).forEach(a=>a.onclick=e=>{e.preventDefault();const to=document.getElementById(a.getAttribute('href').slice(1));after=()=>to.scrollIntoView({behavior:calm.matches?'auto':'smooth'});hide()});show('메뉴',n,'#4088ff')};
+// 전체 화면 메뉴: 닫기 버튼·뒤로 가기·항목 선택으로 닫힙니다.
+const nav=$('.nav-full'),links=$$('ol a',nav);let goTo=null;
+const navShut=()=>{if(!nav.open||nav.classList.contains('closing-now'))return;const end=()=>{nav.close();nav.classList.remove('closing-now');document.documentElement.style.overflow='';const t=goTo;goTo=null;t&&t.scrollIntoView({behavior:calm.matches?'auto':'smooth'})};if(calm.matches)end();else{nav.classList.add('closing-now');setTimeout(end,310)}};
+const navHide=()=>{if(pushed){pushed=false;history.back()}navShut()};
+$('.menu-btn').onclick=()=>{const half=innerHeight*.5,topOf=id=>document.getElementById(id).getBoundingClientRect().top;let now=-1;links.forEach((a,i)=>{const id=a.hash.slice(1);a.style.setProperty('--ac',getComputedStyle(document.getElementById(id)).getPropertyValue('--ac'));if(topOf(id)<half)now=i});if(topOf('closing')<half)now=-1;
+ links.forEach((a,i)=>{a.classList.toggle('now',i===now);if(i===now)a.setAttribute('aria-current','true');else a.removeAttribute('aria-current')});
+ nav.showModal();document.documentElement.style.overflow='hidden';try{history.pushState({sheet:1},'');pushed=true}catch(e){pushed=false}};
+links.forEach(a=>a.onclick=e=>{e.preventDefault();goTo=document.getElementById(a.hash.slice(1));navHide()});$('.nf-close').onclick=navHide;nav.addEventListener('cancel',e=>{e.preventDefault();navHide()});addEventListener('popstate',navShut);
 addEventListener('load',()=>setTimeout(()=>web().catch(()=>{}),1500));
 
 // 숫자 세기: 화면에 들어올 때 0에서 올라갑니다(0은 그대로).
