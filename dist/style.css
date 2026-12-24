@@ -595,7 +595,7 @@ main .hero-revised p.cover-role.role-definitions{translate:4px 0;font-size:calc(
 
 /* 보유 기술 아이콘: 연한 색 타일(둥근 사각) + 선 아이콘, 묶음마다 강조색 순환(빨강·주황·초록·파랑·보라) */
 
-.tools-section .skill-icon{--c:#ff2d20;width:52px;height:52px;border-radius:15px;display:grid;place-items:center;color:var(--c);background:linear-gradient(145deg,color-mix(in srgb,var(--c) 16%,#fff),color-mix(in srgb,var(--c) 6%,#fff));box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--c) 18%,transparent),0 6px 16px -8px color-mix(in srgb,var(--c) 45%,transparent);margin-top:-2px}
+.tools-section .skill-icon{--c:var(--section-accent);width:52px;height:52px;border-radius:15px;display:grid;place-items:center;color:var(--c);background:linear-gradient(145deg,color-mix(in srgb,var(--c) 16%,#fff),color-mix(in srgb,var(--c) 6%,#fff));box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--c) 18%,transparent),0 6px 16px -8px color-mix(in srgb,var(--c) 45%,transparent);margin-top:-2px}
 .tools-section .skill-icon svg{width:26px;height:26px}
 .tools-section .skill-icon-ux{--c:#ff7a1a}
 .tools-section .skill-icon-ax{--c:#00b84c}
@@ -743,7 +743,7 @@ main .hero-revised p.cover-role.role-definitions{translate:4px 0;font-size:calc(
 #method .method-step:last-child.is-run:after{animation-name:msRunLast}
 @keyframes msRun{from{width:0}to{width:calc(100% + 28px)}}
 @keyframes msRunLast{from{width:0}to{width:100%}}
-#method .method-step.is-active .ms-dot{background:#111;box-shadow:0 0 0 4px #f7f7f7,0 0 0 6px #ffde00}
+#method .method-step.is-active .ms-dot{background:#111;box-shadow:0 0 0 4px #f7f7f7,0 0 0 6px var(--section-accent)}
 #method .method-panel{margin-top:44px;display:grid;grid-template-columns:minmax(0,340px) minmax(0,1fr);gap:40px;padding:32px 36px;background:#fff;border:1px solid #ececec;border-radius:16px;min-height:170px}
 #method .mpn-head{display:flex;flex-direction:column;gap:6px;transition:opacity .18s ease,transform .18s ease}
 #method .mpn-step{font-size:12px;letter-spacing:.12em;color:#999}
@@ -751,7 +751,7 @@ main .hero-revised p.cover-role.role-definitions{translate:4px 0;font-size:calc(
 #method .mpn-case{margin-top:6px;font-size:13.5px;color:#8a7300}
 #method .mpn-points{list-style:none;margin:0;padding:0;display:grid;gap:10px;align-content:center;transition:opacity .18s ease,transform .18s ease}
 #method .mpn-points li{position:relative;padding-left:18px;font-size:16px;line-height:1.6;color:#333}
-#method .mpn-points li:before{content:'';position:absolute;left:0;top:.72em;width:7px;height:7px;border-radius:50%;background:#ffde00;box-shadow:0 0 0 1px #e0bf00}
+#method .mpn-points li:before{content:'';position:absolute;left:0;top:.72em;width:7px;height:7px;border-radius:50%;background:var(--section-accent);box-shadow:0 0 0 1px color-mix(in srgb,var(--section-accent) 82%,#000)}
 #method .method-panel.is-swap .mpn-head,#method .method-panel.is-swap .mpn-points{opacity:0;transform:translateY(8px)}
 @media(prefers-reduced-motion:reduce){#method.is-cycle .method-step:not(.is-active)>*{opacity:.6}}
 @media(max-width:760px){#method .method-panel{grid-template-columns:1fr;gap:16px;padding:22px}#method.is-cycle .method-step:not(.is-active)>*{opacity:1}}
@@ -759,8 +759,8 @@ main .hero-revised p.cover-role.role-definitions{translate:4px 0;font-size:calc(
 /* AX 과정 v5: 모든 단계 선명하게, 시간 순서로 지금 단계만 노란 강조(점·연결선 채움·제목 형광펜), 클릭 없음 */
 #method.is-cycle .method-step:not(.is-active)>*{opacity:1!important}
 #method .method-step{cursor:default}
-#method .method-step:after{background:#ffde00;height:3px;margin-top:-1px}
-#method .method-step.is-active .ms-dot{background:#ffde00;box-shadow:0 0 0 4px #f7f7f7,0 0 0 5px #e0bf00}
+#method .method-step:after{background:var(--section-accent);height:3px;margin-top:-1px}
+#method .method-step.is-active .ms-dot{background:var(--section-accent);box-shadow:0 0 0 4px #f7f7f7,0 0 0 5px color-mix(in srgb,var(--section-accent) 82%,#000)}
 #method .method-step h3{display:inline;background:linear-gradient(transparent 58%,transparent 58%);transition:background-size .5s ease;background-repeat:no-repeat;background-size:0% 100%}
 #method .method-step h3{background-image:linear-gradient(transparent 58%,rgba(255,222,0,.55) 58%,rgba(255,222,0,.55) 92%,transparent 92%)}
 #method .method-step.is-active h3{background-size:100% 100%}
@@ -813,7 +813,7 @@ main .hero-revised p.cover-role.role-definitions{translate:4px 0;font-size:calc(
 
 /* 지금 단계: 산출물 위 구분선도 노란색 */
 #method .method-step dl{transition:border-color .45s ease}
-#method .method-step.is-active dl{border-top-color:#ffde00}
+#method .method-step.is-active dl{border-top-color:var(--section-accent)}
 
 /* 지금 단계 산출물 위 구분선: 노란색 대신 진한 회색 */
 #method .method-step.is-active dl{border-top-color:#9a9a9a}
@@ -845,7 +845,7 @@ main .hero-revised p.cover-role.role-definitions{translate:4px 0;font-size:calc(
 #method .methodology-heading{display:block}
 #method .methodology-heading>p{margin:20px 0 0;white-space:normal}
 #method .methodology-heading h2{display:inline-flex;align-items:baseline}
-#method .methodology-heading h2:after{content:'';display:inline-block;width:13px;height:13px;border-radius:50%;background:#ffde00;margin-left:10px;align-self:flex-end;margin-bottom:.28em;flex-shrink:0}
+#method .methodology-heading h2:after{content:'';display:inline-block;width:13px;height:13px;border-radius:50%;background:var(--section-accent);margin-left:10px;align-self:flex-end;margin-bottom:.28em;flex-shrink:0}
 @media(max-width:760px){#method .methodology-heading h2:after{margin-left:7px}#method .methodology-heading>p{margin-top:16px}}
 /* 설명→구분선, 구분선→산출물 간격을 10px씩 줄임 */
 #method .method-step dl{margin-top:26px;padding-top:28px}
@@ -1087,7 +1087,7 @@ section#awards.immersive-panel.is-open,section#project-records.immersive-panel.i
 /* AX 프로세스 진행 표시 강화(B안): 지금 단계 칸을 흰 카드로 띄우고(레이아웃 변화 없이 그림자 확장으로 표시), 나머지 단계 내용은 흐리게, 진행선 4px */
 #method .method-step{border-radius:4px;transition:background-color .35s ease,box-shadow .35s ease}
 #method .method-step.is-active{background:#fff;box-shadow:0 0 0 18px #fff,0 0 0 19px #e6e6e6,0 18px 40px 18px rgba(0,0,0,.05)}
-#method .method-step.is-active .ms-dot{box-shadow:0 0 0 4px #fff,0 0 0 6px #ffde00}
+#method .method-step.is-active .ms-dot{box-shadow:0 0 0 4px #fff,0 0 0 6px var(--section-accent)}
 #method .method-step>h3,#method .method-step>.ms-desc,#method .method-step>dl{transition:opacity .35s ease}
 #method.is-cycle .method-step:not(.is-active)>h3,#method.is-cycle .method-step:not(.is-active)>.ms-desc,#method.is-cycle .method-step:not(.is-active)>dl{opacity:.45}
 #method .method-step:after{height:4px;margin-top:-1.5px}
@@ -1102,7 +1102,7 @@ section#method.is-cycle .method-step:not(.is-active)>h3,section#method.is-cycle 
 /* 흰 카드 강조 제거(과함): 지금 단계는 그대로 두고 나머지 단계만 흐리게. 진행선은 다시 다음 단계 시작점까지 */
 #method .method-step.is-active{background:transparent;box-shadow:none}
 #method .method-step.is-active .ms-head{background:#f7f7f7}
-#method .method-step.is-active .ms-dot{box-shadow:0 0 0 4px #f7f7f7,0 0 0 6px #ffde00}
+#method .method-step.is-active .ms-dot{box-shadow:0 0 0 4px #f7f7f7,0 0 0 6px var(--section-accent)}
 @keyframes msRun{from{width:0}to{width:calc(100% + 28px - var(--ms-head,0px))}}
 /* 진행선은 지금 단계 칸의 오른쪽 끝에서 멈춤 */
 @keyframes msRun{from{width:0}to{width:calc(100% - var(--ms-head,0px))}}
@@ -1328,8 +1328,8 @@ section#career.sec-clamp:after{height:260px}
 section.sec-snap,section.sec-snap *{transition:none!important;animation:none!important}
 
 /* ===== 디자인 스타일 가이드 v1 적용 (docs/DESIGN_GUIDE.md) ===== */
-/* 1) 영역 색: 메인은 메인 파랑(#4088ff), 이후 영역은 8색(빨·주·노·초·파·남·보·분홍)을 메뉴 순서대로 반복 */
-:root{--c-main:#4088ff;--c-1:#ff2d20;--c-2:#ff7a1a;--c-3:#ffde00;--c-4:#00c853;--c-5:#0057ff;--c-6:#6f6bff;--c-7:#8a2be2;--c-8:#ff3d94}
+/* 1) 영역 색: 메인은 메인 파랑(#4088ff), 이후 영역은 7색(빨·주·노·초·파·남·보)을 메뉴 순서대로 반복 */
+:root{--c-main:#4088ff;--c-1:#ff2d20;--c-2:#ff7a1a;--c-3:#ffde00;--c-4:#00c853;--c-5:#0057ff;--c-6:#6f6bff;--c-7:#8a2be2}
 #expertise{--section-accent:var(--c-1)!important}
 #education{--section-accent:var(--c-2)!important}
 #career{--section-accent:var(--c-3)!important}
@@ -1337,10 +1337,10 @@ section.sec-snap,section.sec-snap *{transition:none!important;animation:none!imp
 #project-records{--section-accent:var(--c-5)!important}
 #certifications-2{--section-accent:var(--c-6)!important}
 #awards{--section-accent:var(--c-7)!important}
-#certifications-3{--section-accent:var(--c-8)!important}
-#tech-stack{--section-accent:var(--c-1)!important}
-#overseas{--section-accent:var(--c-2)!important}
-#method{--section-accent:var(--c-3)!important}
+#certifications-3{--section-accent:var(--c-1)!important}
+#tech-stack{--section-accent:var(--c-2)!important}
+#overseas{--section-accent:var(--c-3)!important}
+#method{--section-accent:var(--c-4)!important}
 :is(#expertise,#education,#career,#certifications,#project-records,#certifications-2,#awards,#certifications-3,#tech-stack,#overseas,#method,#ax-award) .resume-title .kicker:before,
 :is(#expertise,#education,#career,#certifications,#project-records,#certifications-2,#awards,#certifications-3,#tech-stack,#overseas,#method,#ax-award) :is(.resume-title,.methodology-heading) .kicker:before,
 :is(#expertise,#education,#career,#certifications,#project-records,#certifications-2,#awards,#certifications-3,#tech-stack,#overseas,#method,#ax-award) :is(.resume-title,.methodology-heading) h2:after{background:var(--section-accent)!important}

@@ -8,9 +8,9 @@ ul,ol{list-style:none}button{font:inherit;letter-spacing:inherit;color:inherit;b
 em,i{font-style:normal}img{display:block}small{font-size:12px}
 :focus-visible{outline:2px solid var(--ac,#4088ff);outline-offset:3px}
 .dark{--mut:#9a9da5;--line:rgba(255,255,255,.14);background:#131417;color:#f3f3f3}.light{background:var(--bg)}
-/* 영역 색: 빨주노초파남보 + 분홍. 값은 style.css의 --c-1~8과 같아야 하며(check_static.py가 확인), 화면 순서대로 씁니다. */
-:root{--c-main:#4088ff;--c-1:#ff2d20;--c-2:#ff7a1a;--c-3:#ffde00;--c-4:#00c853;--c-5:#0057ff;--c-6:#6f6bff;--c-7:#8a2be2;--c-8:#ff3d94}
-#top,#closing{--ac:var(--c-main)}#expertise{--ac:var(--c-1)}#certifications-2{--ac:var(--c-2)}#career{--ac:var(--c-3)}#certifications{--ac:var(--c-4)}#awards{--ac:var(--c-5)}#overseas{--ac:var(--c-6)}#method{--ac:var(--c-7)}#tech-stack{--ac:var(--c-8)}
+/* 영역 색: 빨주노초파남보를 화면 순서대로 반복. 값은 style.css의 --c-1~7과 같아야 합니다(check_static.py가 확인). 어두운 영역의 파랑·보라는 글자가 읽히도록 밝힙니다. */
+:root{--c-main:#4088ff;--c-1:#ff2d20;--c-2:#ff7a1a;--c-3:#ffde00;--c-4:#00c853;--c-5:#0057ff;--c-6:#6f6bff;--c-7:#8a2be2}
+#top,#closing{--ac:var(--c-main)}#expertise{--ac:var(--c-1)}#certifications-2{--ac:var(--c-2)}#career{--ac:var(--c-3)}#education{--ac:var(--c-4)}#certifications{--ac:color-mix(in srgb,var(--c-5) 72%,#fff)}#awards{--ac:var(--c-6)}#overseas{--ac:color-mix(in srgb,var(--c-7) 62%,#fff)}#method{--ac:var(--c-1)}#tech-stack{--ac:var(--c-2)}
 /* 위쪽 막대 */
 .bar{position:fixed;inset:0 0 auto;z-index:20;height:var(--bar);padding:var(--safe-t) 12px 0 var(--gut);display:flex;align-items:center;justify-content:space-between;color:#fff;transition:background-color .25s}
 .bar.on{background:rgba(19,20,23,.9);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
@@ -68,7 +68,7 @@ section:not(.hero){padding:72px var(--gut) 76px}
 .closing{padding:96px var(--gut) calc(40px + var(--safe-b));text-align:center;background:#111}
 .closing h2{font-size:22px;font-weight:600;letter-spacing:.02em}.closing .roles{margin-top:8px;color:#c9c9c9}
 .flow{position:relative;display:flex;justify-content:space-between;width:190px;margin:40px auto 44px;font-size:12px;color:#a9acb3}.flow:before{content:'';position:absolute;left:10px;right:10px;top:3px;height:1px;background:linear-gradient(90deg,#fff,#4088ff)}.flow li{padding-top:16px;position:relative;width:22px}.flow li:before{content:'';position:absolute;top:0;left:50%;margin-left:-3.5px;width:7px;height:7px;border-radius:50%;background:#fff}.flow li:nth-child(2):before{background:#a3c5ff}.flow li:last-child{color:#fff;font-weight:700}.flow li:last-child:before{background:#4088ff}
-.contact,.nf-contact{display:flex;justify-content:center;gap:20px}:is(.contact,.nf-contact) a{display:grid;place-content:center;width:52px;height:52px}:is(.contact,.nf-contact) svg{display:block;width:28px;height:28px;fill:#fff;transition:scale .2s}.contact circle{fill:#4088ff}:is(.contact,.nf-contact) a:active svg{scale:.86}
+.contact,.nf-contact{display:flex;justify-content:center;gap:20px}:is(.contact,.nf-contact) a{display:grid;place-content:center;width:52px;height:52px}:is(.contact,.nf-contact) svg{display:block;width:30px;height:30px;fill:#fff;transition:scale .2s}:is(.contact,.nf-contact) a:active svg{scale:.86}
 .closing>small{position:absolute!important;left:0;right:0;bottom:calc(24px + var(--safe-b))}.closing>small{color:#7d8088}
 /* 아래에서 올라오는 창 */
 .sheet{--ac:#4088ff;position:fixed;inset:auto 0 0;width:100%;max-width:560px;max-height:86vh;max-height:86dvh;margin:0 auto;border:0;border-radius:18px 18px 0 0;background:#fff;color:#111;overflow:hidden;flex-direction:column;translate:0 var(--drag,0px)}
@@ -98,7 +98,7 @@ main>section:nth-child(2){margin-top:0}main>.film:not(.hero){background:none;pad
 .win-in{position:fixed;inset:0 0 auto;height:100vh;height:100lvh;overflow:hidden;background:#0c0d10;color:#fff;--mut:#e4e5e9}.js .win:not(.on) .win-in{visibility:hidden}
 .win-in img,.win-in video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;scale:calc(1.18 - var(--t,0)*.16)}
 .win-in:after{content:'';position:absolute;inset:0;background:rgba(10,11,14,var(--dim,.46))}.win-in>.word,.win-in>.sec-head{z-index:1}
-.flat .win-in{background:var(--ac);color:#111;--mut:#111}.flat .win-in:after{content:none}.flat .kicker:before{background:#111}.flat .dot{background:#fff}#method .win-in{color:#fff;--mut:#fff}#method .kicker:before{background:#fff}#method .dot{background:#ffde00}.js .steps li.lit b{color:#fff}
+.flat .win-in{background:var(--ac);color:#111;--mut:#111}.flat .win-in:after{content:none}.flat .kicker:before{background:#111}.flat .dot{background:#fff}.js .steps li.lit b{color:#fff}
 .sec-head{position:absolute;left:var(--gut);right:var(--gut);top:34vh;top:34svh;opacity:var(--o,1)}
 .win h2{font-size:clamp(38px,12.4vw,60px);line-height:1.2;font-weight:700;letter-spacing:-.055em;margin-top:8px}.head-note{font-size:16px;font-weight:500;margin-top:6px}
 .word{position:absolute;left:0;top:47vh;top:47svh;white-space:nowrap;font-size:38vw;line-height:1;font-weight:800;letter-spacing:-.05em;color:rgba(255,255,255,.16);translate:calc(62vw - var(--t,0)*(100% - 10vw)) 0;opacity:var(--o,1);will-change:translate}.flat .word{color:rgba(0,0,0,.13)}
