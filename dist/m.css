@@ -31,23 +31,18 @@ em,i{font-style:normal}img{display:block}small{font-size:12px}
 section:not(.hero){padding:72px var(--gut) 76px}
 .kicker{display:flex;align-items:center;gap:8px;font-size:12px;font-weight:500;letter-spacing:.08em;color:var(--mut)}.kicker:before{content:'';width:14px;height:2px;background:var(--ac)}
 .sub-title{font-size:18px;font-weight:600;letter-spacing:-.03em;margin-bottom:14px}
-.all{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:50px;margin-top:24px;border:1px solid var(--line);border-radius:10px;font-size:14px;font-weight:600}
-.light .all{border-color:#cfcfcf}.all:after{content:'';width:6px;height:6px;border:solid currentColor;border-width:1.5px 1.5px 0 0;transform:rotate(45deg)}
+.all{display:flex;align-items:center;gap:12px;min-height:48px;margin-top:28px;font-size:16px;font-weight:600;letter-spacing:-.03em}.all:after{content:"→";color:var(--ac);font-size:20px;line-height:1;transition:translate .25s}.all:active:after{translate:6px 0}
 .all:active,.more:active{opacity:.7}
 /* 전문 역량 */
 .exp li{display:flex;gap:16px;padding:16px 0;border-top:1px solid var(--line)}.exp li:last-child{border-bottom:1px solid var(--line)}
 .exp b{flex:0 0 18px;font-size:13px;line-height:26px;color:var(--ac);font-weight:600}.exp h3{font-size:16px;line-height:26px;font-weight:600;letter-spacing:-.03em}.exp p{color:#555;font-size:14px;line-height:1.55}
 /* 위로 쌓이는 카드: 한 장씩 화면에 멈추고 다음 카드가 덮으며 올라옵니다. 화면보다 긴 카드는 끝까지 보인 뒤 멈춥니다(--top은 m.js). */
-.stack{display:grid;gap:18px;margin:0 -10px}
-.card{position:sticky;top:var(--top,64px);padding:22px 20px 12px;border-radius:18px;background:#1b1d22;border:1px solid rgba(255,255,255,.13);transform:scale(calc(1 - var(--c,0)*.05));transform-origin:50% 0}
-.card:after{content:'';position:absolute;inset:0;border-radius:inherit;background:#0b0c0f;opacity:calc(var(--c,0)*.6);pointer-events:none}
-.card-top{display:flex;justify-content:space-between;gap:12px;font-size:13px;color:#b5b8bf}.card-top b{color:var(--ac);font-weight:700}.card-top b i{color:#7d818a;font-weight:400}
-.card-title{font-size:20px;line-height:1.38;font-weight:700;letter-spacing:-.04em;margin-top:10px}
-.c-client{margin-top:14px;font-size:16px;line-height:1.4;font-weight:700;letter-spacing:-.03em;color:var(--ac)}.card .card-title{margin-top:2px;font-size:24px;line-height:1.32;letter-spacing:-.05em}.c-role{display:flex;flex-wrap:wrap;gap:6px;margin:14px 0 18px;padding-bottom:18px;border-bottom:1px solid rgba(255,255,255,.12)}.c-role li{padding:4px 11px;border-radius:99px;background:rgba(255,255,255,.1);font-size:14px;line-height:1.5;font-weight:600;color:#fff}.c-metric{margin-top:10px;font-size:13px;color:#a9acb3}.c-metric b{color:#fff;font-weight:600}.c-metric small{display:inline;font-size:13px}.c-metric small:before{content:"·";margin:0 5px}
-.card-title+.c-do{margin-top:16px;padding-top:18px;border-top:1px solid rgba(255,255,255,.12)}
-.c-do li{position:relative;padding:0 0 7px 13px;font-size:14px;line-height:1.55;color:#d9dbe0}.c-do li:before{content:'';position:absolute;left:0;top:9px;width:4px;height:4px;border-radius:50%;background:var(--ac)}
-.c-res{margin-top:9px;padding:12px 14px;border-radius:10px;background:rgba(255,255,255,.06);font-size:14px;line-height:1.5}.c-res b{display:block;font-size:12px;font-weight:500;color:#a9acb3}.c-res span{display:block;font-weight:600}
-.more{display:flex;align-items:center;gap:7px;min-height:44px;margin-top:4px;font-size:13px;font-weight:600;color:var(--ac)}.more:after{content:'';width:9px;height:9px;background:linear-gradient(currentColor,currentColor) center/100% 1.5px no-repeat,linear-gradient(currentColor,currentColor) center/1.5px 100% no-repeat}
+.stack{display:grid;gap:40px}
+.card{position:sticky;top:var(--top,96px);padding:30px 26px 20px;border-radius:22px;background:rgba(20,22,27,.8);opacity:calc(1 - var(--c,0));transform:scale(calc(1 - var(--c,0)*.06));transform-origin:50% 0}
+.card-top{display:flex;justify-content:space-between;align-items:baseline;gap:12px;font-size:13px;color:#a9acb3}.card-top b{font-size:16px;font-weight:600;letter-spacing:-.03em;color:var(--ac)}
+.card .card-title{text-wrap:balance;margin-top:10px;font-size:24px;line-height:1.36;font-weight:700;letter-spacing:-.05em}.c-role{margin-top:10px;font-size:14px;font-weight:500;color:#d9dbe0}
+.c-sum{margin-top:28px;font-size:14px;line-height:1.7;color:#c2c5cc}.c-key{margin-top:18px;font-size:16px;line-height:1.5;font-weight:600;letter-spacing:-.03em}.c-key small{display:block;margin-bottom:2px;font-size:12px;font-weight:400;letter-spacing:0;color:#a9acb3}
+.more{display:flex;align-items:center;gap:7px;min-height:44px;margin-top:14px;font-size:13px;font-weight:600;color:var(--ac)}.more:after{content:'';width:9px;height:9px;background:linear-gradient(currentColor,currentColor) center/100% 1.5px no-repeat,linear-gradient(currentColor,currentColor) center/1.5px 100% no-repeat}
 /* 경력·학력: 모든 경력에 같은 효과(구분선이 끝까지 그어지고 내용이 떠오름). 기간 길이를 비교해 보이는 표현은 쓰지 않습니다. */
 .career li{position:relative;padding:16px 0 18px}.career li:before,.career li:after{content:'';position:absolute;left:0;top:0;height:1px;width:100%;background:var(--line)}
 .career li:after{background:#111;transform-origin:0 0}
@@ -88,14 +83,14 @@ section:not(.hero){padding:72px var(--gut) 76px}
 .l-year{font-size:16px;font-weight:700;padding:16px 0 4px}.l-item{padding:10px 0;border-top:1px solid #ededed;font-size:14px;line-height:1.5}.l-item b{font-weight:600}.l-item small{display:block;margin-top:2px;font-size:13px;color:#6b6b6b}.l-item .t{color:var(--ac);font-weight:600}
 .s-msg{padding:24px 0;color:#6b6b6b}
 video{opacity:0;transition:opacity .6s}video.on{opacity:1}
-.film{--mut:#c2c5cc}.film .all{background:rgba(24,26,31,.72);border-color:rgba(255,255,255,.24)}
+.film{--mut:#c2c5cc}.film .all{margin-top:36px}
 /* 화면 전환 = 창문. 장면(영상·색면·제목)은 화면에 고정되어 있고, 영역마다 난 비스듬한 창문이 그 위를 지나갑니다(예전 UIX9 홈페이지의 시차 스크롤을 잇는 방식).
    .win = 창문(잘라 보여 주는 틀), .win-in = 고정된 장면. 창문의 조상에는 transform·translate·filter를 쓰지 않습니다(고정이 풀립니다). */
 :root{--cut:6vw;--win:64vh;--film:80vh}@supports(height:1svh){:root{--win:64svh;--film:80svh}}
 .hero{position:sticky;top:var(--hero-top,0px);z-index:0}
 main>section:not(.hero),.closing{position:relative;z-index:1;margin-top:calc(var(--cut)*-1)}main>section:not(.hero){padding-top:0;padding-bottom:calc(var(--cut) + 64px)}
 main>.light{display:flex;flex-direction:column;min-height:calc(var(--win) + 100vh);min-height:calc(var(--win) + 100svh);background:linear-gradient(var(--bg),var(--bg)) 0 100%/100% calc(100% - var(--cut)*2) no-repeat}
-main>section:nth-child(2){margin-top:0}main>.film:not(.hero){background:none;padding-top:var(--film);--mut:#c2c5cc}.film .all{background:rgba(24,26,31,.72);border-color:rgba(255,255,255,.24)}.film>*:not(.win){position:relative;z-index:1}
+main>section:nth-child(2){margin-top:0}main>.film:not(.hero){background:none;padding-top:var(--film);--mut:#c2c5cc}.film .all{margin-top:36px}.film>*:not(.win){position:relative;z-index:1}
 .win{flex:none;position:relative;height:var(--win);margin:0 calc(var(--gut)*-1) 40px;clip-path:polygon(0 var(--cut),100% 0,100% calc(100% - var(--cut)),0 100%)}
 .win-all{position:absolute;inset:0;height:auto;margin:0;clip-path:polygon(0 0,100% var(--cut),100% 100%,0 100%)}
 .win-in{position:fixed;inset:0 0 auto;height:100vh;height:100lvh;overflow:hidden;background:#0c0d10;color:#fff;--mut:#e4e5e9}.js .win:not(.on) .win-in{visibility:hidden}

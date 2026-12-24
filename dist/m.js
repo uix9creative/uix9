@@ -64,12 +64,12 @@ if(!calm.matches){const box=$('.flowing'),rows=$$('.fl-row').map((e,i)=>{const u
 // 스크롤 연출: 스크롤 위치를 CSS 변수로만 넘깁니다. 화면 밖 요소는 건너뜁니다.
 const hero=$('.hero'),hc=$('.hero-copy'),hp=$('.hero-photo img'),wins=$$('.win').map(e=>({e,x:e.firstElementChild,all:e.classList.contains('win-all')})),clamp=(v,a=0,b=1)=>Math.min(b,Math.max(a,v));
 const lit=$$('.exp li,.career li,.steps li'),stacks=$$('.stack').map(e=>({e,c:[...e.children]}));let sq=0,vh=innerHeight,hh=0;
-const sizeUp=()=>{vh=innerHeight;hh=hero.offsetHeight;hero.style.setProperty('--hero-top',Math.min(0,vh-hh)+'px');stacks.forEach(({c})=>c.forEach((x,i)=>{x.h=x.offsetHeight;x.style.setProperty('--top',Math.min(62+i*7,vh-x.h-14)+'px')}))};
+const sizeUp=()=>{vh=innerHeight;hh=hero.offsetHeight;hero.style.setProperty('--hero-top',Math.min(0,vh-hh)+'px');stacks.forEach(({c})=>c.forEach((x,i)=>{x.h=x.offsetHeight;x.style.setProperty('--top',Math.min(96,Math.max(60,vh-x.h-14))+'px')}))};
 const scene=()=>{sq=0;const y=scrollY;if(calm.matches)wins.forEach(w=>w.e.classList.add('on'));else{
  if(y<hh+50){const p=clamp(y/hh);hc.style.translate=`0 ${-p*70}px`;hc.style.opacity=1-p*1.1;hp.style.translate=`${p*14}px ${p*36}px`}
  // 창문: 화면 아래에서 들어와 위로 나갈 때까지를 0~1로 넘깁니다. 어두운 영역은 카드가 올라오면 제목이 물러납니다.
  for(const {e,x,all} of wins){const r=e.getBoundingClientRect(),on=r.bottom>-60&&r.top<vh+60;e.classList.toggle('on',on);if(!on)continue;const h=all?vh*.8:r.height;x.style.setProperty('--t',clamp((vh-r.top)/(vh+h)).toFixed(4));if(all){const p=clamp((-r.top/vh-.1)/.26);x.style.setProperty('--o',(1-p).toFixed(3));x.style.setProperty('--dim',(.46+.3*p).toFixed(3))}}
- for(const {e,c} of stacks){const r=e.getBoundingClientRect();if(r.bottom<0||r.top>vh)continue;const t=c.map(x=>x.getBoundingClientRect().top);c.forEach((x,i)=>{if(i<c.length-1)x.style.setProperty('--c',clamp(1-(t[i+1]-t[i])/(x.h*.8)).toFixed(3))})}}
+ for(const {e,c} of stacks){const r=e.getBoundingClientRect();if(r.bottom<0||r.top>vh)continue;const t=c.map(x=>x.getBoundingClientRect().top);c.forEach((x,i)=>{if(i<c.length-1)x.style.setProperty('--c',clamp((x.h*1.05-t[i+1]+t[i])/(x.h*.5)).toFixed(3))})}}
  for(const e of lit){const r=e.getBoundingClientRect();if(r.top<vh&&r.bottom>0)e.classList.toggle('lit',calm.matches||r.top<vh*(e.parentElement.className==='career'?.9:.7))}};
 const ask=()=>{if(!sq)sq=requestAnimationFrame(scene)};addEventListener('scroll',ask,{passive:true});let sw=0;const re=()=>{if(innerWidth!==sw||Math.abs(innerHeight-vh)>140){sw=innerWidth;sizeUp()}ask()};addEventListener('resize',re);re();
 document.fonts&&document.fonts.ready.then(()=>{sizeUp();ask()});$('.bar a').onclick=e=>{e.preventDefault();scrollTo({top:0,behavior:calm.matches?'auto':'smooth'})};

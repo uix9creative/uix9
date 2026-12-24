@@ -29,6 +29,20 @@ class T(HTMLParser):
 p = T(); p.feed((D / 'index.html').read_text(encoding='utf-8'))
 e = html.escape
 C = lambda c: (lambda n: n.cls(c))
+# 카드 제목별 요약: (한 줄 설명, 결과 이름, 결과). index.html의 사례 내용을 줄인 것이므로 그쪽 사실이 바뀌면 함께 고칩니다.
+BRIEF = {
+    'AIOps 전환 진단 AI Agent': ('운영 데이터로 자동화 대상을 찾는 진단 Agent 구현', '주요 성과', '업무 분류체계 1,589종 → 178종 정규화 (PoC)'),
+    'MX 및 S-Cloud 서비스 시스템 운영': ('운영 이슈와 일정, 이해관계자 커뮤니케이션 총괄', '연계 과제', 'AIOps 전환 진단 · 장애대응 AI Agent 개발'),
+    'MTS mPOP UX/UI 개선': ('신규 화면 설계와 거래 단계·정보 표시 개선', '주요 산출물', '주요 화면 5개 · 공통 UI 스타일 가이드'),
+    'AI 헬스케어 앱 더헬스 고도화': ('사용자 조사 기반의 4개 영역 UI와 AI 기능 고도화', '주요 성과', '스마트앱어워드 2025 최우수상'),
+    '제조 DX 플랫폼 I-FACTs Hub 고도화': ('제조현장 관찰로 업무·데이터 흐름과 핵심 KPI 도출', '기획 범위', '사용자 권한 · 정보구조 · 대시보드'),
+    '디지털혁신실 UX Unit장': ('UX/UI 디자인 조직 운영과 공통 UI 구축', '주요 성과', '더헬스 회원 수 100만명 돌파'),
+    '크리에이티브사업부 본부장': ('기획·디자인·QA 14명 조직과 멀티프로젝트 총괄', '주요 성과', 'LG생활건강 및 LG C&S 1차 개발 협력사'),
+    '디자인기획실 실장': ('공공·기업 웹사이트의 화면 설계와 디자인 가이드 총괄', '주요 성과', '국책사업 수주율 45% (업계 평균 25%)'),
+    'Welstory+ AI 기능 확장 제안으로 투자 승인': ('AI 식사추천·스마트오더 등 개발·운영 총괄', '추가 투자 승인', '6억원'),
+    '더헬스 UX 고도화 제안으로 투자 승인': ('더헬스 별도 브랜딩과 UX 방향을 대표이사까지 보고', '추가 투자 승인', '3억원'),
+    '베트남 오프쇼어 개발 모델 구축': ('베트남 개발 인력을 활용한 국내 SI/SM 프로젝트 수행', '주요 성과', '2019년 시리즈A 90억원 투자 유치 기여'),
+}
 def card(i, total, cid):
     r = p.root.one(lambda n: n.a.get('id') == cid)
     h = r.one(lambda n: n.tag == 'h3'); en = h.one(C('cert-en'))
@@ -47,10 +61,11 @@ def card(i, total, cid):
     client = facts.get('고객사') or [x for x in inline.c if isinstance(x, N)][0].text()
     name = h.text(lambda n: n is en); name = name[len(client):].strip() if name.startswith(client) else name
     roles = facts.get('역할') or facts.get('담당 역할')
-    chips = '<ul class="c-role" aria-label="역할">' + ''.join(f'<li>{e(x)}</li>' for x in roles.split(' · ')) + '</ul>\n' if roles else ''
-    metric = f'<p class="c-metric">{e(lab)} <b>{e(num)}{e(unit.text())}</b><small>{e(note)}</small></p>'
-    return (f'<li class="card"><p class="card-top"><b>{i:02d}<i> / {total:02d}</i></b><span>{e(period)} · {dur}</span></p>\n<p class="c-client">{e(client)}</p>\n<h3 class="card-title">{e(name)}</h3>\n'
-      f'{chips}<ul class="c-do">' + ''.join(f'<li>{e(x)}</li>' for x in ps) + f'</ul>\n{res}\n{metric}\n'
+    # 카드에는 한 줄 설명과 대표 결과 하나만 둡니다. 나머지는 '자세히' 창에서 보여 줍니다(2026-12-24 사용자 지시).
+    note, label, key = BRIEF[name]
+    role = f'<p class="c-role">{e(roles)}</p>\n' if roles else ''
+    return (f'<li class="card"><p class="card-top"><b>{e(client)}</b><span>{e(period)}</span></p>\n<h3 class="card-title">{e(name)}</h3>\n{role}'
+      f'<p class="c-sum">{e(note)}</p>\n<p class="c-key"><small>{e(label)}</small>{e(key)}</p>\n'
       f'<button type="button" class="more" data-case="{cid}" aria-haspopup="dialog">자세히</button></li>\n')
 f = D / 'm.html'; s = f.read_text(encoding='utf-8')
 def fill(m):
