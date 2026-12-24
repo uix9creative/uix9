@@ -58,8 +58,8 @@ const lit=$$('.exp li,.career li,.steps li'),lines=$$('.career'),stacks=$$('.sta
 const sizeUp=()=>{vh=innerHeight;hh=hero.offsetHeight;hero.style.setProperty('--hero-top',Math.min(0,vh-hh)+'px');stacks.forEach(({c})=>c.forEach((x,i)=>{x.h=x.offsetHeight;x.style.setProperty('--top',Math.min(62+i*7,vh-x.h-14)+'px')}))};
 const scene=()=>{sq=0;const y=scrollY;if(!calm.matches){
  if(y<hh+50){const p=clamp(y/hh);hc.style.translate=`0 ${-p*70}px`;hc.style.opacity=1-p*1.1;hp.style.translate=`${p*14}px ${p*36}px`}
- for(const {e,s} of films){const r=s.getBoundingClientRect();if(r.bottom<0||r.top>vh)continue;e.style.setProperty('--in',clamp(r.top/vh/.8).toFixed(3));e.style.setProperty('--dim',(.06+.66*clamp((-r.top-vh*.12)/(vh*.5))).toFixed(3))}
- for(const b of bands){const r=b.getBoundingClientRect();if(r.bottom<0||r.top>vh)continue;b.style.setProperty('--in',b.closest('#awards')?0:clamp((r.top-vh*.25)/(vh*.6)).toFixed(3));b.style.setProperty('--y',clamp(1-(r.top+r.height)/(vh+r.height)).toFixed(3))}
+ for(const {e,s} of films){const r=s.getBoundingClientRect();if(r.bottom<0||r.top>vh)continue;e.style.setProperty('--in',clamp(r.top/vh/.8).toFixed(3));e.style.setProperty('--dim',(.36+.38*clamp(-r.top/(vh*.3))).toFixed(3))}
+ for(const b of bands){const r=b.getBoundingClientRect();if(r.bottom<0||r.top>vh)continue;b.style.setProperty('--y',clamp(1-(r.top+r.height)/(vh+r.height)).toFixed(3))}
  for(const {e,c} of stacks){const r=e.getBoundingClientRect();if(r.bottom<0||r.top>vh)continue;const t=c.map(x=>x.getBoundingClientRect().top);c.forEach((x,i)=>{if(i<c.length-1)x.style.setProperty('--c',clamp(1-(t[i+1]-t[i])/(x.h*.8)).toFixed(3))})}
  for(const l of lines){const r=l.getBoundingClientRect();if(r.bottom<0||r.top>vh)continue;l.style.setProperty('--line',clamp((vh*.68-r.top)/r.height).toFixed(3))}}
  for(const e of lit){const r=e.getBoundingClientRect();if(r.top<vh&&r.bottom>0)e.classList.toggle('lit',calm.matches||r.top<vh*.7)}};

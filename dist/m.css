@@ -88,17 +88,17 @@ section:not(.hero){padding:72px var(--gut) 76px}
 .s-msg{padding:24px 0;color:#6b6b6b}
 /* 스크롤 연출: 첫 화면은 고정되고 다음 화면이 덮으며 올라옵니다. 어두운 영역은 영상이 뒤에 고정되고 내용이 그 위로 지나갑니다. */
 .hero{position:sticky;top:var(--hero-top,0px);z-index:0}main>section:not(.hero),.closing{position:relative;z-index:1;border-radius:24px 24px 0 0;margin-top:-24px}main>section:nth-child(2){margin-top:0}main>section:not(.hero){padding-bottom:100px}
-.film-bg{position:sticky;top:0;height:100vh;height:100lvh;margin:0 calc(var(--gut)*-1) -100vh;margin-bottom:-100lvh;overflow:hidden;clip-path:inset(0 calc(var(--in,0)*22px) round calc(24px*var(--in,0) + 1px));background:#0c0d10}
+.film-bg{position:sticky;top:0;height:100vh;height:100lvh;margin:0 calc(var(--gut)*-1) -100vh;margin-bottom:-100lvh;overflow:hidden;border-radius:24px 24px 0 0;background:#0c0d10}
 main>.film:not(.hero){padding-top:0}
 .film-bg img,.film-bg video,.band img,.band video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.film-bg img,.film-bg video{scale:calc(1.02 + var(--in,0)*.16)}
 video{opacity:0;transition:opacity .6s}video.on{opacity:1}
-.film-bg:after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,11,14,.3),rgba(10,11,14,.12) 35%,rgba(10,11,14,.72) 92%),rgba(10,11,14,var(--dim,.1))}
+.film-bg:after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,11,14,.3),rgba(10,11,14,.12) 35%,rgba(10,11,14,.72) 92%),rgba(10,11,14,var(--dim,.36))}
 .film>*:not(.film-bg){position:relative;z-index:1}
-.film .sec-head{min-height:86vh;min-height:86svh;display:flex;flex-direction:column;justify-content:flex-end}.film .sec-head h2,.band h2,.band h3{font-size:30px;font-weight:700;color:#fff}.film .kicker{color:#e4e5e9}.film .head-note{color:#e4e5e9;bottom:6px}
+.film .sec-head{min-height:34vh;min-height:max(34svh,220px);display:flex;flex-direction:column;justify-content:flex-end}.film .sec-head h2,.band h2,.band h3{font-size:30px;font-weight:700;color:#fff}.film .kicker{color:#e4e5e9}.film .head-note{color:#e4e5e9;bottom:6px}
 .film{--mut:#c2c5cc}.film .all{background:rgba(24,26,31,.72);border-color:rgba(255,255,255,.24)}
-.band{position:relative;height:56vh;height:56svh;margin:0 calc(var(--gut)*-1) 24px;overflow:hidden;display:flex;align-items:flex-end;padding:0 var(--gut) 24px;clip-path:inset(0 calc(var(--in,0)*var(--gut)) round calc(18px*var(--in,0) + 1px))}
-.band img,.band video{height:124%;translate:0 calc(var(--y,0)*-19%)}.band:after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,11,14,.12) 30%,rgba(10,11,14,.74))}.band>:is(h3,header){position:relative;z-index:1;margin:0;translate:calc(var(--in,0)*16px) 0}.band .kicker{color:#e4e5e9}.edu .band h3{--ac:#ff9500;line-height:1.3;letter-spacing:-.045em}
-#awards{padding-top:0}#awards .band{border-radius:24px 24px 0 0;height:64vh;height:64svh}
+.band{position:relative;height:26vh;height:max(26svh,170px);margin:0 calc(var(--gut)*-1) 24px;overflow:hidden;display:flex;align-items:flex-end;padding:0 var(--gut) 24px}
+.band img,.band video{height:124%;translate:0 calc(var(--y,0)*-19%)}.band:after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,11,14,.12) 30%,rgba(10,11,14,.74))}.band>:is(h3,header){position:relative;z-index:1;margin:0}.band .kicker{color:#e4e5e9}.edu .band h3{--ac:#ff9500;line-height:1.3;letter-spacing:-.045em}
+#awards{padding-top:0}#awards .band{border-radius:24px 24px 0 0;height:34vh;height:max(34svh,220px)}
 .closing{overflow:hidden}.closing-dots{position:absolute;inset:0;width:100%;height:100%}.closing>:not(canvas){position:relative}
 /* 스크롤에 따라 그려지는 선과 켜지는 항목 */
 .career{position:relative;border-left:0}.career:before,.career:after{content:'';position:absolute;left:0;top:9px;bottom:0;width:1px;background:#d3d3d3}.career:after{width:2px;left:-.5px;background:#111;transform:scaleY(var(--line,0));transform-origin:0 0}.career li{padding-left:21px;z-index:1}.career li:before{left:-3.5px;transition:background-color .3s,scale .3s}.career li.lit:before{background:#111}.career li:first-child:before{background:var(--ac)}
