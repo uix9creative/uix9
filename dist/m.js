@@ -83,20 +83,20 @@ if(!calm.matches&&!(navigator.connection&&navigator.connection.saveData)){const 
  document.addEventListener('visibilitychange',()=>vs.forEach(sync));addEventListener('touchend',()=>vs.forEach(o=>{if(o.on&&o.v.paused)sync(o)}),{passive:true})}
 
 // 점 격자(첫 화면·마무리): AX에서 물결이 퍼지며 점을 밀어내고, 보이지 않는 렌즈가 떠다닙니다. 손가락으로 누르면 물결, 끌면 점들이 밀려납니다.
-const field=(cv,host,{letters,origin,strength=1})=>{const cx=cv.getContext('2d'),G=12;let D=[],src=[],W=0,H=0,raf=0,seen=false,last=0,next=0,rip=[],tx=0,ty=0,tk=0,down=false,w0=0;
+const field=(cv,host,{letters,origin,strength=1})=>{const cx=cv.getContext('2d'),G=7;let D=[],src=[],W=0,H=0,raf=0,seen=false,last=0,next=0,rip=[],tx=0,ty=0,tk=0,down=false,w0=0;
  const build=()=>{const d=Math.min(2,devicePixelRatio||1);W=cv.clientWidth;H=cv.clientHeight;if(!W)return;cv.width=W*d;cv.height=H*d;cx.setTransform(d,0,0,d,0,0);let px=null;
-  if(letters){const o=document.createElement('canvas');o.width=W;o.height=H;const c=o.getContext('2d',{willReadFrequently:true}),my=H*.5;c.font=`800 ${Math.min(W*.72,300)}px 'Pretendard Variable',Pretendard,sans-serif`;c.textAlign='center';c.textBaseline='middle';c.fillText('AX',W*.46,my);px=c.getImageData(0,0,W,H).data}
+  if(letters){const o=document.createElement('canvas');o.width=W;o.height=H;const c=o.getContext('2d',{willReadFrequently:true}),my=H*.52;c.font=`800 ${Math.min(W*.33,150)}px 'Pretendard Variable',Pretendard,sans-serif`;c.textAlign='left';c.textBaseline='middle';c.fillText('AX',20,my);px=c.getImageData(0,0,W,H).data}
   D=[];for(let y=(H%G)/2;y<H;y+=G)for(let x=(W%G)/2;x<W;x+=G)D.push([x,y,px&&px[((y|0)*(W|0)+(x|0))*4+3]>90?1:0]);src=D.filter(p=>p[2]&&p[0]<W*.55)};
  const wave=(x,y,g)=>{rip.push({x,y,g,t:performance.now()});if(rip.length>5)rip.shift()};
- const draw=t=>{cx.clearRect(0,0,W,H);const s=t/1000,lx=W*(.42+.34*Math.sin(s*.55)),ly=H*(.5+.24*Math.sin(s*.83+1)),R=95+16*Math.sin(s*1.6);tk+=((down?1:0)-tk)*.1;const rs=rip.map(r=>{const a=(t-r.t)/1000;return{x:r.x,y:r.y,r:a*250,g:r.g*Math.max(0,1-a/2.4)}});
-  const base=new Path2D(),bk=[];/* 밝기 14단계로 묶어 한 번에 그려 휴대폰 부담을 줄임 */for(const [x,y,l] of D){let dx=0,dy=0,q=0;
-   if(!calm.matches){let ex=x-lx,ey=y-ly,m=Math.hypot(ex,ey);if(m<R&&m>.1){const k=(1-m/R)**1.4;dx+=ex/m*k*13;dy+=ey/m*k*13;q+=k*.42}
-    if(tk>.02){ex=x-tx;ey=y-ty;m=Math.hypot(ex,ey);if(m<120&&m>.1){const k=(1-m/120)**1.3*tk;dx+=ex/m*k*26;dy+=ey/m*k*26;q+=k}}
-    for(const r of rs){if(r.g<=0)continue;ex=x-r.x;ey=y-r.y;m=Math.hypot(ex,ey);const b=(m-r.r)/30;if(b>-2.4&&b<2.4&&m>.1){const k=Math.exp(-b*b)*r.g;dx+=ex/m*k*11;dy+=ey/m*k*11;q+=k*.85}}}
-   q=Math.min(1,q*strength);const X=x+dx,Y=y+dy;if(q<.03&&!l){base.moveTo(X+.75,Y);base.arc(X,Y,.75,0,7);continue}
-   const n=Math.round(q*13)*2+l,P=bk[n]||(bk[n]=new Path2D()),z=.75+l*.55+q*1.5;P.moveTo(X+z,Y);P.arc(X,Y,z,0,7)}
-  bk.forEach((P,n)=>{const l=n&1,q=(n>>1)/13;cx.fillStyle=`rgba(${230-166*q|0},${235-99*q|0},255,${Math.min(1,.07+l*.3+q*.72)})`;cx.fill(P)});
-  cx.fillStyle='rgba(255,255,255,.075)';cx.fill(base)};
+ const draw=t=>{cx.clearRect(0,0,W,H);const s=t/1000,lx=W*(.42+.34*Math.sin(s*.55)),ly=H*(.5+.24*Math.sin(s*.83+1)),R=72+12*Math.sin(s*1.6);tk+=((down?1:0)-tk)*.1;const rs=rip.map(r=>{const a=(t-r.t)/1000;return{x:r.x,y:r.y,r:a*250,g:r.g*Math.max(0,1-a/2.4)}});
+  const bk=[];cx.fillStyle='rgba(255,255,255,.085)';/* 밝기 14단계로 묶어 한 번에 그려 휴대폰 부담을 줄임 */for(const [x,y,l] of D){let dx=0,dy=0,q=0;
+   if(!calm.matches){let ex=x-lx,ey=y-ly,m=Math.sqrt(ex*ex+ey*ey);if(m<R&&m>.1){const k=(1-m/R)**1.4;dx+=ex/m*k*7;dy+=ey/m*k*7;q+=k*.42}
+    if(tk>.02){ex=x-tx;ey=y-ty;m=Math.sqrt(ex*ex+ey*ey);if(m<120&&m>.1){const k=(1-m/120)**1.3*tk;dx+=ex/m*k*15;dy+=ey/m*k*15;q+=k}}
+    for(const r of rs){if(r.g<=0)continue;ex=x-r.x;ey=y-r.y;m=Math.sqrt(ex*ex+ey*ey);const b=(m-r.r)/22;if(b>-2.4&&b<2.4&&m>.1){const k=Math.exp(-b*b)*r.g;dx+=ex/m*k*6;dy+=ey/m*k*6;q+=k*.85}}}
+   q=Math.min(1,q*strength);const X=x+dx,Y=y+dy;if(q<.03&&!l){cx.fillRect(X-.45,Y-.45,.9,.9);continue}
+   const n=Math.round(q*13)*2+l,P=bk[n]||(bk[n]=new Path2D()),z=.5+l*.35+q*.75;if(z<.9)P.rect(X-z*.9,Y-z*.9,z*1.8,z*1.8);else{P.moveTo(X+z,Y);P.arc(X,Y,z,0,7)}}
+  bk.forEach((P,n)=>{const l=n&1,q=(n>>1)/13;cx.fillStyle=`rgba(${230-166*q|0},${235-99*q|0},255,${Math.min(1,.07+l*.4+q*.72)})`;cx.fill(P)});
+  };
  const loop=t=>{raf=0;if(!seen||document.hidden)return;if(t-last>=15){last=t;if(t>next&&!calm.matches){const o=origin?origin():src.length?src[Math.random()*src.length|0]:[W/2,H/2];wave(o[0],o[1],next?1:1.5);next=t+1900+Math.random()*900}rip=rip.filter(r=>t-r.t<2400);draw(t)}if(!calm.matches)raf=requestAnimationFrame(loop)};
  const wake=()=>{if(!raf&&seen)raf=requestAnimationFrame(loop)};const at=e=>{const r=cv.getBoundingClientRect();tx=e.clientX-r.left;ty=e.clientY-r.top};
  host.addEventListener('pointerdown',e=>{at(e);down=true;wave(tx,ty,1.4)},{passive:true});host.addEventListener('pointermove',e=>{if(down)at(e)},{passive:true});['pointerup','pointercancel','pointerleave'].forEach(n=>host.addEventListener(n,()=>{down=false}));
