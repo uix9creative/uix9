@@ -39,6 +39,8 @@ import re
 mobile, desktop = (ROOT / 'm.html').read_text(), (ROOT / 'index.html').read_text()
 for case in re.findall(r'data-case="([\w-]+)"', mobile):
     assert f'id="{case}"' in desktop, f'Missing case for mobile: {case}'
+palette = [re.findall(r'--c-(?:main|\d):#\w+', (ROOT / f).read_text()) for f in ('style.css', 'm.css')]
+assert palette[0] and palette[0] == palette[1], 'Section colors differ between style.css and m.css'
 import subprocess, sys
 subprocess.run([sys.executable, str(ROOT.parent / 'scripts/sync_mobile.py'), '--check'], check=True)
 records = json.loads((ROOT / 'project-records.json').read_text())

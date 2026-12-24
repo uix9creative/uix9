@@ -49,7 +49,7 @@ $$('[data-list]').forEach(b=>b.addEventListener('click',()=>load(b,b.textContent
 const nav=$('.nav-full'),links=$$('ol a',nav);let goTo=null;
 const navShut=()=>{if(!nav.open||nav.classList.contains('closing-now'))return;const end=()=>{nav.close();nav.classList.remove('closing-now');document.documentElement.style.overflow='';const t=goTo;goTo=null;t&&t.scrollIntoView({behavior:calm.matches?'auto':'smooth'})};if(calm.matches)setTimeout(end,80);else{nav.classList.add('closing-now');setTimeout(end,310)}};
 const navHide=()=>{if(pushed){pushed=false;history.back()}navShut()};
-$('.menu-btn').onclick=()=>{const half=innerHeight*.5,topOf=id=>document.getElementById(id).getBoundingClientRect().top;let now=-1;links.forEach((a,i)=>{const id=a.hash.slice(1);a.style.setProperty('--ac',getComputedStyle(document.getElementById(id)).getPropertyValue('--ac'));if(topOf(id)<half)now=i});if(topOf('closing')<half)now=-1;
+$('.menu-btn').onclick=()=>{const half=innerHeight*.5,topOf=id=>document.getElementById(id).getBoundingClientRect().top;let now=-1;links.forEach((a,i)=>{const id=a.hash.slice(1);if(topOf(id)<half)now=i});if(topOf('closing')<half)now=-1;
  links.forEach((a,i)=>{a.classList.toggle('now',i===now);if(i===now)a.setAttribute('aria-current','true');else a.removeAttribute('aria-current')});
  nav.showModal();document.documentElement.style.overflow='hidden';try{history.pushState({sheet:1},'');pushed=true}catch(e){pushed=false}};
 links.forEach(a=>a.onclick=e=>{e.preventDefault();goTo=document.getElementById(a.hash.slice(1));navHide()});$('.nf-close').onclick=navHide;nav.addEventListener('cancel',e=>{e.preventDefault();navHide()});addEventListener('popstate',navShut);
