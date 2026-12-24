@@ -6,6 +6,9 @@ const career=profileAt().careerText;$$('[data-live-career]').forEach(e=>e.textCo
 const span=m=>[m>=12?`${Math.floor(m/12)}년`:'',m%12?`${m%12}개월`:''].filter(Boolean).join(' ');
 const live=p=>$$('[data-live-since]',p).forEach(e=>{const [y,m]=e.dataset.liveSince.split('.').map(Number),c=seoulCalendar();e.textContent=span((c.year-y)*12+c.month-m+1)});live(document);
 
+// 경력 막대 길이: 가장 긴 근무 기간을 1로 놓고 계산합니다.
+{const m=$$('.career li').map(l=>{const t=$('.c-top span',l).textContent;return (+(t.match(/(\d+)년/)||[])[1]||0)*12+(+(t.match(/(\d+)개월/)||[])[1]||0)}),x=Math.max(...m);$$('.career li').forEach((l,i)=>l.style.setProperty('--d',(m[i]/x).toFixed(3)))}
+
 // 위쪽 막대: 배경과 진행 표시(지금 영역 색)
 const bar=$('.bar'),areas=$$('section,footer');let q=0;
 const onScroll=()=>{q=0;const y=scrollY,max=document.documentElement.scrollHeight-innerHeight;bar.classList.toggle('on',y>24);bar.style.setProperty('--p',max>0?Math.min(1,y/max):0);
@@ -13,7 +16,7 @@ const onScroll=()=>{q=0;const y=scrollY,max=document.documentElement.scrollHeigh
 addEventListener('scroll',()=>{if(!q)q=requestAnimationFrame(onScroll)},{passive:true});onScroll();
 
 // 등장
-const rise=$$('.sec-head,.exp li,.rows li,.career li,.intern,.edu,.steps li,.tech,.all,.contact');
+const rise=$$('.sec-head,.exp li,.awards li,.intern,.edu,.steps li,.fl h3,.all,.contact');
 if('IntersectionObserver' in window&&!calm.matches){const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{rootMargin:'0px 0px -6% 0px'});rise.forEach(e=>{e.classList.add('rise');io.observe(e)})}
 
 // 자세한 내용은 웹 화면(index.html)에서 읽어 옵니다: 문구를 두 번 관리하지 않기 위함입니다.
@@ -43,7 +46,7 @@ addEventListener('popstate',()=>{pushed=false;shut()});
 sheet.addEventListener('cancel',e=>{e.preventDefault();hide()});sheet.addEventListener('click',e=>{if(e.target===sheet)hide()});$('.close').onclick=hide;
 let y0=null,dy=0;['.grab','.sheet-head'].forEach(s=>{const g=$(s);g.addEventListener('pointerdown',e=>{if(e.target.closest('button'))return;y0=e.clientY;dy=0;g.setPointerCapture(e.pointerId)});g.addEventListener('pointermove',e=>{if(y0==null)return;dy=Math.max(0,e.clientY-y0);sheet.style.setProperty('--drag',dy+'px')});['pointerup','pointercancel'].forEach(t=>g.addEventListener(t,()=>{if(y0==null)return;y0=null;if(dy>90)hide();else sheet.style.removeProperty('--drag')}))});
 const load=async(btn,name,make)=>{const t=++token,ac=getComputedStyle(btn).getPropertyValue('--ac');show(name,el('p','s-msg','불러오는 중입니다.'),ac);try{const [n,node]=make((await web()).cloneNode(true));if(t===token&&sheet.open)show(n,node)}catch(e){if(t===token)sheetBody.replaceChildren(el('p','s-msg','내용을 불러오지 못했습니다. 잠시 후 다시 눌러 주세요.'))}};
-$$('[data-case]').forEach(b=>b.addEventListener('click',()=>load(b,tx($('.row-text b',b)||$('.card-title',b.closest('.card')||b)),d=>caseView(d,b.dataset.case))));
+$$('[data-case]').forEach(b=>b.addEventListener('click',()=>load(b,tx($('.aw-t b',b)||$('.card-title',b.closest('.card')||b)),d=>caseView(d,b.dataset.case))));
 $$('[data-list]').forEach(b=>b.addEventListener('click',()=>load(b,b.textContent,d=>listView(d,b.dataset.list))));
 // 전체 화면 메뉴: 닫기 버튼·뒤로 가기·항목 선택으로 닫힙니다.
 const nav=$('.nav-full'),links=$$('ol a',nav);let goTo=null;
@@ -55,20 +58,21 @@ $('.menu-btn').onclick=()=>{const half=innerHeight*.5,topOf=id=>document.getElem
 links.forEach(a=>a.onclick=e=>{e.preventDefault();goTo=document.getElementById(a.hash.slice(1));navHide()});$('.nf-close').onclick=navHide;nav.addEventListener('cancel',e=>{e.preventDefault();navHide()});addEventListener('popstate',navShut);
 addEventListener('load',()=>setTimeout(()=>web().catch(()=>{}),1500));
 
-// 숫자 세기: 화면에 들어올 때 0에서 올라갑니다(0은 그대로).
-if('IntersectionObserver' in window&&!calm.matches){const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;io.unobserve(e.target);const n=e.target.firstChild,full=n.data,to=parseFloat(full.replace(/,/g,'')),dec=(full.split('.')[1]||'').length;if(!to)return;const t0=performance.now();
- const step=t=>{const k=Math.min(1,(t-t0)/1100),v=to*(1-(1-k)**4);n.data=k<1?v.toLocaleString('en-US',{minimumFractionDigits:dec,maximumFractionDigits:dec}):full;if(k<1)requestAnimationFrame(step)};requestAnimationFrame(step)}),{threshold:.6});$$('.kpi>b,.row-num').forEach(e=>io.observe(e))}
+// 기술 스택: 줄마다 반대로 흐르는 큰 글자. 스크롤하면 빨라지고, 손가락으로 옆으로 밀 수 있습니다.
+if(!calm.matches){const box=$('.flowing'),rows=$$('.fl-row').map((e,i)=>{const u=e.firstElementChild;for(let k=0;k<2;k++){const c=u.cloneNode(true);c.setAttribute('aria-hidden','true');e.append(c)}return {e,u,x:0,w:0,v:0,dir:i%2?1:-1,hold:null}});let on=false,raf=0,last=0,sy=scrollY,boost=0;
+ const size=()=>rows.forEach(r=>{r.w=r.u.offsetWidth}),tick=t=>{raf=0;const dt=Math.min(50,t-(last||t));last=t;const y=scrollY;boost+=(Math.min(9,Math.abs(y-sy)*.35)-boost)*.12;sy=y;for(const r of rows){if(r.hold==null){r.x+=(r.dir*(.035+boost*.03)*dt)+r.v;r.v*=.94}r.x=((r.x%r.w)-r.w)%r.w;r.e.style.transform=`translate3d(${r.x.toFixed(1)}px,0,0)`}if(on&&!document.hidden)raf=requestAnimationFrame(tick)};
+ const go=()=>{if(on&&!raf){last=0;raf=requestAnimationFrame(tick)}};rows.forEach((r,i)=>{r.x=-i*70;r.e.addEventListener('pointerdown',e=>{r.hold=e.clientX;r.v=0});r.e.addEventListener('pointermove',e=>{if(r.hold==null)return;r.v=e.clientX-r.hold;r.x+=r.v;r.hold=e.clientX});['pointerup','pointercancel','pointerleave'].forEach(n=>r.e.addEventListener(n,()=>{r.hold=null}))});
+ size();addEventListener('resize',size);document.fonts&&document.fonts.ready.then(size);document.addEventListener('visibilitychange',go);new IntersectionObserver(e=>{on=e[0].isIntersecting;if(on)size();go()}).observe(box)}
 
 // 스크롤 연출: 스크롤 위치를 CSS 변수로만 넘깁니다. 화면 밖 요소는 건너뜁니다.
 const hero=$('.hero'),hc=$('.hero-copy'),hp=$('.hero-photo img'),films=$$('.film-bg').map(e=>({e,s:e.parentElement})),bands=$$('.band'),clamp=(v,a=0,b=1)=>Math.min(b,Math.max(a,v));
-const lit=$$('.exp li,.career li,.steps li'),lines=$$('.career'),stacks=$$('.stack').map(e=>({e,c:[...e.children]}));let sq=0,vh=innerHeight,hh=0;
+const lit=$$('.exp li,.career li,.steps li'),stacks=$$('.stack').map(e=>({e,c:[...e.children]}));let sq=0,vh=innerHeight,hh=0;
 const sizeUp=()=>{vh=innerHeight;hh=hero.offsetHeight;hero.style.setProperty('--hero-top',Math.min(0,vh-hh)+'px');stacks.forEach(({c})=>c.forEach((x,i)=>{x.h=x.offsetHeight;x.style.setProperty('--top',Math.min(62+i*7,vh-x.h-14)+'px')}))};
 const scene=()=>{sq=0;const y=scrollY;if(!calm.matches){
  if(y<hh+50){const p=clamp(y/hh);hc.style.translate=`0 ${-p*70}px`;hc.style.opacity=1-p*1.1;hp.style.translate=`${p*14}px ${p*36}px`}
  for(const {e,s} of films){const r=s.getBoundingClientRect();if(r.bottom<0||r.top>vh)continue;e.style.setProperty('--in',clamp(r.top/vh/.8).toFixed(3));e.style.setProperty('--dim',(.36+.38*clamp(-r.top/(vh*.3))).toFixed(3))}
  for(const b of bands){const r=b.getBoundingClientRect();if(r.bottom<0||r.top>vh)continue;b.style.setProperty('--y',clamp(1-(r.top+r.height)/(vh+r.height)).toFixed(3))}
- for(const {e,c} of stacks){const r=e.getBoundingClientRect();if(r.bottom<0||r.top>vh)continue;const t=c.map(x=>x.getBoundingClientRect().top);c.forEach((x,i)=>{if(i<c.length-1)x.style.setProperty('--c',clamp(1-(t[i+1]-t[i])/(x.h*.8)).toFixed(3))})}
- for(const l of lines){const r=l.getBoundingClientRect();if(r.bottom<0||r.top>vh)continue;l.style.setProperty('--line',clamp((vh*.68-r.top)/r.height).toFixed(3))}}
+ for(const {e,c} of stacks){const r=e.getBoundingClientRect();if(r.bottom<0||r.top>vh)continue;const t=c.map(x=>x.getBoundingClientRect().top);c.forEach((x,i)=>{if(i<c.length-1)x.style.setProperty('--c',clamp(1-(t[i+1]-t[i])/(x.h*.8)).toFixed(3))})}}
  for(const e of lit){const r=e.getBoundingClientRect();if(r.top<vh&&r.bottom>0)e.classList.toggle('lit',calm.matches||r.top<vh*.7)}};
 const ask=()=>{if(!sq)sq=requestAnimationFrame(scene)};addEventListener('scroll',ask,{passive:true});let sw=0;const re=()=>{if(innerWidth!==sw||Math.abs(innerHeight-vh)>140){sw=innerWidth;sizeUp()}ask()};addEventListener('resize',re);re();
 document.fonts&&document.fonts.ready.then(()=>{sizeUp();ask()});$('.bar a').onclick=e=>{e.preventDefault();scrollTo({top:0,behavior:calm.matches?'auto':'smooth'})};
