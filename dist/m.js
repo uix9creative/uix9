@@ -55,9 +55,9 @@ $('.menu-btn').onclick=()=>{const half=innerHeight*.5,topOf=id=>document.getElem
 links.forEach(a=>a.onclick=e=>{e.preventDefault();goTo=document.getElementById(a.hash.slice(1));navHide()});$('.nf-close').onclick=navHide;nav.addEventListener('cancel',e=>{e.preventDefault();navHide()});addEventListener('popstate',navShut);
 addEventListener('load',()=>setTimeout(()=>web().catch(()=>{}),1500));
 
-// 기술 스택: 줄마다 반대로 흐르는 큰 글자. 스크롤하면 빨라지고, 손가락으로 옆으로 밀 수 있습니다.
-if(!calm.matches){const box=$('.flowing'),rows=$$('.fl-row').map((e,i)=>{const u=e.firstElementChild;for(let k=0;k<2;k++){const c=u.cloneNode(true);c.setAttribute('aria-hidden','true');e.append(c)}return {e,u,x:0,w:0,v:0,dir:i%2?1:-1,hold:null}});let on=false,raf=0,last=0,sy=scrollY,boost=0;
- const size=()=>rows.forEach(r=>{r.w=r.u.offsetWidth}),tick=t=>{raf=0;const dt=Math.min(50,t-(last||t));last=t;const y=scrollY;boost+=(Math.min(9,Math.abs(y-sy)*.35)-boost)*.12;sy=y;for(const r of rows){if(r.hold==null){r.x+=(r.dir*(.035+boost*.03)*dt)+r.v;r.v*=.94}r.x=((r.x%r.w)-r.w)%r.w;r.e.style.transform=`translate3d(${r.x.toFixed(1)}px,0,0)`}if(on&&!document.hidden)raf=requestAnimationFrame(tick)};
+// 기술 스택: 모든 줄이 같은 방향으로 천천히 흐릅니다. 손가락으로 옆으로 밀 수 있습니다.
+if(!calm.matches){const box=$('.flowing'),rows=$$('.fl-row').map((e,i)=>{const u=e.firstElementChild;for(let k=0;k<2;k++){const c=u.cloneNode(true);c.setAttribute('aria-hidden','true');e.append(c)}return {e,u,x:0,w:0,v:0,hold:null}});let on=false,raf=0,last=0;
+ const size=()=>rows.forEach(r=>{r.w=r.u.offsetWidth}),tick=t=>{raf=0;const dt=Math.min(50,t-(last||t));last=t;for(const r of rows){if(r.hold==null){r.x+=-.012*dt+r.v;r.v*=.94}r.x=((r.x%r.w)-r.w)%r.w;r.e.style.transform=`translate3d(${r.x.toFixed(1)}px,0,0)`}if(on&&!document.hidden)raf=requestAnimationFrame(tick)};
  const go=()=>{if(on&&!raf){last=0;raf=requestAnimationFrame(tick)}};rows.forEach((r,i)=>{r.x=-i*70;r.e.addEventListener('pointerdown',e=>{r.hold=e.clientX;r.v=0});r.e.addEventListener('pointermove',e=>{if(r.hold==null)return;r.v=e.clientX-r.hold;r.x+=r.v;r.hold=e.clientX});['pointerup','pointercancel','pointerleave'].forEach(n=>r.e.addEventListener(n,()=>{r.hold=null}))});
  size();addEventListener('resize',size);document.fonts&&document.fonts.ready.then(size);document.addEventListener('visibilitychange',go);new IntersectionObserver(e=>{on=e[0].isIntersecting;if(on)size();go()}).observe(box)}
 
