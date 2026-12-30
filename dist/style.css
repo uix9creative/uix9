@@ -1601,8 +1601,5 @@ section#project-records .mp-row.has-page .mp-link:before{margin-left:10px}
 /* 어두운 화면의 파랑은 묻히지 않도록 밝힘 */
 #education{--section-accent:color-mix(in srgb,var(--c-5) 72%,#fff)!important}
 
-/* 2026-12-30 전문 역량 아이콘: 검은 선 + 영역 색 면 하나. 번호는 오른쪽 끝 */
-#expertise .expertise-item{--ic:var(--section-accent);grid-template-columns:48px minmax(0,1fr) auto;gap:24px}
-#expertise .ex-icon{order:0;width:48px;height:48px;margin-top:2px;color:#111;overflow:visible}
-#expertise .expertise-item>div{order:1}
-#expertise .expertise-number{order:2;font-size:14px}
+/* 2026-12-30 전문 역량 아이콘: 제목 바로 왼쪽의 작은 옅은 회색 선 아이콘(색 없음) */
+#expertise .ex-icon{display:inline-block;width:26px;height:26px;margin-right:10px;vertical-align:-4px;color:#a6a6a6}
