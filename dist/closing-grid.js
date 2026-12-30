@@ -1,6 +1,6 @@
 // 마무리 장면 배경(2026-12-04): 메인 첫 화면과 같은 점 격자를 다시 써서 처음과 끝을 같은 언어로 닫습니다(수미상관).
 // 1) 배경 점 격자에 화면 가득 큰 "AX" 글자를 점으로 은은하게 새깁니다(메인 첫 화면 AX 글자와 짝, 이름이 묻히지 않도록 메인보다 옅게).
-// 2) 장면이 화면에 60% 이상 들어오면 이름·역할·여정·연락처가 차례로 떠오르고, 화면 이동이 멈추면 이름 정가운데에서 큰 물결이 한 번 퍼집니다.
+// 2) 장면이 화면에 60% 이상 들어오면 이름·역할·여정·연락처가 차례로 떠오르고, 첫 진입 큰 물결은 없습니다(2026-12-30 사용자 지시). 바로 3)의 반복 신호가 시작됩니다.
 //    화면 밖으로 완전히 나가면 다시 숨겨 두었다가 다음에 들어올 때 또 재생합니다.
 // 3) 여정 신호: 들어와 있는 동안 빛나는 점이 UX → DX → AX로 선을 따라 부드럽게 이동하고(DX를 지날 때 DX 점 둘레에 고리),
 //    AX에 닿는 순간 AX 점에 고리가 퍼지며 배경 점 격자에서 가속형 물결이 번집니다. 약 6초마다 반복합니다.
@@ -10,9 +10,9 @@ const host=document.querySelector('.closing-scene'),canvas=host&&host.querySelec
 if(host&&canvas){const ctx=canvas.getContext('2d');
  const reduced=matchMedia('(prefers-reduced-motion: reduce)'),wide=matchMedia('(min-width: 761px)');
  const anim=()=>wide.matches&&!reduced.matches;
- const GAP=12,BASE=.05,LETTER=.16,K=.11,DAMP=.8,WAVE=10,RIP=380,SIG_RIP=560,BIG_RIP=760,BIG_GAIN=1.5,SIG_MS=1800,SIG_EVERY=6000;
+ const GAP=12,BASE=.05,LETTER=.16,K=.11,DAMP=.8,WAVE=10,RIP=380,SIG_RIP=560,SIG_MS=1800,SIG_EVERY=6000;
  let w=0,h=0,cols=0,rows=0,ox=0,oy=0,dots=[],heat=new Float32Array(0),waved=[],ripples=[],raf=0,last=0,visible=false,dirty=true,moving=false,heatOn=false,nextSignal=0,shown=false,sig=null;
- const idx=(i,j)=>j*cols+i,rmax=rp=>rp.big?BIG_RIP:rp.k?SIG_RIP:RIP;
+ const idx=(i,j)=>j*cols+i,rmax=rp=>rp.k?SIG_RIP:RIP;
  const colorCache=new Map(),color=(q,a)=>{const k=Math.round(q*40)*1000+Math.round(Math.min(1,a)*200);let v=colorCache.get(k);if(!v){const qq=Math.round(q*40)/40,aa=Math.round(Math.min(1,a)*200)/200;v=`rgba(${Math.round(255-115*qq)},${Math.round(255-75*qq)},255,${aa})`;colorCache.set(k,v)}return v};
  const PLAIN=`rgba(255,255,255,${BASE})`,LETT=`rgba(255,255,255,${BASE+LETTER})`;
  // 큰 AX 글자: 화면 가운데에 실제 그려진 글자 모양의 상하좌우 끝 기준으로 정확히 가운데 맞춤
@@ -51,11 +51,10 @@ if(host&&canvas){const ctx=canvas.getContext('2d');
    if(shown&&now>nextSignal){fire();nextSignal=now+SIG_EVERY}
    if(ripples.length||heatOn){const decay=Math.pow(.955,dt/16.7);let any=false;for(let n=0;n<heat.length;n++){if(heat[n]>.001){heat[n]*=decay;any=true}else heat[n]=0}heatOn=any;if(any)dirty=true}
    if(waved.length){for(const d of waved){d.wv=0;d.wx=0;d.wy=0}waved=[];dirty=true;moving=true}
-   // 첫 물결(big): 반복 AX 물결처럼 일정한 속도로 퍼지고 끝부분만 빨리 옅어짐, 반복 물결보다 진하게(밝기 1.5배). 메인과 같은 값
-   for(const rp of ripples){const max=rmax(rp);rp.r+=dt*(rp.big?.34:rp.k?.32:.2);const amp=(1-rp.r/max)**(rp.fade||(rp.big?1.8:rp.k?1.1:2));if(amp<=0)continue;dirty=true;const band=rp.big?24:rp.k?22:14,i0=Math.max(0,Math.floor((rp.x-rp.r-band-ox)/GAP)),i1=Math.min(cols-1,Math.ceil((rp.x+rp.r+band-ox)/GAP)),j0=Math.max(0,Math.floor((rp.y-rp.r-band-oy)/GAP)),j1=Math.min(rows-1,Math.ceil((rp.y+rp.r+band-oy)/GAP));if(!rp.k)heatOn=true;else moving=true;
+   for(const rp of ripples){const max=rmax(rp);rp.r+=dt*(rp.k?.32:.2);const amp=(1-rp.r/max)**(rp.fade||(rp.k?1.1:2));if(amp<=0)continue;dirty=true;const band=rp.k?22:14,i0=Math.max(0,Math.floor((rp.x-rp.r-band-ox)/GAP)),i1=Math.min(cols-1,Math.ceil((rp.x+rp.r+band-ox)/GAP)),j0=Math.max(0,Math.floor((rp.y-rp.r-band-oy)/GAP)),j1=Math.min(rows-1,Math.ceil((rp.y+rp.r+band-oy)/GAP));if(!rp.k)heatOn=true;else moving=true;
     for(let j=j0;j<=j1;j++)for(let i=i0;i<=i1;i++){const n=idx(i,j),d=dots[n],ex=d.x-rp.x,ey=d.y-rp.y,dist=Math.sqrt(ex*ex+ey*ey),dd=Math.abs(dist-rp.r);if(dd>=band)continue;const f=1-dd/band;
      if(!rp.k){heat[n]=Math.min(1,Math.max(heat[n],amp*f));continue}
-     const v=amp*f*f*(rp.big?BIG_GAIN:1);if(!d.wv)waved.push(d);if(v>d.wv)d.wv=v;if(dist>.01){const o=WAVE*v;d.wx+=ex/dist*o;d.wy+=ey/dist*o}}}
+     const v=amp*f*f;if(!d.wv)waved.push(d);if(v>d.wv)d.wv=v;if(dist>.01){const o=WAVE*v;d.wx+=ex/dist*o;d.wy+=ey/dist*o}}}
    if(ripples.length)ripples=ripples.filter(rp=>rp.r<rmax(rp));
    if(moving){let any=false;for(const d of dots){const tx=d.wx,ty=d.wy;
      if(d.vx||d.vy||tx!==d.dx||ty!==d.dy){const nvx=(d.vx+(tx-d.dx)*K)*DAMP,nvy=(d.vy+(ty-d.dy)*K)*DAMP;if(Math.abs(nvx)<.005&&Math.abs(nvy)<.005&&Math.abs(tx-d.dx)<.02&&Math.abs(ty-d.dy)<.02){d.vx=d.vy=0;d.dx=tx;d.dy=ty;dirty=true}else{d.vx=nvx;d.vy=nvy;d.dx+=nvx;d.dy+=nvy;dirty=true;any=true}}}moving=any}}
@@ -68,10 +67,8 @@ if(host&&canvas){const ctx=canvas.getContext('2d');
  const items=[...host.querySelectorAll('.cl-item')];items.forEach((e,i)=>e.style.setProperty('--cl-d',`${i*75}ms`));
  const stop=()=>{if(sig)sig.cancel();steps.forEach(li=>li.classList.remove('hit'))};
  const setMode=()=>{host.classList.toggle('cl-anim',anim());if(!anim()){host.classList.remove('is-in');shown=false;stop();ripples=[];heat.fill(0);for(const d of dots){d.dx=d.dy=d.vx=d.vy=d.wv=d.wx=d.wy=0}dirty=true;draw()}else run()};
- // 첫 신호는 등장 연출(흐름 선이 차오르는 1.65초)이 끝난 뒤 출발
- const arrive=()=>{if(shown||!anim())return;shown=true;host.classList.add('is-in');nextSignal=performance.now()+2600;run();
-  // 큰 물결은 화면 이동이 완전히 멈춘 뒤 시작합니다(이동과 겹치면 끊겨 보임).
-  let y=scrollY,still=0;const wait=()=>{if(!shown)return;if(scrollY===y)still++;else{y=scrollY;still=0}if(still<4){requestAnimationFrame(wait);return}const p=centerOf('.closing-name');ripples.push({x:p.x,y:p.y,r:0,k:1,big:1});nextSignal=performance.now()+1900;moving=true;dirty=true;run()};requestAnimationFrame(wait)};
+ // 첫 신호는 흐름 선이 차오르는 도중에 바로 출발해 선을 뒤따라갑니다.
+ const arrive=()=>{if(shown||!anim())return;shown=true;host.classList.add('is-in');nextSignal=performance.now()+900;run();};
  new IntersectionObserver(es=>{for(const e of es){visible=e.isIntersecting;if(e.intersectionRatio>=.6)arrive();else if(!e.isIntersecting&&shown){shown=false;host.classList.remove('is-in');stop()}}if(visible)run()},{threshold:[0,.6]}).observe(host);
  document.addEventListener('visibilitychange',run);reduced.addEventListener('change',setMode);wide.addEventListener('change',setMode);
  new ResizeObserver(resize).observe(canvas);document.fonts&&document.fonts.ready.then(()=>{markLetters();baseOk=false;dirty=true;draw()});resize();setMode()}
