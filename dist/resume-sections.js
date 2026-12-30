@@ -37,7 +37,7 @@ addEventListener('scroll',request,{passive:true});addEventListener('resize',requ
 (()=>{const reduced=matchMedia('(prefers-reduced-motion: reduce)'),wide=matchMedia('(min-width: 761px)');const defs=[
  {sec:'#expertise',type:'cover',items:'.resume-title>.kicker,.resume-title>h2,.expertise-item'},
  {sec:'#impact',type:'reveal',fg:'#expertise',items:'.resume-title>.kicker,.resume-title>h2,.impact-sum li'},
- {sec:'#education',type:'reveal',fg:'.tools-section',items:'.resume-title>.kicker,.resume-title>h2,.degree-tag,.degree-school h3,.degree-inline,.degree-extra,.degree-definition-label,.degree-explanation>p,.engineering-process>div,.engineering-process>i'},
+ {sec:'#education',type:'reveal',fg:'.tools-section',items:'.resume-title>.kicker,.resume-title>h2,.cert-name h3,.cert-inline,.ov-facts>div,.ov-kpi,.cert-definition-label,.cert-explanation>p,.cert-process>div,.cert-process>i,.ov-chain'},
  {sec:'#career',type:'cover',slow:true,native:true,items:'.resume-title>.kicker,.resume-title>h2,.career-record'},
  {sec:'#certifications',type:'reveal',fg:'#career',items:'.resume-title>.kicker,.resume-title>h2,.lead-steps,.cert-tag,.cert-name h3,.cert-inline,.ov-facts>div,.ov-kpi,.cert-definition-label,.cert-explanation>p,.cert-process>div,.cert-process>i,.ov-chain'},
  {sec:'#certifications-2',type:'reveal',fg:'#project-records',items:'.resume-title>.kicker,.resume-title>h2,.lead-steps,.cert-tag,.cert-name h3,.cert-inline,.ov-facts>div,.ov-kpi,.cert-definition-label,.cert-explanation>p,.cert-process>div,.cert-process>i,.ov-chain'},
