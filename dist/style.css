@@ -1608,3 +1608,20 @@ section#project-records .mp-row.has-page .mp-link:before{margin-left:10px}
 :is(#certifications,#certifications-2,#certifications-3,#overseas) .lead-title .lead-steps button:is(button,.is-on,:hover){margin-left:0;border-width:1px;border-color:transparent!important;box-shadow:none!important;transition:color .25s ease}
 :is(#certifications,#certifications-2,#certifications-3,#overseas) .lead-title .lead-steps button+button:before{content:'';position:absolute;left:-1px;top:14px;bottom:16px;width:1px;background:rgba(255,255,255,.2);transition:opacity .2s ease}
 :is(#certifications,#certifications-2,#certifications-3,#overseas) .lead-title .lead-steps button.is-on:before,:is(#certifications,#certifications-2,#certifications-3,#overseas) .lead-title .lead-steps button.is-on+button:before{opacity:0}
+
+/* 전체 프로젝트 분류 버튼(2026-12-30): 제목 줄 오른쪽 끝, 글자 버튼 + 개수. 고른 항목만 검정 굵게 + 영역 색 밑줄 */
+.mp-filter{position:absolute;right:0;bottom:4px;display:flex;gap:28px}
+.mp-filter button{appearance:none;display:inline-flex;align-items:baseline;gap:6px;padding:8px 0;border:0;border-bottom:2px solid transparent;background:none;font:500 16px/1.4 'Pretendard Variable',Pretendard,sans-serif;letter-spacing:-.02em;color:#777;cursor:pointer;transition:color .15s ease,border-color .15s ease}
+.mp-filter span{font-size:13px;font-weight:400;color:#8a8a8a;font-variant-numeric:tabular-nums}
+.mp-filter button[aria-pressed=true]{color:#111;font-weight:700;border-color:var(--section-accent)}
+.mp-filter button[aria-pressed=true] span{color:var(--section-accent)}
+@media(hover:hover){.mp-filter button:hover{color:#111}}
+.mp-filter button:focus-visible{outline:2px solid var(--section-accent);outline-offset:4px}
+@media(max-width:760px){.mp-filter{display:none}}
+#project-records .mp-row.is-out{display:none!important}
+#project-records[data-filter] .mp-toggle{display:none!important}
+#project-records[data-filter] .mp-row{padding-bottom:7.5px!important}
+#project-records[data-filter] .mp-row.is-end{padding-bottom:26px!important}
+#project-records[data-filter] .mp-row::before{display:none!important}
+#project-records[data-filter] .mp-row:has(.mp-year-first)::before{display:block!important;left:0}
+#project-records .mp-row.is-top::before{background:#111!important}
