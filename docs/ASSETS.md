@@ -30,3 +30,4 @@
 ## 2026-12-30 변경
 - `key-results.mp4`, `m/key-results.mp4`: 기존 UIX9 사이트의 배경 모션(`uix9-motion.mp4`, git 이력)에서 12초를 잘라 만든 역량별 핵심 성과 배경.
 - `og.jpg`: 첫 화면을 캡처한 링크 공유 이미지.
+- `profile/p*.webp`: 승인된 `profile-cutout.webp`를 9개 크기로 줄이고 약하게 선명 처리한 표시용 파일(얼굴·옷 변경 없음). 브라우저가 화면에 맞는 크기를 고릅니다.
