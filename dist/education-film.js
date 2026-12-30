@@ -5,7 +5,7 @@
 // 2) 처음 접속할 때 여러 영상을 한꺼번에 받던 문제: 첫 화면 연출이 끝난 뒤 화면 순서대로 하나씩 끝까지 받고(지금 보이는 영상은 순서와 관계없이 바로),
 //    다 받은 영상만 재생해 받는 도중 끊기지 않게 합니다.
 const reduced=matchMedia('(prefers-reduced-motion: reduce)');
-const items=[['.education-work-video','#education'],['.cert-work-video','#certifications'],['.cert-work-video-2','#certifications-2'],['.cert-work-video-3','#certifications-3'],['.overseas-work-video','#overseas']].map(([vs,ss])=>({video:document.querySelector(vs),sec:document.querySelector(ss),visible:false,state:0})).filter(it=>it.video&&it.sec);
+const items=[['.overseas-work-video','#overseas'],['.cert-work-video-2','#certifications-2'],['.cert-work-video','#certifications'],['.cert-work-video-3','#certifications-3'],['.education-work-video','#education']].map(([vs,ss])=>({video:document.querySelector(vs),sec:document.querySelector(ss),visible:false,state:0})).filter(it=>it.video&&it.sec);
 let busy=false,queued=false;
 const shown=it=>getComputedStyle(it.video).display!=='none';
 const sync=it=>{if(it.visible&&!document.hidden&&!reduced.matches&&it.state===2)it.video.play().catch(()=>{});else it.video.pause()};

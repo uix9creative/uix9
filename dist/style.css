@@ -1331,16 +1331,16 @@ section.sec-snap,section.sec-snap *{transition:none!important;animation:none!imp
 /* 1) 영역 색: 메인은 메인 파랑(#4088ff), 이후 영역은 7색(빨·주·노·초·파·남·보)을 메뉴 순서대로 반복 */
 :root{--c-main:#4088ff;--c-1:#ff2d20;--c-2:#ff7a1a;--c-3:#ffde00;--c-4:#00c853;--c-5:#0057ff;--c-6:#6f6bff;--c-7:#8a2be2}
 #expertise{--section-accent:var(--c-1)!important}
-#education{--section-accent:var(--c-2)!important}
+#education{--section-accent:var(--c-3)!important}
 #career{--section-accent:var(--c-3)!important}
-#certifications{--section-accent:var(--c-4)!important}
-#project-records{--section-accent:var(--c-5)!important}
-#certifications-2{--section-accent:var(--c-6)!important}
-#awards{--section-accent:var(--c-7)!important}
+#certifications{--section-accent:var(--c-6)!important}
+#project-records{--section-accent:var(--c-4)!important}
+#certifications-2{--section-accent:var(--c-4)!important}
+#awards{--section-accent:var(--c-2)!important}
 #certifications-3{--section-accent:var(--c-1)!important}
-#tech-stack{--section-accent:var(--c-2)!important}
-#overseas{--section-accent:var(--c-3)!important}
-#method{--section-accent:var(--c-4)!important}
+#tech-stack{--section-accent:var(--c-7)!important}
+#overseas{--section-accent:var(--c-2)!important}
+#method{--section-accent:var(--c-5)!important}
 :is(#expertise,#education,#career,#certifications,#project-records,#certifications-2,#awards,#certifications-3,#tech-stack,#overseas,#method,#ax-award) .resume-title .kicker:before,
 :is(#expertise,#education,#career,#certifications,#project-records,#certifications-2,#awards,#certifications-3,#tech-stack,#overseas,#method,#ax-award) :is(.resume-title,.methodology-heading) .kicker:before,
 :is(#expertise,#education,#career,#certifications,#project-records,#certifications-2,#awards,#certifications-3,#tech-stack,#overseas,#method,#ax-award) :is(.resume-title,.methodology-heading) h2:after{background:var(--section-accent)!important}
@@ -1576,3 +1576,22 @@ section#project-records .mp-row.has-page .mp-link:before{margin-left:10px}
    대표 프로젝트 5개 탭(#certifications-2) · 대표 수상 성과에 AX 경진대회 합침(#certifications-3) · 주요 업무 성과(#overseas: 투자 승인 2건 + 해외 개발) · AX 경진대회 단독 영역과 상세 페이지 삭제 */
 /* 마지막 묶음(AX 프로세스)은 뒤에서 드러나는 화면 없이 머무는 구간 뒤 마무리 장면이 올라옵니다. */
 @media(min-width:761px) and (prefers-reduced-motion:no-preference){.resume-foreground>.shutter-stage.is-last{height:calc(var(--fg-height,100svh) + var(--dwell,0px))!important}}
+
+/* ===== 영역 순서 변경(2026-12-30): 모든 묶음을 .shutter-stage로 통일 ===== */
+.shutter-stage>.education-section{background:#101113;color:#eee}
+@media(min-width:761px){.shutter-stage>.education-section{padding-top:80px;isolation:isolate}}
+.shutter-stage .expertise-six{background:#f7f7f7;width:100%}
+/* AX 프로세스 6단계 */
+@media(min-width:1101px){#method .method-steps{grid-template-columns:repeat(6,minmax(0,1fr));column-gap:22px}}
+/* 핵심 성과 요약(주요 업무 성과 첫 탭) */
+.impact-sum{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 40px}
+.impact-sum li{display:flex;flex-direction:column;padding:34px 0 46px;border-top:1px solid rgba(255,255,255,.22)}
+.impact-sum strong{font-size:84px;line-height:1.1;font-weight:700;letter-spacing:-.04em;color:#f1f1f1}
+.impact-sum strong span{font-size:42px;margin-left:4px;color:var(--section-accent)}
+.impact-sum b{margin-top:14px;font-size:20px;font-weight:600;letter-spacing:-.02em;color:#f1f1f1}
+.impact-sum small{margin-top:4px;font-size:15px;color:#a9acb3}
+/* 대표 프로젝트 탭 6개를 한 줄에 */
+#certifications-2 .lead-title .lead-steps{flex-wrap:nowrap}
+#certifications-2 .lead-steps button{padding-left:14px!important;padding-right:14px!important}
+/* 파랑은 형광펜 밑줄이 진해 글자가 묻히므로 옅게 */
+#method .method-step h3{background-image:linear-gradient(transparent 58%,color-mix(in srgb,var(--section-accent) 26%,transparent) 58%,color-mix(in srgb,var(--section-accent) 26%,transparent) 92%,transparent 92%)!important}

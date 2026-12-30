@@ -7,13 +7,13 @@ const span=m=>[m>=12?`${Math.floor(m/12)}년`:'',m%12?`${m%12}개월`:''].filter
 const live=p=>$$('[data-live-since]',p).forEach(e=>{const [y,m]=e.dataset.liveSince.split('.').map(Number),c=seoulCalendar();e.textContent=span((c.year-y)*12+c.month-m+1)});live(document);
 
 // 위쪽 막대: 배경과 진행 표시(지금 영역 색)
-const bar=$('.bar'),areas=$$('section,.edu,footer');let q=0;
+const bar=$('.bar'),areas=$$('section,footer');let q=0;
 const onScroll=()=>{q=0;const y=scrollY,max=document.documentElement.scrollHeight-innerHeight;bar.classList.toggle('on',y>24);bar.style.setProperty('--p',max>0?Math.min(1,y/max):0);
  const now=areas.filter(a=>a.getBoundingClientRect().top<innerHeight*.5).pop();if(now)bar.style.setProperty('--now',getComputedStyle(now).getPropertyValue('--ac'))};
 addEventListener('scroll',()=>{if(!q)q=requestAnimationFrame(onScroll)},{passive:true});onScroll();
 
 // 등장
-const rise=$$('.exp li,.awards li,.intern,.edu-main,.edu-why li,.edu-sub,.steps li,.fl h3,.all,.contact');
+const rise=$$('.exp li,.sum,.awards li,.intern,.edu-main,.edu-why li,.edu-sub,.steps li,.fl h3,.all,.contact');
 if('IntersectionObserver' in window&&!calm.matches){const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{rootMargin:'0px 0px -6% 0px'});rise.forEach(e=>{e.classList.add('rise');io.observe(e)})}
 
 // 자세한 내용은 웹 화면(index.html)에서 읽어 옵니다: 문구를 두 번 관리하지 않기 위함입니다.
