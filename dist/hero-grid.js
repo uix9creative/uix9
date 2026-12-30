@@ -101,6 +101,7 @@ if(host&&canvas){const ctx=canvas.getContext('2d');const reduced=matchMedia('(pr
  // 첫 진입 연출이 끝나면(hero-intro.js의 hero-intro-done) AX 글자 가운데에서 클릭 물결보다 크고(반경 760px, 클릭 520px) 진한(밝기 1.6배) 물결이 한 번 번집니다(2026-12-04 사용자 지시).
  document.addEventListener('hero-intro-done',()=>{if(reduced.matches)return;const c=axC||{x:w/2,y:h/2};nextRipple=performance.now()+3000;/* 2026-12-04 사용자 지시: 첫 화면의 시작 물결은 이후 연출과 겹쳐 제거. 진입 연출이 끝나고 3초 뒤부터 AX 반복 물결 */setTimeout(relayout,900)});/* 사진 확대 연출이 끝난 뒤 AX 기준점을 한 번 더 확정해, 이후에는 위치가 바뀌지 않게 합니다 */
  host.addEventListener('pointerleave',()=>{user=false;orbitT0=0;tpx=tpy=0;if(axC){mx=axC.x;my=axC.y;active=true}else active=false;moving=true;run()});
- new IntersectionObserver(es=>{visible=es[0].isIntersecting;if(visible)run()},{threshold:0}).observe(host);
+ // 첫 화면은 고정(sticky)돼 있어 본문이 위를 다 덮은 뒤에도 '보임'으로 판정됩니다. 스크롤이 첫 화면 높이를 지나면 멈춰, 다른 화면의 움직임이 끊기지 않게 합니다(2026-12-30).
+ const seen=()=>{visible=scrollY<host.offsetHeight;if(visible)run()};addEventListener('scroll',seen,{passive:true});addEventListener('resize',seen,{passive:true});addEventListener('pageshow',seen);seen();
  document.addEventListener('visibilitychange',run);
  new ResizeObserver(resize).observe(canvas);const pi=host.querySelector('.hero-portrait img');const relayout=()=>{markLetters();markMask();letters=dots.filter(d=>d.l&&!d.hid);setAx();dirty=true;moving=true;draw()};if(pi&&!pi.complete)pi.addEventListener('load',relayout,{once:true});addEventListener('load',relayout);document.fonts&&document.fonts.ready.then(relayout);setTimeout(relayout,9500);resize();run()}

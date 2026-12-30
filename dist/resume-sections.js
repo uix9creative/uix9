@@ -134,9 +134,11 @@ addEventListener('resize',()=>{update();paint();fitLab()},{passive:true});setTim
 // 선택된 탭 아래만 비워 둔 녹색 기준선: 선택 탭의 좌우 위치를 --l/--r로 넘깁니다.
 const line=()=>{const b=steps[cur];if(!bar||!b)return;bar.style.setProperty('--l',b.offsetLeft+'px');bar.style.setProperty('--r',(b.offsetLeft+b.offsetWidth)+'px')};
 const set=k=>{cur=k;cases.forEach((c,i)=>{c.classList.toggle('is-on',i===k);if(i===k)c.removeAttribute('aria-hidden');else c.setAttribute('aria-hidden','true')});steps.forEach((b,i)=>{b.classList.toggle('is-on',i===k);b.setAttribute('aria-selected',String(i===k));b.tabIndex=i===k?0:-1});line()};
-steps.forEach((b,i)=>{b.addEventListener('click',()=>set(i));b.addEventListener('keydown',e=>{if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();const n=(i+(e.key==='ArrowRight'?1:steps.length-1))%steps.length;steps[n].focus();set(n)}})});
+// 첫 배치·창 크기 변경 때는 바로 놓고, 탭을 누를 때만 테두리가 미끄러지듯 이동합니다.
+let moving=0;const go=k=>{bar.classList.add('is-ready');set(k);clearTimeout(moving);moving=setTimeout(()=>bar.classList.remove('is-ready'),400)};
+steps.forEach((b,i)=>{b.addEventListener('click',()=>go(i));b.addEventListener('keydown',e=>{if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();const n=(i+(e.key==='ArrowRight'?1:steps.length-1))%steps.length;steps[n].focus();go(n)}})});
 // 탭 너비 통일: 모든 탭을 굵게 했을 때의 가장 긴 탭 폭 + 여유 16px로 맞춰(글꼴 차이로 줄바꿈되지 않게), 선택(굵게)해도 탭 크기가 변하지 않게 합니다.
-const fit=()=>{if(!bar)return;bar.style.removeProperty('--tab-w');steps.forEach(b=>b.style.fontWeight='600');const w=Math.ceil(Math.max(...steps.map(b=>Math.max(b.getBoundingClientRect().width,b.scrollWidth))))+16;steps.forEach(b=>b.style.fontWeight='');bar.style.setProperty('--tab-w',w+'px');line()};
+const fit=()=>{if(!bar)return;bar.classList.remove('is-ready');bar.style.removeProperty('--tab-w');steps.forEach(b=>b.style.fontWeight='600');const w=Math.ceil(Math.max(...steps.map(b=>Math.max(b.getBoundingClientRect().width,b.scrollWidth))))+16;steps.forEach(b=>b.style.fontWeight='');bar.style.setProperty('--tab-w',w+'px');line()};
 addEventListener('resize',fit,{passive:true});addEventListener('load',fit);if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fit);set(0);fit()});
 
 // 현재 재직 중인 경력의 근무 기간: 시작월부터 이번 달까지(시작월·이번 달 포함) 개월 수를 계산해 "○년 ○개월"로 표시합니다.

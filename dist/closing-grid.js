@@ -1,6 +1,6 @@
 // 마무리 장면 배경(2026-12-04): 메인 첫 화면과 같은 점 격자를 다시 써서 처음과 끝을 같은 언어로 닫습니다(수미상관).
 // 1) 배경 점 격자에 화면 가득 큰 "AX" 글자를 점으로 은은하게 새깁니다(메인 첫 화면 AX 글자와 짝, 이름이 묻히지 않도록 메인보다 옅게).
-// 2) 장면이 화면에 60% 이상 들어오면 이름 정가운데에서 큰 물결이 한 번 퍼지고(가속형), 이름·역할·여정·연락처가 차례로 떠오릅니다.
+// 2) 장면이 화면에 60% 이상 들어오면 이름·역할·여정·연락처가 차례로 떠오르고, 화면 이동이 멈추면 이름 정가운데에서 큰 물결이 한 번 퍼집니다.
 //    화면 밖으로 완전히 나가면 다시 숨겨 두었다가 다음에 들어올 때 또 재생합니다.
 // 3) 여정 신호: 들어와 있는 동안 빛나는 점이 UX → DX → AX로 선을 따라 부드럽게 이동하고(DX를 지날 때 DX 점 둘레에 고리),
 //    AX에 닿는 순간 AX 점에 고리가 퍼지며 배경 점 격자에서 가속형 물결이 번집니다. 약 6초마다 반복합니다.
@@ -21,14 +21,19 @@ if(host&&canvas){const ctx=canvas.getContext('2d');
   const m=o.measureText('AX'),asc=m.actualBoundingBoxAscent||size*.72,desc=m.actualBoundingBoxDescent||0,lx=m.actualBoundingBoxLeft||0,rx=m.actualBoundingBoxRight||0;
   o.fillText('AX',w/2-(rx-lx)/2,h/2+(asc-desc)/2);const img=o.getImageData(0,0,off.width,off.height).data;
   for(const d of dots){const x=Math.round(d.x),y=Math.round(d.y);if(x>=0&&y>=0&&x<off.width&&y<off.height)d.l=img[(y*off.width+x)*4+3]>128?1:0}};
- const build=()=>{cols=Math.ceil(w/GAP);rows=Math.ceil(h/GAP);ox=(w-(cols-1)*GAP)/2;oy=(h-(rows-1)*GAP)/2;dots=[];for(let j=0;j<rows;j++)for(let i=0;i<cols;i++)dots.push({x:ox+i*GAP,y:oy+j*GAP,dx:0,dy:0,vx:0,vy:0,wv:0,wx:0,wy:0,l:0});heat=new Float32Array(dots.length);waved=[];markLetters();dirty=true};
+ const build=()=>{cols=Math.ceil(w/GAP);rows=Math.ceil(h/GAP);ox=(w-(cols-1)*GAP)/2;oy=(h-(rows-1)*GAP)/2;dots=[];for(let j=0;j<rows;j++)for(let i=0;i<cols;i++)dots.push({x:ox+i*GAP,y:oy+j*GAP,dx:0,dy:0,vx:0,vy:0,wv:0,wx:0,wy:0,l:0});heat=new Float32Array(dots.length);waved=[];markLetters();baseOk=false;dirty=true};
  // 기준점: 캔버스 안에서 요소의 가운데
  const centerOf=sel=>{const e=host.querySelector(sel);if(!e)return {x:w/2,y:h/2};const c=canvas.getBoundingClientRect(),r=e.getBoundingClientRect();return {x:r.left-c.left+r.width/2,y:r.top-c.top+r.height/2}};
- const draw=()=>{ctx.clearRect(0,0,w,h);const plain=new Path2D(),letter=new Path2D();
-  for(let n=0;n<dots.length;n++){const d=dots[n],px=d.x+d.dx,py=d.y+d.dy,mm=d.dx*d.dx+d.dy*d.dy,m=mm>0?Math.min(1,Math.sqrt(mm)/WAVE):0,hq=d.wv>heat[n]?d.wv:heat[n];
-   if(m<.01&&hq<.01){const P=d.l?letter:plain,r=d.l?1:.7;P.moveTo(px+r,py);P.arc(px,py,r,0,6.2832);continue}
-   const a=BASE+LETTER*d.l+.17*m+.75*hq,r=.7+.3*d.l+.6*m+1.1*hq;ctx.fillStyle=color(hq,a);ctx.beginPath();ctx.arc(px,py,r,0,6.2832);ctx.fill()}
-  ctx.fillStyle=PLAIN;ctx.fill(plain);ctx.fillStyle=LETT;ctx.fill(letter)};
+ // 멈춰 있는 점은 미리 그려 둔 한 장(base)을 재사용하고, 움직이거나 빛나는 점만 밝기·크기 단계별로 묶어 다시 그립니다(2026-12-30, 물결이 퍼질 때 끊기던 문제).
+ const base=document.createElement('canvas'),QL=16;let baseOk=false;
+ const paintBase=()=>{base.width=canvas.width;base.height=canvas.height;const b=base.getContext('2d'),ratio=w?canvas.width/w:1;b.setTransform(ratio,0,0,ratio,0,0);
+  for(const l of [0,1]){b.fillStyle=l?LETT:PLAIN;b.beginPath();for(const d of dots){if(d.l!==l)continue;const r=l?1:.7;b.moveTo(d.x+r,d.y);b.arc(d.x,d.y,r,0,6.2832)}b.fill()}baseOk=true};
+ const draw=()=>{if(!w||!h||!canvas.width)return;if(!baseOk)paintBase();ctx.globalCompositeOperation='copy';ctx.drawImage(base,0,0,w,h);ctx.globalCompositeOperation='source-over';
+  const groups=new Map(),holes=new Path2D();let any=false;
+  for(let n=0;n<dots.length;n++){const d=dots[n],mm=d.dx*d.dx+d.dy*d.dy,m=mm>0?Math.min(1,Math.sqrt(mm)/WAVE):0,hq=d.wv>heat[n]?d.wv:heat[n];if(m<.01&&hq<.01)continue;
+   any=true;holes.rect(d.x-2,d.y-2,4,4);const mk=Math.round(m*QL),hk=Math.round(hq*QL),key=(mk*(QL+1)+hk)*2+d.l;let g=groups.get(key);if(!g){g={p:new Path2D(),c:color(hk/QL,BASE+LETTER*d.l+.17*mk/QL+.75*hk/QL),r:.7+.3*d.l+.6*mk/QL+1.1*hk/QL};groups.set(key,g)}
+   const px=d.x+d.dx,py=d.y+d.dy;g.p.moveTo(px+g.r,py);g.p.arc(px,py,g.r,0,6.2832)}
+  if(!any)return;ctx.globalCompositeOperation='destination-out';ctx.fillStyle='#000';ctx.fill(holes);ctx.globalCompositeOperation='source-over';for(const g of groups.values()){ctx.fillStyle=g.c;ctx.fill(g.p)}};
  // 여정 신호: 선을 따라 이동하는 빛 점(구간마다 일정 속도, DX 이후 구간이 더 빨라 가속처럼 보임)
  const flow=host.querySelector('.closing-flow'),steps=flow?[...flow.querySelectorAll('li')]:[];
  const dot=flow&&Object.assign(document.createElement('b'),{className:'closing-signal'});if(dot){dot.setAttribute('aria-hidden','true');flow.appendChild(dot)}
@@ -64,7 +69,9 @@ if(host&&canvas){const ctx=canvas.getContext('2d');
  const stop=()=>{if(sig)sig.cancel();steps.forEach(li=>li.classList.remove('hit'))};
  const setMode=()=>{host.classList.toggle('cl-anim',anim());if(!anim()){host.classList.remove('is-in');shown=false;stop();ripples=[];heat.fill(0);for(const d of dots){d.dx=d.dy=d.vx=d.vy=d.wv=d.wx=d.wy=0}dirty=true;draw()}else run()};
  // 첫 신호는 등장 연출(흐름 선이 차오르는 1.65초)이 끝난 뒤 출발
- const arrive=()=>{if(shown||!anim())return;shown=true;host.classList.add('is-in');const p=centerOf('.closing-name');ripples.push({x:p.x,y:p.y,r:0,k:1,big:1});nextSignal=performance.now()+1900;moving=true;dirty=true;run()};
+ const arrive=()=>{if(shown||!anim())return;shown=true;host.classList.add('is-in');nextSignal=performance.now()+2600;run();
+  // 큰 물결은 화면 이동이 완전히 멈춘 뒤 시작합니다(이동과 겹치면 끊겨 보임).
+  let y=scrollY,still=0;const wait=()=>{if(!shown)return;if(scrollY===y)still++;else{y=scrollY;still=0}if(still<4){requestAnimationFrame(wait);return}const p=centerOf('.closing-name');ripples.push({x:p.x,y:p.y,r:0,k:1,big:1});nextSignal=performance.now()+1900;moving=true;dirty=true;run()};requestAnimationFrame(wait)};
  new IntersectionObserver(es=>{for(const e of es){visible=e.isIntersecting;if(e.intersectionRatio>=.6)arrive();else if(!e.isIntersecting&&shown){shown=false;host.classList.remove('is-in');stop()}}if(visible)run()},{threshold:[0,.6]}).observe(host);
  document.addEventListener('visibilitychange',run);reduced.addEventListener('change',setMode);wide.addEventListener('change',setMode);
- new ResizeObserver(resize).observe(canvas);document.fonts&&document.fonts.ready.then(()=>{markLetters();dirty=true;draw()});resize();setMode()}
+ new ResizeObserver(resize).observe(canvas);document.fonts&&document.fonts.ready.then(()=>{markLetters();baseOk=false;dirty=true;draw()});resize();setMode()}

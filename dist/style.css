@@ -1548,8 +1548,6 @@ section#project-records .mp-row.has-page .mp-link:before{margin-left:10px}
 .closing-contact{list-style:none;margin:76px 0 0;padding:0;display:flex;gap:44px}
 .closing-contact a{display:inline-flex;align-items:center;gap:7px;color:#fff;font-size:15px;font-weight:500;text-decoration:none;transition:color .25s ease}
 .closing-contact svg{width:19px;height:19px;fill:none;stroke:#7d7d7d;transition:stroke .25s ease;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;flex:none}
-.closing-contact a:hover,.closing-contact a:focus-visible{color:var(--section-accent)}
-.closing-contact a:hover svg,.closing-contact a:focus-visible svg{stroke:var(--section-accent)}
 .closing-contact a:hover span,.closing-contact a:focus-visible span{text-decoration:underline 1px;text-underline-offset:5px}
 .closing-copy{position:absolute;left:0;right:0;bottom:40px;z-index:1;margin:0;text-align:center;color:#7d7d7d;font-size:13px;pointer-events:none}
 /* 도착 등장(데스크톱·동작 줄이기 해제에서만 closing-grid.js가 .cl-anim을 붙임): 가이드 5장 등장 값과 같음 */
@@ -1603,3 +1601,12 @@ section#project-records .mp-row.has-page .mp-link:before{margin-left:10px}
 
 /* 2026-12-30 전문 역량 아이콘: 제목 바로 왼쪽의 작은 옅은 회색 선 아이콘(색 없음) */
 #expertise .ex-icon{display:inline-block;width:26px;height:26px;margin-right:10px;vertical-align:-4px;color:#a6a6a6}
+
+/* 2026-12-30 사례 탭: 선택 테두리를 탭마다 그리지 않고 하나만 두어 기준선과 함께 옮김(이전 탭에 테두리가 남아 보이던 문제) */
+@property --l{syntax:'<length>';inherits:true;initial-value:0px}
+@property --r{syntax:'<length>';inherits:true;initial-value:0px}
+:is(#certifications,#certifications-2,#certifications-3,#overseas) .lead-title .lead-steps.is-ready{transition:--l .32s cubic-bezier(.3,.7,.2,1),--r .32s cubic-bezier(.3,.7,.2,1)!important}
+:is(#certifications,#certifications-2,#certifications-3,#overseas) .lead-title .lead-steps:after{content:'';position:absolute;left:var(--l);top:0;bottom:0;width:calc(var(--r) - var(--l));border:1px solid var(--section-accent);border-bottom:0;pointer-events:none}
+:is(#certifications,#certifications-2,#certifications-3,#overseas) .lead-title .lead-steps button:is(button,.is-on,:hover){margin-left:0;border-width:1px;border-color:transparent!important;box-shadow:none!important;transition:color .25s ease}
+:is(#certifications,#certifications-2,#certifications-3,#overseas) .lead-title .lead-steps button+button:before{content:'';position:absolute;left:-1px;top:14px;bottom:16px;width:1px;background:rgba(255,255,255,.2);transition:opacity .2s ease}
+:is(#certifications,#certifications-2,#certifications-3,#overseas) .lead-title .lead-steps button.is-on:before,:is(#certifications,#certifications-2,#certifications-3,#overseas) .lead-title .lead-steps button.is-on+button:before{opacity:0}
