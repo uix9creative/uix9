@@ -37,7 +37,7 @@ section:not(.hero){padding:72px var(--gut) 76px}
 .all:active,.more:active{opacity:.7}
 /* 전문 역량 */
 .exp li{display:flex;gap:16px;padding:16px 0;border-top:1px solid var(--line)}.exp li:last-child{border-bottom:1px solid var(--line)}
-.ex-icon{display:inline-block;width:18px;height:18px;margin-right:6px;vertical-align:-3px;color:#a6a6a6}.exp b{flex:0 0 18px;font-size:13px;line-height:26px;color:var(--ac);font-weight:600}.exp h3{font-size:16px;line-height:26px;font-weight:600;letter-spacing:-.03em}.exp p{color:#555;font-size:14px;line-height:1.55}
+.ex-icon{display:inline-block;width:15px;height:15px;margin-right:5px;vertical-align:-1.5px;color:#a6a6a6}.exp b{flex:0 0 18px;font-size:13px;line-height:26px;color:var(--ac);font-weight:600}.exp h3{font-size:16px;line-height:26px;font-weight:600;letter-spacing:-.03em}.exp p{color:#555;font-size:14px;line-height:1.55}
 /* 위로 쌓이는 카드: 한 장씩 화면에 멈추고 다음 카드가 덮으며 올라옵니다. 화면보다 긴 카드는 끝까지 보인 뒤 멈춥니다(--top은 m.js). */
 .stack{display:grid;gap:40px}
 .sum{padding:12px 26px;border-radius:22px;background:rgba(20,22,27,.8)}.sum li{display:grid;grid-template-columns:1fr auto;gap:2px 14px;align-items:baseline;padding:18px 0}.sum li+li{border-top:1px solid var(--line)}.sum small{grid-column:1/-1;font-size:12px;color:#a9acb3}.sum small:first-child{color:#d9dbe0}.sum b,.sum strong{font-size:16px;line-height:1.5;font-weight:600;letter-spacing:-.03em}.sum strong{color:var(--ac);font-weight:700}

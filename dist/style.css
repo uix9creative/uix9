@@ -1594,7 +1594,7 @@ section#project-records .mp-row.has-page .mp-link:before{margin-left:10px}
 .impact-sum em i{margin-right:10px;font-size:13px;font-style:normal;color:var(--section-accent)}
 
 /* 2026-12-30 전문 역량 아이콘: 제목 바로 왼쪽의 작은 옅은 회색 선 아이콘(색 없음) */
-#expertise .ex-icon{display:inline-block;width:26px;height:26px;margin-right:10px;vertical-align:-4px;color:#a6a6a6}
+#expertise .ex-icon{display:inline-block;width:20px;height:20px;margin-right:9px;vertical-align:-1px;color:#a6a6a6}
 
 /* 2026-12-30 사례 탭: 선택 테두리를 탭마다 그리지 않고 하나만 두어 기준선과 함께 옮김(이전 탭에 테두리가 남아 보이던 문제) */
 @property --l{syntax:'<length>';inherits:true;initial-value:0px}
