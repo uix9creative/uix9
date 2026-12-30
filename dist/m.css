@@ -97,8 +97,8 @@ main>section:nth-child(2){margin-top:0}main>.film:not(.hero){background:none;pad
 .win{flex:none;position:relative;height:var(--win);margin:0 calc(var(--gut)*-1) 40px;clip-path:polygon(0 var(--cut),100% 0,100% calc(100% - var(--cut)),0 100%)}
 .win-all{position:absolute;inset:0;height:auto;margin:0;clip-path:polygon(0 0,100% var(--cut),100% 100%,0 100%)}
 .win-in{position:fixed;inset:0 0 auto;height:100vh;height:100lvh;overflow:hidden;background:#0c0d10;color:#fff;--mut:#e4e5e9}.js .win:not(.on) .win-in{visibility:hidden}
-.win-in img,.win-in video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;scale:calc(1.18 - var(--t,0)*.16)}
-.win-in:after{content:'';position:absolute;inset:0;background:rgba(10,11,14,var(--dim,.46))}.win-in>.word,.win-in>.sec-head{z-index:1}
+.win-in img,.win-in video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:grayscale(1);scale:calc(1.18 - var(--t,0)*.16)}
+.win-in:after{content:'';position:absolute;inset:0;background:rgba(10,11,14,var(--dim,.74))}.win-in>.word,.win-in>.sec-head{z-index:1}
 .flat .win-in{background:var(--ac);color:#111;--mut:#111}.flat .win-in:after{content:none}.flat .kicker:before{background:#111}.flat .dot{background:#fff}.steps b,.js .steps li.lit b{color:#fff}#method .win-in{color:#fff;--mut:#fff}#method .kicker:before{background:#fff}
 .sec-head{position:absolute;left:var(--gut);right:var(--gut);top:34vh;top:34svh;opacity:var(--o,1)}
 .win h2{font-size:clamp(38px,12.4vw,60px);line-height:1.2;font-weight:700;letter-spacing:-.055em;margin-top:8px}.head-note{font-size:16px;font-weight:500;margin-top:6px}
