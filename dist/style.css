@@ -1610,8 +1610,8 @@ section#project-records .mp-row.has-page .mp-link:before{margin-left:10px}
 :is(#certifications,#certifications-2,#certifications-3,#overseas) .lead-title .lead-steps button.is-on:before,:is(#certifications,#certifications-2,#certifications-3,#overseas) .lead-title .lead-steps button.is-on+button:before{opacity:0}
 
 /* 전체 프로젝트 분류 버튼(2026-12-30): 제목 줄 오른쪽 끝, 글자 버튼 + 개수. 고른 항목만 검정 굵게 + 영역 색 밑줄 */
-.mp-filter{position:absolute;right:0;bottom:4px;display:flex;gap:28px}
-.mp-filter button{appearance:none;display:inline-flex;align-items:baseline;gap:6px;padding:8px 0;border:0;border-bottom:2px solid transparent;background:none;font:500 16px/1.4 'Pretendard Variable',Pretendard,sans-serif;letter-spacing:-.02em;color:#777;cursor:pointer;transition:color .15s ease,border-color .15s ease}
+.mp-filter{position:absolute;right:0;bottom:9px;display:flex;gap:28px}
+.mp-filter button{appearance:none;display:inline-flex;align-items:baseline;gap:6px;padding:8px 0 3px;border:0;border-bottom:2px solid transparent;background:none;font:500 16px/1.4 'Pretendard Variable',Pretendard,sans-serif;letter-spacing:-.02em;color:#777;cursor:pointer;transition:color .15s ease,border-color .15s ease}
 .mp-filter span{font-size:13px;font-weight:400;color:#8a8a8a;font-variant-numeric:tabular-nums}
 .mp-filter button[aria-pressed=true]{color:#111;font-weight:700;border-color:var(--section-accent)}
 .mp-filter button[aria-pressed=true] span{color:var(--section-accent)}
