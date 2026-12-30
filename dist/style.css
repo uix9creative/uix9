@@ -1587,14 +1587,14 @@ section#project-records .mp-row.has-page .mp-link:before{margin-left:10px}
 .impact-sum li{display:flex;flex-direction:column;padding:34px 0 46px;border-top:1px solid rgba(255,255,255,.22)}
 .impact-sum strong{font-size:68px;line-height:1.1;font-weight:700;letter-spacing:-.04em;color:#f1f1f1}
 .impact-sum strong span{font-size:34px;margin-left:4px;color:var(--section-accent)}
-.impact-sum b{margin-top:14px;font-size:20px;font-weight:600;letter-spacing:-.02em;color:#f1f1f1}
-.impact-sum small{margin-top:4px;font-size:15px;color:#a9acb3}
+.impact-sum b{margin-bottom:6px;font-size:20px;font-weight:600;letter-spacing:-.02em;color:#f1f1f1}
+.impact-sum small{margin-top:10px;font-size:15px;color:#a9acb3}
 /* 대표 프로젝트 탭 6개를 한 줄에 */
 #certifications-2 .lead-title .lead-steps{flex-wrap:nowrap}
 #certifications-2 .lead-steps button{padding-left:4px!important;padding-right:4px!important}
 /* 형광펜 밑줄 농도 */
 #method .method-step h3{background-image:linear-gradient(transparent 58%,color-mix(in srgb,var(--section-accent) 45%,transparent) 58%,color-mix(in srgb,var(--section-accent) 45%,transparent) 92%,transparent 92%)!important}
-.impact-sum em{margin-bottom:20px;font-size:16px;font-style:normal;color:#c3c6cc}
+.impact-sum em{margin-bottom:10px;font-size:16px;font-style:normal;color:#c3c6cc}
 .impact-sum em i{margin-right:10px;font-size:13px;font-style:normal;color:var(--section-accent)}
 
 /* 2026-12-30 전문 역량 아이콘: 제목 바로 왼쪽의 작은 옅은 회색 선 아이콘(색 없음) */

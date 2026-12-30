@@ -28,7 +28,7 @@
 - `design-sketch.mp4`, `profile.webp`, `logo.svg` 등 미사용 자산 삭제(git 이력으로 복원 가능).
 
 ## 2026-12-30 변경
-- `key-results-2.mp4`, `m/key-results-2.mp4`: 역량별 핵심 성과 배경. 사용자가 직접 올린 영상 3개(키보드 업무, 뇌 구조 그래픽, 신경망)를 6컷·약 12초·무음으로 교차편집. 의료 화면 문구가 보이지 않도록 뇌 그래픽 부분만 잘라 씀. 이전 UIX9 모션 배경은 git 이력에 있음.
+- `key-results-3.mp4`, `m/key-results-3.mp4`: 역량별 핵심 성과 배경. 사용자가 직접 올린 영상 3개(키보드 업무, 뇌 구조 그래픽, 신경망)를 6컷·약 12초·무음으로 교차편집. 뇌 그래픽은 확대하지 않고 원본 화면 그대로 씀(2026-12-30 사용자 지시). 이전 UIX9 모션 배경은 git 이력에 있음.
 - `og.jpg`: 첫 화면을 캡처한 링크 공유 이미지.
 - `profile/p*.webp`: 승인된 `profile-cutout.webp`를 9개 크기로 줄이고 약하게 선명 처리한 표시용 파일(얼굴·옷 변경 없음). 브라우저가 화면에 맞는 크기를 고릅니다.
 - 전문 역량 아이콘 6개: Lucide(ISC 라이선스, https://lucide.dev) `sparkles`, `bot`, `clipboard-check`, `users`, `presentation`, `chart-column`.
