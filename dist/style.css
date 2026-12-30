@@ -1527,9 +1527,9 @@ section#project-records .mp-row.has-page .mp-link:before{margin-left:10px}
 .closing-name{margin:0;color:#fff;font-size:22px;line-height:28px;font-weight:600;letter-spacing:.02em;white-space:nowrap}
 .closing-role{margin:10px 0 0;color:#a8a8a8;font-size:13px;font-weight:500;letter-spacing:.04em}
 .closing-role i{font-style:normal;color:#5a5a5a;margin:0 .4em}
-.closing-flow{--fl:0;list-style:none;margin:48px 0 0;padding:0;width:300px;display:flex;justify-content:space-between;position:relative}
+.closing-flow{list-style:none;margin:48px 0 0;padding:0;width:300px;display:flex;justify-content:space-between;position:relative}
 .closing-flow:before,.closing-flow:after{content:"";position:absolute;left:4px;right:4px;top:4px;height:1px;background:rgba(255,255,255,.18)}
-.closing-flow:after{background:linear-gradient(90deg,#fff,var(--section-accent));transform-origin:left;transform:scaleX(var(--fl))}
+.closing-flow:after{background:linear-gradient(90deg,#fff,var(--section-accent))}
 .closing-flow li{position:relative;display:flex;flex-direction:column;align-items:center;gap:10px;width:9px}
 .closing-flow li i{display:block;width:9px;height:9px;border-radius:50%;color:#fff;background:currentColor;border:0;position:relative;z-index:1}
 .closing-flow li span{color:#8a8a8a;font-size:12px;font-weight:600;letter-spacing:.04em;white-space:nowrap}
@@ -1553,10 +1553,6 @@ section#project-records .mp-row.has-page .mp-link:before{margin-left:10px}
 /* 도착 등장(데스크톱·동작 줄이기 해제에서만 closing-grid.js가 .cl-anim을 붙임): 가이드 5장 등장 값과 같음 */
 .closing-scene.cl-anim .cl-item{opacity:0;translate:0 40px;transition:opacity .55s ease var(--cl-d,0ms),translate .7s cubic-bezier(.16,1,.3,1) var(--cl-d,0ms)}
 .closing-scene.cl-anim.is-in .cl-item{opacity:1;translate:0 0}
-.closing-scene.cl-anim .closing-flow{--fl:0}
-.closing-scene.cl-anim.is-in .closing-flow:after{transition:transform 1.2s cubic-bezier(.3,0,.2,1) .45s;--fl:1}
-.closing-scene.cl-anim:not(.is-in) .closing-flow:after{transition:none}
-.closing-scene:not(.cl-anim) .closing-flow{--fl:1}
 .closing-scene.cl-anim .closing-flow li i,.closing-scene.cl-anim .closing-flow li span{transition:border-color .4s ease,background-color .4s ease,color .4s ease}
 @media(prefers-reduced-motion:reduce){.closing-flow li i:after{animation:none!important;opacity:0}.closing-signal{display:none}}
 @media(max-width:760px){.closing-scene{height:auto;min-height:100svh;padding:120px 6% 96px}.closing-body{position:static;transform:none;width:100%!important;max-width:none!important;margin:0!important}.closing-name{font-size:32px;line-height:40px;white-space:normal}.closing-flow{width:min(300px,100%)}.closing-contact{flex-direction:column;align-items:center;gap:18px}.closing-copy{bottom:32px}}

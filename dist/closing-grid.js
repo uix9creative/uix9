@@ -67,8 +67,8 @@ if(host&&canvas){const ctx=canvas.getContext('2d');
  const items=[...host.querySelectorAll('.cl-item')];items.forEach((e,i)=>e.style.setProperty('--cl-d',`${i*75}ms`));
  const stop=()=>{if(sig)sig.cancel();steps.forEach(li=>li.classList.remove('hit'))};
  const setMode=()=>{host.classList.toggle('cl-anim',anim());if(!anim()){host.classList.remove('is-in');shown=false;stop();ripples=[];heat.fill(0);for(const d of dots){d.dx=d.dy=d.vx=d.vy=d.wv=d.wx=d.wy=0}dirty=true;draw()}else run()};
- // 첫 신호는 흐름 선이 차오르는 도중에 바로 출발해 선을 뒤따라갑니다.
- const arrive=()=>{if(shown||!anim())return;shown=true;host.classList.add('is-in');nextSignal=performance.now()+900;run();};
+ // 선은 처음부터 채워져 있고, 흐름 선이 떠오르는 즉시 첫 신호가 출발합니다(2026-12-30 사용자 지시).
+ const arrive=()=>{if(shown||!anim())return;shown=true;host.classList.add('is-in');nextSignal=performance.now()+500;run();};
  new IntersectionObserver(es=>{for(const e of es){visible=e.isIntersecting;if(e.intersectionRatio>=.6)arrive();else if(!e.isIntersecting&&shown){shown=false;host.classList.remove('is-in');stop()}}if(visible)run()},{threshold:[0,.6]}).observe(host);
  document.addEventListener('visibilitychange',run);reduced.addEventListener('change',setMode);wide.addEventListener('change',setMode);
  new ResizeObserver(resize).observe(canvas);document.fonts&&document.fonts.ready.then(()=>{markLetters();baseOk=false;dirty=true;draw()});resize();setMode()}
