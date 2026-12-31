@@ -3,7 +3,7 @@
 export const DETAILS={
  aiops:{view:"proj-case-1",period:"2026.05 – 2026.12",desc:["서비스 운영 업무의 AIOps 전환 적합도 진단 AI Agent 설계·개발 총괄", "데이터 정형화, 전환 진단, 과제 추천을 End-to-End로 연결한 데스크톱 앱 구현"],
   result:["업무 분류체계 1,595종을 237종으로 정규화 (PoC)", "자동 테스트 2,783건 통과", "SK텔레콤 사내 AX 경진대회 대상 수상"],
-  img:[["aiops-m1.webp", 2080, 1300, "AIOps 전환 진단 Agent 시작 화면"], ["aiops-m2.webp", 2080, 1300, "AI 업무 데이터 보완 결과 화면"], ["aiops-m3.webp", 2080, 1300, "업무별 시간 단축 분석 화면"], ["aiops-m4.webp", 2080, 1300, "AIOps 전환 진단 결과 보고서 화면"], ["aiops-1.webp", 1600, 658, "AIOps 전환 진단 AI Agent의 화면 구조도"]]},
+  img:[["aiops-m1.webp", 2080, 1300, "AIOps 전환 진단 Agent 시작 화면"], ["aiops-m2.webp", 2080, 1300, "AI 업무 데이터 보완 결과 화면"], ["aiops-m3.webp", 2080, 1300, "업무별 시간 단축 분석 화면"], ["aiops-m4.webp", 2080, 1300, "AIOps 전환 진단 결과 보고서 화면"], ["aiops-ia.webp", 2080, 962, "AIOps 전환 진단 AI Agent의 화면 구조도"], ["aiops-d1.webp", 2080, 1300, "화면설계서: 기준 업무 데이터 진단"], ["aiops-d2.webp", 2080, 1300, "화면설계서: AI 업무 데이터 보완"], ["aiops-d3.webp", 2080, 1300, "화면설계서: AI 업무별 시간 단축 Task 분석"]]},
  incident:{view:"proj-case-2",period:"2026.06 – 2026.10",desc:["Cloud 장애 원인 분석(RCA) 및 조치 방안 추천 AI Agent 개발 총괄", "4개 Agent 병렬 분석, 채점·검증, 장애 보고서 생성으로 이어지는 Multi-Agent 워크플로 설계"],
   result:["AI 분석, 담당자 검토·의사결정 기반의 Human-in-the-loop 대응 체계로 전환"],
   img:[["incident-m1.webp",2080,1300,"Slack 장애 감지 알림과 원인 분석·조치 요약 화면"],["incident-m2.webp",2080,1300,"장애 대응 보고서 개요 화면"],["incident-m3.webp",2080,1300,"장애 대응 보고서 지표 분석·원인 분석·조치 방안"],["incident-m4.webp",2080,1300,"SKT Cloud AIOps 장애 보고서 화면"]]},
