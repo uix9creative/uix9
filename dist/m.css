@@ -149,7 +149,13 @@ main>section:nth-child(2){margin-top:0}main>.film:not(.hero){background:none;pad
 @keyframes rise-o{from{opacity:0}}@keyframes rise-y{from{translate:0 40px}}@keyframes draw{from{transform:scaleX(0)}}
 
 /* 전체 프로젝트 상세(내용은 project-details.js, 웹과 공용) */
-:is(.pj-open,.l-open){display:inline;padding:0;border:0;background:none;color:inherit;font:inherit;font-weight:600;letter-spacing:inherit;text-align:left;word-break:keep-all;text-decoration:underline 1px #bdbdbd;text-underline-offset:5px}
+:is(.pj-open,.l-open){display:inline;padding:0;border:0;background:none;color:inherit;font:inherit;font-weight:600;letter-spacing:inherit;text-align:left;word-break:keep-all}
+/* 목록 행(2026-12-31): 밑줄 대신 행 끝 화살표, 행 전체가 눌리고 누르는 동안 배경이 옅게 바뀝니다. */
+.pj li:has(.pj-open),.l-item:has(.l-open){position:relative;padding-right:30px}
+:is(.pj-open,.l-open){-webkit-tap-highlight-color:transparent}
+:is(.pj-open,.l-open):before{content:'';position:absolute;right:0;top:50%;width:18px;height:18px;margin-top:-9px;background:#8e8e8e;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M9 5l7 7-7 7'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M9 5l7 7-7 7'/%3E%3C/svg%3E") center/contain no-repeat}
+:is(.pj-open,.l-open):after{content:'';position:absolute;inset:1px -10px 0;border-radius:8px;transition:background-color .15s linear}
+:is(.pj-open,.l-open):active:after{background:rgba(0,0,0,.06)}
 .l-back{display:inline-flex;align-items:center;min-height:36px;padding:0;border:0;background:none;color:#555;font:inherit;font-size:14px}.l-back:before{content:'';width:7px;height:7px;margin:0 7px 0 2px;border-left:1.5px solid;border-bottom:1.5px solid;rotate:45deg}
 .pd-facts{margin-top:12px;border-top:1px solid #111;border-bottom:1px solid #ededed;padding:10px 0}.pd-facts div{display:flex;gap:12px;padding:4px 0;font-size:14px;line-height:1.5}.pd-facts dt{flex:0 0 86px;color:#6b6b6b}.pd-facts dd{margin:0;font-weight:600}
 .pd-text h3{margin:20px 0 6px;font-size:15px;font-weight:600}.pd-text :is(p,li){font-size:15px;line-height:1.65;letter-spacing:-.025em;color:#444;word-break:keep-all}.pd-text ul{margin:0;padding:0;list-style:none}.pd-text li{position:relative;padding-left:12px}.pd-text li:before{content:'';position:absolute;left:0;top:.75em;width:4px;height:4px;border-radius:50%;background:var(--ac)}
