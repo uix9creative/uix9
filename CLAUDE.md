@@ -29,7 +29,7 @@
 ## 독립 호스팅 이전 (2026-12-09 사용자 결정, 진행 중)
 
 - 이 저장소(상세 포트폴리오)는 **Cloudflare Workers 정적 배포**로 옮깁니다(대시보드에 Pages 새 프로젝트 입구가 없어 Workers 방식으로 변경): 저장소 연결 방식(토큰 없음), 빌드 명령 없음, 배포 명령 `npx wrangler deploy`, 설정 파일 `wrangler.jsonc`(프로젝트 이름 `ksh-resume`, 내보내는 폴더 `dist`), 운영 브랜치 `main`. 사용자 지정 도메인은 `uix9.com` 네임서버를 Cloudflare로 옮긴 뒤 연결합니다. 주소는 `resume.uix9.com`(링크를 받은 사람만 보는 용도).
-- **현재 상태(2026-12-09)**: Workers 배포 완료, 임시 주소 `https://ksh-resume.vocalistar.workers.dev`(크롬 계열에서 화면·영상·검색 차단 확인). `main`에 올리면 바로 배포되므로 **`main` 반영은 사용자가 말할 때만** 합니다(작업 브랜치에서 수정·검증). 아티팩트 미리보기는 계속 유지합니다.
+- **현재 상태(2026-12-09)**: Workers 배포 완료, 임시 주소 `https://ksh-resume.vocalistar.workers.dev`(크롬 계열에서 화면·영상·검색 차단 확인). `main`에 올리면 바로 배포되므로 **작업 브랜치에서 수정·검증을 마친 뒤 묻지 않고 `main`에 반영**합니다(2026-12-31 사용자 지시로 변경). 아티팩트 미리보기는 계속 유지합니다.
 - **도메인 연결은 보류(사용자 결정)**: Cloudflare에 `uix9.com` 추가와 기록 3줄(`@` A `182.162.94.39`, `www`·`m` CNAME `uix9.com`, 모두 DNS only) 준비까지 끝났고, 우비 화면의 네임서버 `[변경]`이 동작하지 않아 멈췄습니다. 바꿀 값: `kianchau.ns.cloudflare.com`, `shubhi.ns.cloudflare.com`(기존 `ns1~3.woobi.co.kr`). 우비의 `aiops`·`studio`·메일 기록은 쓰지 않아 옮기지 않습니다. 재개 시 우비 고객센터 요청 → Active 확인 → `ksh-resume`에 `resume.uix9.com` 연결 순서입니다. **2026-12-09 완료**: 네임서버가 Cloudflare로 바뀌어 Active가 됐고, `ksh-resume`에 `resume.uix9.com`을 연결했습니다(화면·상세 페이지·영상·검색 차단 헤더 확인). 운영 주소는 `https://resume.uix9.com`이며 임시 주소 `ksh-resume.vocalistar.workers.dev`도 아직 켜져 있습니다. Cloudflare가 `robots.txt`를 자동으로 붙입니다(검색 수집 허용 + AI 학습 수집 차단). 검색 노출은 `X-Robots-Tag`·`robots` 메타로 막으므로 `robots.txt`에서 검색 수집을 막지 않습니다(막으면 검색 엔진이 차단 표시를 읽지 못함). `uix9.com`·`www`·`m` 기록은 DNS only로 유지합니다(기존 홈페이지가 http 전용).
 - 미확인: 이 서버는 영상 부분 전송 요청에 전체 파일로 응답합니다. 사파리(아이폰·맥)에서 배경 영상이 재생되는지 사용자가 확인하기로 했습니다.
 - 검색 차단: `dist/_headers`의 `X-Robots-Tag`와 각 HTML의 `robots` 메타(`noindex,nofollow`). 사용자 지시 없이 지우지 않습니다.
@@ -42,7 +42,7 @@
 
 - 휴대폰은 **별도 화면 `dist/m.html`**(+`m.css`·`m.js`)로 봅니다. 같은 주소로 접속하면 `index.html` 머리말의 짧은 스크립트가 `m.html`로 보내고, 넓은 화면에서 `m.html`을 열면 반대로 돌려보냅니다(조건식은 두 파일이 같아야 하며 `viewport` 메타 뒤에 있어야 합니다. 앞에 두면 휴대폰에서 두 화면을 계속 오갑니다). 761px 이상 태블릿은 웹 화면입니다.
 - 내용 관리: `m.html`에는 요약만 있고, 누르면 올라오는 상세 창과 전체 프로젝트·수상 목록은 `index.html`에서 읽어 옵니다. 어두운 영역의 세로 카드(대표 프로젝트·조직 리더·대표 수상)와 전체 프로젝트·수상/자격 목록은 `index.html`을 고친 뒤 **`python3 scripts/sync_mobile.py`를 실행**해 다시 만듭니다(직접 고치지 않음, `check_static.py`가 일치 여부 확인). **첫 화면·전문 역량·역량별 핵심 성과(`.sum`)·경력·AX 업무 프로세스·기술 스택·학력은 `m.html`에서 함께 고칩니다.** `index.html`의 `*-case-N` 주소(id)와 `.ov-kpi`·`.ov-facts`·`.cert-explanation`·`.ov-chain`·`.mp-row` 구조를 바꾸면 `m.js`도 확인합니다.
-- **모바일 수정은 항상 `main`까지 반영합니다(2026-12-23 사용자 지시).** 사용자가 휴대폰으로 `resume.uix9.com`에서 확인하므로, 검증이 끝나면 따로 묻지 않고 작업 브랜치와 `main`에 함께 올린 뒤 상용 주소를 확인합니다. 웹 화면만 바꾸는 작업은 기존대로 사용자가 말할 때만 `main`에 반영합니다.
+- **모든 화면 수정은 항상 `main`까지 반영합니다(모바일 2026-12-23, 웹 포함 2026-12-31 사용자 지시).** 사용자가 휴대폰으로 `resume.uix9.com`에서 확인하므로, 검증이 끝나면 따로 묻지 않고 작업 브랜치와 `main`에 함께 올린 뒤 상용 주소를 확인합니다. 웹 화면만 바꾸는 작업도 같습니다.
 - 디자인 기준은 `docs/DESIGN_GUIDE.md` 모바일 장. `style.css`의 760px 이하 규칙은 더 이상 휴대폰에 쓰이지 않습니다.
 
 ## 작업 중 검증 범위 (2026-12-01 사용자 지시)

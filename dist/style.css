@@ -1671,3 +1671,6 @@ section#career .career-intern h3{padding:0;text-align:center;font-size:15px}
 section#career .career-intern li{font-size:15px}
 section#career .career-intern em{font-size:13px}
 @media (min-width:761px) and (max-height:820px){section#career .resume-title{margin-bottom:28px!important}section#career .career-record{padding-top:10px!important;padding-bottom:10px!important}section#career .career-records>.career-record:first-child{padding-top:14px!important}section#career .career-intern{margin-top:20px;padding:11px 0}}
+/* 역량별 핵심 성과 숫자 축소(2026-12-31 사용자 지시): 68·34px → 58·30px */
+section#impact.stage-bg strong{font-size:58px!important}
+section#impact.stage-bg strong span{font-size:30px!important}
