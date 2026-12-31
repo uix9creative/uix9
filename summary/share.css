@@ -1,0 +1,27 @@
+/* 공유용 전용 보정: 강조색은 메인 파랑 하나, 간소화한 목록 배치 */
+:root{--c-1:#4088ff;--c-2:#4088ff;--c-3:#4088ff;--c-4:#4088ff;--c-5:#4088ff;--c-6:#4088ff}
+main section,.closing-scene{--section-accent:#4088ff!important;--ac:#4088ff!important;--ac-t:#4088ff!important;--ac-i:#4088ff!important}
+#impact .impact-sum{grid-template-columns:repeat(2,minmax(0,1fr));gap:0 80px}
+.sp-list{list-style:none;margin:0;padding:0;border-bottom:1px solid rgba(255,255,255,.22)}
+.sp-row{display:grid;grid-template-columns:120px minmax(0,1.25fr) minmax(0,1fr);gap:0 40px;align-items:center;padding:22px 0;border-top:1px solid rgba(255,255,255,.22)}
+.sp-row time{font-size:24px;font-weight:700;color:var(--section-accent)}
+.sp-name small{display:block;font-size:14px;color:#a9acb3}
+#certifications .sp-name h3{margin:4px 0;font-size:24px;line-height:1.35;font-weight:600;letter-spacing:-.03em;color:#f1f1f1!important}
+.sp-name em{font-size:14px;font-style:normal;color:#c3c6cc}
+.sp-row dl{margin:0;display:grid;gap:8px}.sp-row dl div{display:flex;gap:16px}
+.sp-row dt{flex:none;font-size:14px;line-height:26px;color:#8b8e96}.sp-row dd{margin:0;font-size:16px;line-height:26px;color:#c3c6cc}.sp-row div+div dd{font-weight:600;color:#f1f1f1}
+.sp-note{margin:28px 0 0;font-size:14px;color:#8a8a8a;text-align:center}
+.nb{white-space:nowrap}
+/* 상패 아이콘도 파랑 하나로 */
+body #awards .mp-row.is-award .mp-name:before{background:#4088ff!important}
+/* 문구가 줄어든 만큼 화면 높이에 맞춰 간격·글자를 키우고, 노트북처럼 낮은 화면에서는 한 화면에 다 들어오게 줄임 */
+@media(min-width:761px){
+#expertise .expertise-item{--p:clamp(9px,calc((100vh - 760px)*.14),44px);padding-top:var(--p)!important;padding-bottom:var(--p)!important}
+#impact .impact-sum li{padding:clamp(16px,calc((100vh - 760px)*.14),44px) 0 clamp(18px,calc((100vh - 760px)*.17),56px)}
+section#impact.stage-bg strong{font-size:96px!important}section#impact.stage-bg strong span{font-size:44px!important}#impact .impact-sum b{font-size:22px}
+#awards .mp-row{--p:clamp(18px,calc((100vh - 700px)*.09),34px);padding-top:var(--p)!important;padding-bottom:var(--p)!important}
+.sp-row{padding:clamp(6px,calc((100vh - 830px)*.104),26px) 0}}
+@media(min-width:761px) and (min-height:920px){body section#career .career-record{padding-top:clamp(19px,calc((100vh - 800px)*.1),28px)!important;padding-bottom:clamp(19px,calc((100vh - 800px)*.1),28px)!important}}
+@media(min-width:761px) and (max-height:1000px){section#impact.stage-bg strong{font-size:72px!important}section#impact.stage-bg strong span{font-size:34px!important}}
+@media(min-width:761px) and (max-height:860px){section#impact.stage-bg strong{font-size:52px!important}section#impact.stage-bg strong span{font-size:26px!important}#impact .impact-sum b{font-size:18px}
+.sp-row{padding:9px 0}.sp-name{display:grid;grid-template-columns:auto 1fr;gap:0 10px}.sp-name h3{grid-column:1/-1;grid-row:2;margin:0;font-size:20px}.sp-row dl{gap:0}}
