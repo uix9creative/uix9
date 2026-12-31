@@ -22,7 +22,7 @@ class Check(HTMLParser):
         assert self.stack and self.stack[-1] == tag, f"Unexpected closing tag: {tag}"
         self.stack.pop()
 
-pages = ['index.html', 'm.html']
+pages = ['index.html', 'm.html', 'resume.html']
 refs = []
 for page in pages:
     check = Check()
@@ -43,6 +43,7 @@ palette = [re.findall(r'--c-(?:main|\d):#\w+', (ROOT / f).read_text()) for f in 
 assert palette[0] and palette[0] == palette[1], 'Section colors differ between style.css and m.css'
 import subprocess, sys
 subprocess.run([sys.executable, str(ROOT.parent / 'scripts/sync_mobile.py'), '--check'], check=True)
+subprocess.run([sys.executable, str(ROOT.parent / 'scripts/build_resume.py'), '--check'], check=True)
 records = json.loads((ROOT / 'project-records.json').read_text())
 assert len({r['id'] for r in records}) == len(records), 'Duplicate project IDs'
 assert all(r['month'] is None or 1 <= r['month'] <= 12 for r in records)
