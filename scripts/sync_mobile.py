@@ -81,7 +81,8 @@ def listing(sid, older, kind, name, line, since=0):
         y = r.one(C('mp-year')).text()
         if y and int(y) < since: break
         title, tag, sub = line(r)
-        out += f'<li{" class=y" if y else ""}><time>{y}</time><div><b>{e(title)}</b><small>{f"<em>{e(tag)}</em> · " if tag else ""}{e(sub)}</small></div></li>\n'
+        d = r.a.get('data-d'); name_html = f'<button type="button" class="pj-open" data-detail="{d}" aria-haspopup="dialog">{e(title)}</button>' if d else e(title)
+        out += f'<li{" class=y" if y else ""}><time>{y}</time><div><b>{name_html}</b><small>{f"<em>{e(tag)}</em> · " if tag else ""}{e(sub)}</small></div></li>\n'
     return out + f'</ul>\n<button type="button" class="all" data-list="{kind}" data-name="{name}" aria-haspopup="dialog">전체 {len(rows)}개 더보기</button>'
 def project(r): return r.one(C('mp-name')).text(), r.one(C('mp-tags')).text(), r.one(C('mp-role')).text()
 # 수상·자격 이름은 줄여 적습니다: 분류와 겹치는 끝말(수상·자격 취득·교육 수료)을 빼고, 수상은 괄호 안의 대상 프로젝트를, 나머지는 기관을 아래 줄에 둡니다.
