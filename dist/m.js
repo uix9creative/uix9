@@ -10,7 +10,12 @@ const live=p=>$$('[data-live-since]',p).forEach(e=>{const [y,m]=e.dataset.liveSi
 const bar=$('.bar'),areas=$$('section,footer');let q=0;
 const onScroll=()=>{q=0;const y=scrollY,max=document.documentElement.scrollHeight-innerHeight;bar.classList.toggle('on',y>24);bar.style.setProperty('--p',max>0?Math.min(1,y/max):0);
  const now=areas.filter(a=>a.getBoundingClientRect().top<innerHeight*.5).pop();if(now)bar.style.setProperty('--now',getComputedStyle(now).getPropertyValue('--ac'))};
-addEventListener('scroll',()=>{if(!q)q=requestAnimationFrame(onScroll)},{passive:true});onScroll();
+// 상단 바 제목: 큰 제목이 지나가 보이지 않는 동안 이름 대신 현재 화면 제목과 순서를 보여 줍니다. 제목·순서는 전체 메뉴에서 읽습니다.
+const heads=$$('.nav-full ol a').map((a,i,all)=>{const s=$(a.hash);return {s,w:$('.win',s),h:$('h2',s),dark:s.classList.contains('film'),name:$('strong',a).textContent,no:`${$('b',a).textContent} / ${all.length}`}}),tail=$('.closing'),nowB=$('.b-now b'),nowNo=$('.b-now small'),barA=$('.bar a');let here=null;
+const headline=()=>{let o=null,m=0;for(const x of heads){const r=x.h.getBoundingClientRect(),y=calm.matches?innerHeight*.3:r.top+r.height/2;if(x.s.getBoundingClientRect().top<y){o=x;m=y}}
+ if(o&&(tail.getBoundingClientRect().top<m||(o.dark?-o.s.getBoundingClientRect().top<innerHeight*.26:o.w.getBoundingClientRect().bottom>m)))o=null;
+ if(o===here)return;here=o;bar.classList.toggle('named',!!o);if(o){nowB.textContent=o.name;nowNo.textContent=o.no;barA.setAttribute('aria-label',`${o.name}, 이 화면 처음으로 이동`)}else barA.removeAttribute('aria-label')};
+addEventListener('scroll',()=>{if(!q)q=requestAnimationFrame(()=>{onScroll();headline()})},{passive:true});onScroll();headline();
 
 // 등장: 흰 화면·어두운 화면의 모든 항목이 같은 방식으로 아래에서 떠오릅니다(거리·속도는 m.css의 .rise).
 // 화면 아래쪽 10% 선을 넘으면 시작하고, 함께 들어온 항목은 75ms씩 이어집니다. 화면 아래로 완전히 벗어나면 되돌려, 다시 내려올 때도 이어집니다.
@@ -78,7 +83,7 @@ const scene=()=>{sq=0;const y=scrollY;if(calm.matches)wins.forEach(w=>w.e.classL
  {const t=steps.getBoundingClientRect().top;if(t<vh&&t+sl>-50)steps.style.setProperty('--p',calm.matches?1:clamp((vh*.7-t-13)/sl).toFixed(4))}
  for(const e of lit){const r=e.getBoundingClientRect();if(r.top<vh&&r.bottom>0)e.classList.toggle('lit',calm.matches||r.top<vh*.7)}};
 const ask=()=>{if(!sq)sq=requestAnimationFrame(scene)};addEventListener('scroll',ask,{passive:true});let sw=0;const re=()=>{if(innerWidth!==sw||Math.abs(innerHeight-vh)>140){sw=innerWidth;sizeUp()}ask()};addEventListener('resize',re);re();
-document.fonts&&document.fonts.ready.then(()=>{sizeUp();ask()});$('.bar a').onclick=e=>{e.preventDefault();scrollTo({top:0,behavior:calm.matches?'auto':'smooth'})};
+document.fonts&&document.fonts.ready.then(()=>{sizeUp();ask()});$('.bar a').onclick=e=>{e.preventDefault();const behavior=calm.matches?'auto':'smooth';here?here.s.scrollIntoView({behavior}):scrollTo({top:0,behavior})};
 
 // 배경 영상: 세로 화면용으로 줄인 파일을 가까워질 때 받아 보이는 동안만 재생합니다. 서버가 부분 전송을 지원하지 않아 통째로 받은 뒤 재생합니다(사파리 대응).
 // 동작 줄이기·데이터 절약 설정이거나 자동 재생이 막히면 정지 화면이 그대로 보입니다.
