@@ -27,14 +27,14 @@ const caseView=(doc,id)=>{const c=doc.getElementById(id);live(c);const h=$('h3',
  const ps=$$('.cert-explanation>p',c);if(ps.length){box.append(el('h3','s-sub',tx($('.cert-definition-label',c))));const u=el('ul');ps.forEach(p=>u.append(el('li','',tx(p))));box.append(u)}
  const ch=$('.ov-chain',c);if(ch){box.append(el('h3','s-sub',tx($('.ov-chain-label',ch))));const u=el('ul');$$('.ov-chain-row>*:not(.ov-arrow)',ch).forEach(x=>u.append(el('li','',tx(x))));box.append(u)}
  return [tx(h),box]};
-const listView=(doc,kind)=>{const proj=kind==='projects',box=el('div'),chips=el('div','chips'),out=el('div');let year='';
+const listView=(doc,kind,first=0)=>{const proj=kind==='projects',box=el('div'),chips=el('div','chips'),out=el('div');let year='';
  const data=$$(`#${proj?'project-records':'awards'} .mp-row`,doc).map(r=>{year=tx($('.mp-year',r))||year;return {year,name:tx($('.mp-name',r)),who:tx($('.mp-client',r)),tag:tx($('.mp-tags',r)),role:tx($('.mp-role',r))}});
  const kindOf=d=>proj?d.tag:d.who;
  const draw=f=>{out.replaceChildren();let y='';data.filter(d=>!f||f[1](d)).forEach(d=>{if(d.year!==y){y=d.year;out.append(el('h3','l-year',y))}const i=el('div','l-item'),s=el('small');i.append(el('b','',d.name));if(kindOf(d))s.append(el('span','t',kindOf(d)),' · ');s.append(d.role);i.append(s);out.append(i)})};
  // 프로젝트 분류는 웹(resume-sections.js)과 같은 기준·순서: 전체 / AX·AI / DX / UX / PM·PL. 한 프로젝트가 여러 분류에 들어갈 수 있습니다.
  const kinds=proj?[['AX/AI',d=>d.tag==='AX/AI'],['DX',d=>d.tag==='DX'],['UX',d=>/UX/.test(d.role)],['PM/PL',d=>/P[ML]/.test(d.role)]]:[...new Set(data.map(kindOf).filter(Boolean))].map(k=>[k,d=>kindOf(d)===k]);
- [null,...kinds].forEach((f,i)=>{const b=el('button','',f?f[0]:'전체');b.append(el('i','',f?data.filter(f[1]).length:data.length));b.type='button';b.setAttribute('aria-pressed',String(!i));b.onclick=()=>{$$('button',chips).forEach(x=>x.setAttribute('aria-pressed',String(x===b)));draw(f);sheetBody.scrollTop=0};chips.append(b)});
- draw(null);box.append(chips,out);return [`${proj?'전체 프로젝트':'수상 · 자격 · 강의 · 교육'} (${data.length})`,box]};
+ [null,...kinds].forEach((f,i)=>{const b=el('button','',f?f[0]:'전체');b.append(el('i','',f?data.filter(f[1]).length:data.length));b.type='button';b.setAttribute('aria-pressed',String(i===first));b.onclick=()=>{$$('button',chips).forEach(x=>x.setAttribute('aria-pressed',String(x===b)));draw(f);sheetBody.scrollTop=0};chips.append(b)});
+ draw(first?kinds[first-1]:null);box.append(chips,out);return [`${proj?'전체 프로젝트':'수상 · 자격 · 강의 · 교육'} (${data.length})`,box]};
 
 // 아래에서 올라오는 창: 닫기 버튼·바깥 누르기·아래로 끌기·뒤로 가기로 닫힙니다.
 const sheet=$('.sheet'),sheetBody=$('.sheet-body'),title=$('#sheet-title');let token=0,pushed=false,after=null;
@@ -46,7 +46,7 @@ sheet.addEventListener('cancel',e=>{e.preventDefault();hide()});sheet.addEventLi
 let y0=null,dy=0;['.grab','.sheet-head'].forEach(s=>{const g=$(s);g.addEventListener('pointerdown',e=>{if(e.target.closest('button'))return;y0=e.clientY;dy=0;g.setPointerCapture(e.pointerId)});g.addEventListener('pointermove',e=>{if(y0==null)return;dy=Math.max(0,e.clientY-y0);sheet.style.setProperty('--drag',dy+'px')});['pointerup','pointercancel'].forEach(t=>g.addEventListener(t,()=>{if(y0==null)return;y0=null;if(dy>90)hide();else sheet.style.removeProperty('--drag')}))});
 const load=async(btn,name,make)=>{const t=++token,ac=getComputedStyle(btn).getPropertyValue('--ac');show(name,el('p','s-msg','불러오는 중입니다.'),ac);try{const [n,node]=make((await web()).cloneNode(true));if(t===token&&sheet.open)show(n,node)}catch(e){if(t===token)sheetBody.replaceChildren(el('p','s-msg','내용을 불러오지 못했습니다. 잠시 후 다시 눌러 주세요.'))}};
 $$('[data-case]').forEach(b=>b.addEventListener('click',()=>{sheet.classList.remove('tall');load(b,tx($('.aw-t b',b)||$('.card-title',b.closest('.card')||b)),d=>caseView(d,b.dataset.case))}));
-$$('[data-list]').forEach(b=>b.addEventListener('click',()=>{sheet.classList.add('tall');load(b,b.textContent,d=>listView(d,b.dataset.list))}));
+$$('[data-list]').forEach(b=>b.addEventListener('click',()=>{sheet.classList.add('tall');load(b,b.dataset.name||b.textContent,d=>listView(d,b.dataset.list,+b.dataset.kind||0))}));
 // 전체 화면 메뉴: 닫기 버튼·뒤로 가기·항목 선택으로 닫힙니다.
 const nav=$('.nav-full'),links=$$('ol a',nav);let goTo=null;
 const navShut=()=>{if(!nav.open||nav.classList.contains('closing-now'))return;const end=()=>{nav.close();nav.classList.remove('closing-now');document.documentElement.style.overflow='';const t=goTo;goTo=null;t&&t.scrollIntoView({behavior:calm.matches?'auto':'smooth'})};if(calm.matches)setTimeout(end,80);else{nav.classList.add('closing-now');setTimeout(end,310)}};
