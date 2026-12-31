@@ -75,7 +75,7 @@ def fill(m):
 new = re.sub(r'<!-- cases:(\w+) -->.*?<!-- /cases -->', fill, s, flags=re.S)
 # 목록 두 곳(전체 프로젝트, 수상/자격/강의/교육): 웹에서 처음 보이는 최근 내역을 연도별로 옮깁니다. 나머지는 더보기(전체 목록 창)에서 봅니다.
 def listing(sid, older, kind, name, line, since=0):
-    sec = p.root.one(lambda n: n.a.get('id') == sid); rows = list(sec.all(C('mp-row'))); old = len(list(sec.one(lambda n: n.a.get('id') == older).all(C('mp-row'))))
+    sec = p.root.one(lambda n: n.a.get('id') == sid); rows = list(sec.all(C('mp-row'))); box = sec.one(lambda n: n.a.get('id') == older) if older else None; old = len(list(box.all(C('mp-row')))) if box else 0
     out = '<ul class="pj">\n'
     for r in rows[:len(rows) - old]:
         y = r.one(C('mp-year')).text()
@@ -101,7 +101,7 @@ def put(key, body):
     global new
     new, n = re.subn(rf'<!-- {key} -->.*?<!-- /{key} -->', lambda m: f'<!-- {key} -->\n{body}\n<!-- /{key} -->', new, flags=re.S); assert n == 1, key
 put('projects', listing('project-records', 'mp-older', 'projects', '전체 프로젝트', project, since=2021))  # 모바일은 2021년까지만(2026-12-31 사용자 지시)
-put('learning', listing('awards', 'cr-older', 'awards', '수상 · 자격 · 강의 · 교육', learning, since=2024))  # 모바일은 2024년까지만(2026-12-31 사용자 지시)
+put('learning', listing('awards', None, 'awards', '수상 · 자격 · 강의 · 교육', learning, since=2024))  # 모바일은 2024년까지만(2026-12-31 사용자 지시)
 put('awards', '<ol class="stack">\n' + ''.join(map(award, AWARD)) + '</ol>')
 if '--check' in sys.argv:
     assert new == s, 'm.html 카드가 index.html과 다릅니다. python3 scripts/sync_mobile.py를 실행하세요.'

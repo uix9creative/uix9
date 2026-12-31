@@ -17,7 +17,7 @@
   const stops=[0],free=[];
   stages.forEach(st=>{const A=flowTop(st),rev=parseFloat(getComputedStyle(st).getPropertyValue('--rev'))||0;
    // 펼친 장면: 흰 화면 내용이 화면보다 길면 그 끝까지는 일반 스크롤(자유 구간), 이후 어두운 화면이 완전히 드러나는 지점에서 다시 멈춥니다.
-   const fg=st.querySelector('.stage-fg')||st.firstElementChild,extra=st.querySelector('section.is-open')?Math.max(0,(fg?fg.offsetHeight:0)-vh):0;
+   const fg=st.querySelector('.stage-fg')||st.firstElementChild,extra=st.querySelector('section.is-open,section.is-tall')?Math.max(0,(fg?fg.offsetHeight:0)-vh):0;
    stops.push(A);if(extra>40){free.push([A,A+extra]);stops.push(A+extra)}if(rev>0)stops.push(A+rev)});
   stops.push(M);
   const s=[...new Set(stops.map(v=>Math.round(Math.max(0,Math.min(M,v)))))].sort((a,b)=>a-b).filter((v,i,a)=>!i||v-a[i-1]>40);
