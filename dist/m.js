@@ -36,7 +36,9 @@ if('IntersectionObserver' in window&&!calm.matches){let last=0;
  const io=new IntersectionObserver(es=>es.forEach(e=>{const c=e.target.classList;if(!e.isIntersecting||c.contains('in'))return;const t=performance.now(),at=Math.min(Math.max(t,last+75),t+375);last=at;e.target.style.setProperty('--d',Math.round(at-t)+'ms');c.add('in')}),{rootMargin:'0px 0px -10% 0px'});
  // 되돌리기는 스크롤이 멈춘 뒤 한 번만 계산합니다(메뉴로 건너뛴 경우 포함).
  let ot=0;addEventListener('scroll',()=>{clearTimeout(ot);ot=setTimeout(()=>{const h=innerHeight;rise.filter(e=>e.classList.contains('in')&&e.getBoundingClientRect().top>=h).forEach(e=>e.classList.remove('in'))},120)},{passive:true});
- rise.forEach(e=>{e.classList.add('rise');io.observe(e)})}
+ // 다운로드 버튼은 화면 맨 아래라 10% 선에 닿지 않는 휴대폰이 있어, 저작권 문구가 보이면 나타납니다.
+ const down=$('.closing .cv-down');new IntersectionObserver(es=>{if(es.some(e=>e.isIntersecting))down.classList.add('in')}).observe($('.closing>small'));
+ rise.forEach(e=>{e.classList.add('rise');if(e!==down)io.observe(e)})}
 
 // 자세한 내용은 웹 화면(index.html)에서 읽어 옵니다: 문구를 두 번 관리하지 않기 위함입니다.
 let source;const web=()=>source||(source=fetch('index.html').then(r=>{if(!r.ok)throw 0;return r.text()}).then(t=>new DOMParser().parseFromString(t,'text/html')).catch(e=>{source=null;throw e}));
