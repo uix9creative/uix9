@@ -31,7 +31,7 @@ addEventListener('scroll',()=>{if(!q)q=requestAnimationFrame(()=>{onScroll();hea
 
 // 등장: 흰 화면·어두운 화면의 모든 항목이 같은 방식으로 아래에서 떠오릅니다(거리·속도는 m.css의 .rise).
 // 화면 아래쪽 10% 선을 넘으면 시작하고, 함께 들어온 항목은 75ms씩 이어집니다. 화면 아래로 완전히 벗어나면 되돌려, 다시 내려올 때도 이어집니다.
-const rise=$$('.exp li,.sum li,.career li,.intern,.card,.pj li,.all,.steps li,.fl,.edu-main,.edu-why,.edu-sub,.closing h2,.closing .roles,.flow,.contact');
+const rise=$$('.exp li,.sum li,.career li,.intern,.card,.pj li,.all,.steps li,.fl,.edu-main,.edu-why,.edu-sub,.closing h2,.closing .roles,.flow,.contact,.closing .cv-down');
 if('IntersectionObserver' in window&&!calm.matches){let last=0;
  const io=new IntersectionObserver(es=>es.forEach(e=>{const c=e.target.classList;if(!e.isIntersecting||c.contains('in'))return;const t=performance.now(),at=Math.min(Math.max(t,last+75),t+375);last=at;e.target.style.setProperty('--d',Math.round(at-t)+'ms');c.add('in')}),{rootMargin:'0px 0px -10% 0px'});
  // 되돌리기는 스크롤이 멈춘 뒤 한 번만 계산합니다(메뉴로 건너뛴 경우 포함).
