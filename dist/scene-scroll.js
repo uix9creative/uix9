@@ -46,7 +46,7 @@
  const blocked=e=>{if(document.querySelector('.pj-overlay.is-open,dialog[open]'))return true;
   // 안쪽에 따로 스크롤되는 상자가 있으면 그 상자가 먼저 스크롤되도록 둡니다.
   for(let n=e.target instanceof Element?e.target:null;n&&n!==document.body;n=n.parentElement){const cs=getComputedStyle(n);if(/(auto|scroll)/.test(cs.overflowY)&&n.scrollHeight>n.clientHeight+1){const d=e.deltaY||0;if((d>0&&n.scrollTop+n.clientHeight<n.scrollHeight-1)||(d<0&&n.scrollTop>0))return true}}return false};
- const move=(dir,e,px)=>{const ts=e.timeStamp,gap=ts-lastInput,tail=e.type==='wheel'&&px<=4&&gap<600;lastInput=ts;if(locked&&!animating&&!tail&&gap>=quiet)locked=false;if(locked&&!animating&&quiet===READ_QUIET&&freeZone(dir))locked=false // 끝에서 반대로 되돌아 읽는 것은 바로 허용
+ const move=(dir,e,px)=>{const ts=e.timeStamp,gap=ts-lastInput,tail=e.type==='wheel'&&px<=4&&gap<600;if(!tail||gap<quiet)lastInput=ts;/* 멈춘 뒤의 아주 작은 신호는 시각을 갱신하지 않아, 이어지는 진짜 입력은 바로 받습니다 */if(locked&&!animating&&!tail&&gap>=quiet)locked=false;if(locked&&!animating&&quiet===READ_QUIET&&freeZone(dir))locked=false // 끝에서 반대로 되돌아 읽는 것은 바로 허용
   if(locked){if(e.cancelable)e.preventDefault();else if(!animating)requestAnimationFrame(()=>{if(locked&&!animating)scrollTo({top:endY,behavior:'instant'})});return}
   if(document.querySelector('section.is-open[style*="max-height"]')){e&&e.preventDefault();return} // 펼쳐지는 중(약 0.7초)에는 넘어가지 않음
   const zone=freeZone(dir);if(rr&&!zone){e&&e.preventDefault();return}if(zone){read(dir,e,px,zone);return} // 펼친 긴 장면 안: 일반 스크롤

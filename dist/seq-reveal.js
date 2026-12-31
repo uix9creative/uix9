@@ -21,10 +21,11 @@ addEventListener('scroll',request,{passive:true});addEventListener('resize',requ
 const els=[...document.querySelectorAll(sel)];if(!els.length)return;let on=null,queued=false,next=0;
 const setup=v=>{on=v;els.forEach(e=>{e.classList.toggle('rr',v);e.classList.remove('rr-on');e.style.removeProperty('--rr-d');if(v)e.classList.remove('reveal','visible')})};
 const hide=e=>{e.style.transition='none';e.classList.remove('rr-on');void e.offsetWidth;e.style.transition=''};
-function update(){queued=false;const v=wide.matches&&!reduced.matches;if(v!==on)setup(v);if(!v)return;const h=innerHeight,now=performance.now();if(next<now)next=now;
+function update(){queued=false;const v=wide.matches&&!reduced.matches;if(v!==on)setup(v);if(!v)return;const h=innerHeight,now=performance.now();if(next<now)next=now;let again=false;
  for(const e of els){if(!e.offsetParent)continue;const b=e.getBoundingClientRect(),shown=e.classList.contains('rr-on'),dy=shown?0:40,r={top:b.top-dy,bottom:b.bottom-dy};
   if(!shown&&r.bottom<0){e.style.setProperty('--rr-d','0ms');e.classList.add('rr-on');continue}
   if(!shown&&(r.top<h*.88||r.bottom<h-8)){const d=Math.min(next-now,900);e.style.setProperty('--rr-d',Math.round(d)+'ms');e.classList.add('rr-on');next=now+d+75}
-  else if(shown&&r.top>h){hide(e)}}}
+  else if(shown&&r.top>h){hide(e);again=true}}
+ if(again)request()} // 숨긴 직후 한 번 더 확인: 배치가 바뀌는 중에 잘못 숨겨진 행이 그대로 남지 않게 합니다
 function request(){if(!queued){queued=true;requestAnimationFrame(update)}}
 addEventListener('scroll',request,{passive:true});addEventListener('resize',request,{passive:true});document.addEventListener('click',e=>{if(e.target.closest('.mp-toggle'))setTimeout(request,30)});update()})();
