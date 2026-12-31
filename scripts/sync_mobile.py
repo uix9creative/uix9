@@ -76,13 +76,13 @@ def fill(m):
     ids = [x for x in (f'{m.group(1)}-case-{i}' for i in range(1, 10)) if p.root.one(lambda n: n.a.get('id') == x)]
     return f'<!-- cases:{m.group(1)} -->\n<ol class="stack">\n' + ''.join(card(i + 1, len(ids), c) for i, c in enumerate(ids)) + '</ol>\n<!-- /cases -->'
 new = re.sub(r'<!-- cases:(\w+) -->.*?<!-- /cases -->', fill, s, flags=re.S)
-# 전체 프로젝트 요약: 웹 목록에서 분류별 건수를 셉니다. 분류 기준·순서는 웹(resume-sections.js)·모바일 목록 창(m.js)과 같습니다.
-rows = [r for r in p.root.one(lambda n: n.a.get('id') == 'project-records').all(C('mp-row'))]
-info = [(r.one(C('mp-tags')).text(), r.one(C('mp-role')).text()) for r in rows]
-years = [y for y in (r.one(C('mp-year')).text() for r in rows) if y]
-groups = [('전체', f'{years[-1]} – {years[0]}', len(rows)), ('AX/AI', '', sum(t == 'AX/AI' for t, _ in info)), ('DX', '', sum(t == 'DX' for t, _ in info)),
-          ('UX', '', sum('UX' in r for _, r in info)), ('PM/PL', '', sum(bool(re.search('P[ML]', r)) for _, r in info))]
-pj = '<ul class="pj">\n' + ''.join(f'<li><button type="button" data-list="projects" data-kind="{i}" data-name="전체 프로젝트" aria-haspopup="dialog" style="--w:{n / len(rows) * 100:.1f}%"><b>{k}{f"<small>{y}</small>" if y else ""}</b><strong>{n}<i>건</i></strong></button></li>\n' for i, (k, y, n) in enumerate(groups)) + '</ul>\n<p class="pj-note">한 프로젝트가 여러 분류에 포함될 수 있습니다.</p>'
+# 전체 프로젝트: 웹 목록에서 처음 보이는 최근 프로젝트를 연도별로 옮깁니다. 이전 프로젝트는 더보기(전체 목록 창)에서 봅니다.
+sec = p.root.one(lambda n: n.a.get('id') == 'project-records'); rows = list(sec.all(C('mp-row'))); old = len(list(sec.one(lambda n: n.a.get('id') == 'mp-older').all(C('mp-row'))))
+pj = '<ul class="pj">\n'
+for r in rows[:len(rows) - old]:
+    y, tag = r.one(C('mp-year')).text(), r.one(C('mp-tags')).text()
+    pj += f'<li{" class=y" if y else ""}><time>{y}</time><div><b>{e(r.one(C("mp-name")).text())}</b><small>{f"<em>{e(tag)}</em> · " if tag else ""}{e(r.one(C("mp-role")).text())}</small></div></li>\n'
+pj += f'</ul>\n<button type="button" class="all" data-list="projects" data-name="전체 프로젝트" aria-haspopup="dialog">전체 프로젝트 {len(rows)}개 더보기</button>'
 new = re.sub(r'<!-- projects -->.*?<!-- /projects -->', lambda m: '<!-- projects -->\n' + pj + '\n<!-- /projects -->', new, flags=re.S)
 if '--check' in sys.argv:
     assert new == s, 'm.html 카드가 index.html과 다릅니다. python3 scripts/sync_mobile.py를 실행하세요.'
