@@ -13,7 +13,7 @@ const onScroll=()=>{q=0;const y=scrollY,max=document.documentElement.scrollHeigh
 addEventListener('scroll',()=>{if(!q)q=requestAnimationFrame(onScroll)},{passive:true});onScroll();
 
 // 등장
-const rise=$$('.exp li,.sum,.awards li,.intern,.edu-main,.edu-why li,.edu-sub,.steps li,.fl h3,.all,.contact');
+const rise=$$('.exp li,.sum,.pj li,.intern,.edu-main,.edu-why li,.edu-sub,.steps li,.fl h3,.all,.contact');
 if('IntersectionObserver' in window&&!calm.matches){const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{rootMargin:'0px 0px -6% 0px'});rise.forEach(e=>{e.classList.add('rise');io.observe(e)})}
 
 // 자세한 내용은 웹 화면(index.html)에서 읽어 옵니다: 문구를 두 번 관리하지 않기 위함입니다.
@@ -45,7 +45,7 @@ addEventListener('popstate',()=>{pushed=false;shut()});
 sheet.addEventListener('cancel',e=>{e.preventDefault();hide()});sheet.addEventListener('click',e=>{if(e.target===sheet)hide()});$('.close').onclick=hide;
 let y0=null,dy=0;['.grab','.sheet-head'].forEach(s=>{const g=$(s);g.addEventListener('pointerdown',e=>{if(e.target.closest('button'))return;y0=e.clientY;dy=0;g.setPointerCapture(e.pointerId)});g.addEventListener('pointermove',e=>{if(y0==null)return;dy=Math.max(0,e.clientY-y0);sheet.style.setProperty('--drag',dy+'px')});['pointerup','pointercancel'].forEach(t=>g.addEventListener(t,()=>{if(y0==null)return;y0=null;if(dy>90)hide();else sheet.style.removeProperty('--drag')}))});
 const load=async(btn,name,make)=>{const t=++token,ac=getComputedStyle(btn).getPropertyValue('--ac');show(name,el('p','s-msg','불러오는 중입니다.'),ac);try{const [n,node]=make((await web()).cloneNode(true));if(t===token&&sheet.open)show(n,node)}catch(e){if(t===token)sheetBody.replaceChildren(el('p','s-msg','내용을 불러오지 못했습니다. 잠시 후 다시 눌러 주세요.'))}};
-$$('[data-case]').forEach(b=>b.addEventListener('click',()=>{sheet.classList.remove('tall');load(b,tx($('.aw-t b',b)||$('.card-title',b.closest('.card')||b)),d=>caseView(d,b.dataset.case))}));
+$$('[data-case]').forEach(b=>b.addEventListener('click',()=>{sheet.classList.remove('tall');load(b,tx($('.card-title',b.closest('.card'))),d=>caseView(d,b.dataset.case))}));
 $$('[data-list]').forEach(b=>b.addEventListener('click',()=>{sheet.classList.add('tall');load(b,b.dataset.name||b.textContent,d=>listView(d,b.dataset.list))}));
 // 전체 화면 메뉴: 닫기 버튼·뒤로 가기·항목 선택으로 닫힙니다.
 const nav=$('.nav-full'),links=$$('ol a',nav);let goTo=null;

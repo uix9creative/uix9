@@ -76,14 +76,34 @@ def fill(m):
     ids = [x for x in (f'{m.group(1)}-case-{i}' for i in range(1, 10)) if p.root.one(lambda n: n.a.get('id') == x)]
     return f'<!-- cases:{m.group(1)} -->\n<ol class="stack">\n' + ''.join(card(i + 1, len(ids), c) for i, c in enumerate(ids)) + '</ol>\n<!-- /cases -->'
 new = re.sub(r'<!-- cases:(\w+) -->.*?<!-- /cases -->', fill, s, flags=re.S)
-# 전체 프로젝트: 웹 목록에서 처음 보이는 최근 프로젝트를 연도별로 옮깁니다. 이전 프로젝트는 더보기(전체 목록 창)에서 봅니다.
-sec = p.root.one(lambda n: n.a.get('id') == 'project-records'); rows = list(sec.all(C('mp-row'))); old = len(list(sec.one(lambda n: n.a.get('id') == 'mp-older').all(C('mp-row'))))
-pj = '<ul class="pj">\n'
-for r in rows[:len(rows) - old]:
-    y, tag = r.one(C('mp-year')).text(), r.one(C('mp-tags')).text()
-    pj += f'<li{" class=y" if y else ""}><time>{y}</time><div><b>{e(r.one(C("mp-name")).text())}</b><small>{f"<em>{e(tag)}</em> · " if tag else ""}{e(r.one(C("mp-role")).text())}</small></div></li>\n'
-pj += f'</ul>\n<button type="button" class="all" data-list="projects" data-name="전체 프로젝트" aria-haspopup="dialog">전체 프로젝트 {len(rows)}개 더보기</button>'
-new = re.sub(r'<!-- projects -->.*?<!-- /projects -->', lambda m: '<!-- projects -->\n' + pj + '\n<!-- /projects -->', new, flags=re.S)
+# 목록 두 곳(전체 프로젝트, 수상/자격/강의/교육): 웹에서 처음 보이는 최근 내역을 연도별로 옮깁니다. 나머지는 더보기(전체 목록 창)에서 봅니다.
+def listing(sid, older, kind, name, line):
+    sec = p.root.one(lambda n: n.a.get('id') == sid); rows = list(sec.all(C('mp-row'))); old = len(list(sec.one(lambda n: n.a.get('id') == older).all(C('mp-row'))))
+    out = '<ul class="pj">\n'
+    for r in rows[:len(rows) - old]:
+        y = r.one(C('mp-year')).text(); title, tag, sub = line(r)
+        out += f'<li{" class=y" if y else ""}><time>{y}</time><div><b>{e(title)}</b><small>{f"<em>{e(tag)}</em> · " if tag else ""}{e(sub)}</small></div></li>\n'
+    return out + f'</ul>\n<button type="button" class="all" data-list="{kind}" data-name="{name}" aria-haspopup="dialog">전체 {len(rows)}개 더보기</button>'
+def project(r): return r.one(C('mp-name')).text(), r.one(C('mp-tags')).text(), r.one(C('mp-role')).text()
+# 수상·자격 이름은 줄여 적습니다: 분류와 겹치는 끝말(수상·자격 취득·교육 수료)을 빼고, 수상은 괄호 안의 대상 프로젝트를, 나머지는 기관을 아래 줄에 둡니다.
+def learning(r):
+    n = r.one(C('mp-name')); par = n.one(C('mp-paren')); tag = r.one(C('mp-client')).text()
+    title = re.sub(r' (수상|자격 취득|교육 수료)$', '', n.text(lambda x: x is par))
+    return title, tag, par.text().strip('()') if par and tag == '수상' else r.one(C('mp-role')).text()
+# 대표 수상 카드: 제목은 웹에서 읽고, 카드용 요약은 여기서 관리합니다.
+AWARD = {'award-case-1': ('SK텔레콤', '2026.08', 'AX 설계 및 개발/검증', '사전 데이터 정형화로 업무 효율성과 조직 생산성을 제고한 우수 사례로 평가', '심사위원 평가 점수', '97점 (전체 평균 82점)'),
+         'award-case-2': ('삼성생명', '2025', 'UX Unit 리딩 · UX설계 PL', '약 500명 사용자 조사와 FGI·UT로 화면 개선 우선순위 도출', '평가 총점', '310점'),
+         'award-case-3': ('코오롱', '2016', 'BX · 브랜드 아이덴티티 확립 및 디자인', 'C와 G가 서로 관계를 맺는 형태의 가변형 BI 디자인', '출품 규모', '50개국 · 5,000점+ 출품작 중 수상')}
+def award(cid):
+    h = p.root.one(lambda n: n.a.get('id') == cid).one(lambda n: n.tag == 'h3'); en = h.one(C('cert-en')); who, when, role, note, label, key = map(e, AWARD[cid])
+    return (f'<li class="card"><p class="card-top"><b>{who}</b><span>{when}</span></p>\n<h3 class="card-title">{e(h.text(lambda n: n is en))}</h3>\n<p class="c-role">{role}</p>\n'
+            f'<p class="c-sum">{note}</p>\n<p class="c-key"><small>{label}</small>{key}</p>\n<button type="button" class="more" data-case="{cid}" aria-haspopup="dialog">자세히</button></li>\n')
+def put(key, body):
+    global new
+    new, n = re.subn(rf'<!-- {key} -->.*?<!-- /{key} -->', lambda m: f'<!-- {key} -->\n{body}\n<!-- /{key} -->', new, flags=re.S); assert n == 1, key
+put('projects', listing('project-records', 'mp-older', 'projects', '전체 프로젝트', project))
+put('learning', listing('awards', 'cr-older', 'awards', '수상 · 자격 · 강의 · 교육', learning))
+put('awards', '<ol class="stack">\n' + ''.join(map(award, AWARD)) + '</ol>')
 if '--check' in sys.argv:
     assert new == s, 'm.html 카드가 index.html과 다릅니다. python3 scripts/sync_mobile.py를 실행하세요.'
 else:
