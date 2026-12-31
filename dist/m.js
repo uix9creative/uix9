@@ -17,8 +17,10 @@ const live=p=>$$('[data-live-since]',p).forEach(e=>{const [y,m]=e.dataset.liveSi
 
 // 위쪽 막대: 배경과 진행 표시(지금 영역 색)
 const bar=$('.bar'),areas=$$('section,footer');let q=0;
+// 페이지 바탕색: 카카오톡 같은 내장 브라우저는 도구 막대가 사라져 화면이 커질 때 아래쪽이 그려지기 전 바탕색을 잠깐 보여 줍니다. 화면 맨 아래에 걸린 영역과 같은 색으로 맞춰 검은 띠가 보이지 않게 합니다(2026-12-31).
+let paper='';const tint=()=>{const h=innerHeight,a=areas.filter(e=>e.getBoundingClientRect().top<h-24).pop();if(!a)return;const hd=a.classList.contains('light')&&$('.sec-head',a),c=hd?(hd.getBoundingClientRect().bottom>h?getComputedStyle(a).getPropertyValue('--ac').trim():'#f7f7f7'):'#111';if(c!==paper)document.body.style.backgroundColor=paper=c};
 const onScroll=()=>{q=0;const y=scrollY,max=document.documentElement.scrollHeight-innerHeight;bar.classList.toggle('on',y>24);bar.style.setProperty('--p',max>0?Math.min(1,y/max):0);
- const now=areas.filter(a=>a.getBoundingClientRect().top<innerHeight*.3).pop();if(now)bar.style.setProperty('--now',getComputedStyle(now).getPropertyValue('--ac'))};
+ const now=areas.filter(a=>a.getBoundingClientRect().top<innerHeight*.3).pop();if(now)bar.style.setProperty('--now',getComputedStyle(now).getPropertyValue('--ac'));tint()};
 // 상단 바 제목: 첫 화면과 마무리에서만 이름을 보여 주고, 그 사이에는 번호와 화면 제목을 계속 보여 줍니다. 다음 화면이 큰 제목 자리까지 올라오면 이전 제목은 위로, 새 제목은 아래에서 바뀝니다.
 const heads=$$('.nav-full ol a').map(a=>{const s=$(a.hash);return {s,h:$('h2',s),name:$('strong',a).textContent,no:$('b',a).textContent}}),tail=$('.closing'),nowBox=$('.b-now'),barA=$('.bar a');let here=null;
 const headline=()=>{let o=null,m=innerHeight*.3;for(const x of heads){const r=x.h.getBoundingClientRect(),y=calm.matches?innerHeight*.3:r.top+r.height/2;if(x.s.getBoundingClientRect().top<y){o=x;m=y}}
