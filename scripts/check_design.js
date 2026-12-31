@@ -20,6 +20,7 @@ for(const id of ids){await p.evaluate(id=>document.querySelector('.dot-nav a[dat
   if(bad.size)out.push('단계 밖 글자 크기: '+[...bad].slice(0,6).join(', '));
   const frac=new Set();s.querySelectorAll('*').forEach(e=>{if(!e.offsetParent||![...e.childNodes].some(n=>n.nodeType===3&&n.textContent.trim()))return;const f=parseFloat(getComputedStyle(e).fontSize);if(Math.abs(f-Math.round(f))>0.001)frac.add(f+'px')});
   if(frac.size)out.push('소수점 글자 크기(정수여야 함): '+[...frac].join(', '));
+  for(const l of s.querySelectorAll('[role=tablist]')){const e=l.lastElementChild.getBoundingClientRect().right-l.getBoundingClientRect().right;if(e>1)out.push('탭이 본문 너비를 넘침 '+Math.round(e)+'px')}
   if(!getComputedStyle(s).getPropertyValue('--section-accent').trim())out.push('영역 색(--section-accent) 없음');
   return out},[id,SCALE]);
  if(r.length){fail++;console.log('✗',id,'\n  - '+r.join('\n  - '))}else console.log('✓',id)}

@@ -1592,6 +1592,10 @@ section#project-records .mp-row.has-page .mp-link:before{margin-left:10px}
 /* 대표 프로젝트 탭 6개를 한 줄에 */
 #certifications-2 .lead-title .lead-steps{flex-wrap:nowrap}
 #certifications-2 .lead-steps button{padding-left:4px!important;padding-right:4px!important}
+/* 1700px 미만: 탭 7개가 본문 너비 안에 모두 들어오도록 글자를 줄이고 균등하게 좁힘(1920 기준 화면은 그대로) */
+@media(min-width:761px) and (max-width:1699px){#certifications-2 .lead-title .lead-steps button{flex:0 1 auto;min-width:0;font-size:14px;gap:6px}#certifications-2 .lead-title .lead-steps button i{font-size:12px}}
+@media(min-width:761px) and (max-width:1499px){#certifications-2 .lead-title .lead-steps button{font-size:13px}}
+@media(min-width:761px) and (max-width:1339px){#certifications-2 .lead-title .lead-steps button{font-size:12px}}
 /* 형광펜 밑줄 농도 */
 #method .method-step h3{background-image:linear-gradient(transparent 58%,color-mix(in srgb,var(--section-accent) 45%,transparent) 58%,color-mix(in srgb,var(--section-accent) 45%,transparent) 92%,transparent 92%)!important}
 .impact-sum em{margin-bottom:10px;font-size:16px;font-style:normal;color:#c3c6cc}
