@@ -1707,6 +1707,7 @@ section#career .career-intern time{margin-left:10px}
 .pd-text ul{margin:0;padding:0;list-style:none}
 .pd-text li{position:relative;padding-left:14px}
 .pd-text li:before{content:'';position:absolute;left:0;top:.78em;width:4px;height:4px;border-radius:50%;background:var(--ac,#0057ff)}
+.pd-note{margin:0 0 14px;font-size:14px;line-height:1.6;color:#777}
 .pd-img{display:grid;gap:16px}
 .pd-img img{display:block;width:100%;height:auto;margin:0!important;border-radius:12px;background:#f3f3f3}
 /* 원본이 작은 예전 화면은 흐려지지 않게 760px까지만 키우고 둘레를 배경으로 채웁니다. */

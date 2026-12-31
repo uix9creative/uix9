@@ -69,7 +69,9 @@ export const DETAILS={
  gppm:{period:"2015.06 – 2016.02",desc:"삼성전자 글로벌 법인이 함께 쓰는 업무 매뉴얼 시스템 \"GPPM\"과 \"Audit\" 시스템 리뉴얼에서 기획·디자인을 이끌었습니다. 법인 매뉴얼과 표준 매뉴얼을 나눠 찾기 쉽게 구성했습니다.",
   img:[["gppm-1.webp", 776, 476, "GPPM 메인 화면"]]},
  onfit:{period:"2014.07 – 2015.05",desc:"헬스케어플랫폼 \"온핏\" 구축에서 심리부문의 기획·디자인을 이끌었습니다."},
- omni:{period:"2014.07 – 2015.05",desc:"심리상담솔루션 \"옴니핏\"과 손목형 \"스마트뱅글\", 반지형 \"스마트링\" 웨어러블 디바이스의 고도화와 운영에서 기획·디자인을 이끌었습니다."},
+ omni:{period:"2014.07 – 2015.05",desc:"뇌파와 맥파로 스트레스와 두뇌 건강 상태를 살피는 심리상담솔루션 \"옴니핏\"의 초기 개발 단계에서 기획·디자인을 이끌었습니다. 손목형 \"스마트뱅글\"과 반지형 \"스마트링\" 웨어러블 디바이스의 고도화와 운영도 함께 맡았습니다.",
+  note:"이미지는 현재 옴니핏 제품과 화면입니다. 옴니핏은 이후 전국 병·의원과 한의원 2,000여 곳에 설치되었습니다. (출처: 옴니핏 홈페이지)",
+  img:[["omnifit-1.webp",1440,810,"옴니핏 뇌파 측정 헤드셋과 측정 기기"],["omnifit-2.webp",1440,810,"옴니핏 마음건강 측정 종합결과 화면"],["omnifit-3.webp",1440,810,"옴니핏 브레인 모바일앱 화면"]]},
  tong:{period:"2014.07 – 2015.05",desc:"삼성화재 RC(보험설계사)가 고객 상담에 쓰는 태블릿 플랫폼 \"상담Tong\"의 운영에서 기획을 이끌었습니다. 컨설팅, 상품소개, RC 스토리 등 상담 자료를 한곳에 모아 제공했습니다.",
   img:[["tong-1.webp", 1160, 832, "상담Tong 메인 화면"]]},
  weaver:{period:"2014.03 – 2014.06",desc:"삼성 임직원이 지식과 의견을 나누는 사내 집단지성 SNS \"weaver\" 구축에서 디자인을 맡았습니다. 개발 당시 이름은 CELLZ였으며, 마무리 단계에서 weaver로 바뀌었습니다.",
@@ -128,5 +130,6 @@ export const detailBody=(id,{tag,role})=>{const d=DETAILS[id],box=el('div','pd')
  const tw=el('div','pd-text'),a=el('div'),b=el('div'),u=el('ul');a.append(el('h3','','프로젝트 설명'),el('p','',d.desc));tw.append(a);
  if(d.result&&d.result.length){d.result.forEach(x=>u.append(el('li','',x)));b.append(el('h3','','주요 성과'),u);tw.append(b)}
  box.append(dl,tw);
+ if(d.note)box.append(el('p','pd-note',d.note));
  if(d.img&&d.img.length){const g=el('div','pd-img');d.img.forEach(([f,w,h,alt])=>{const i=el('img',w<700?'is-small':'');i.width=w;i.height=h;i.alt=alt;i.decoding='async';i.src='assets/p/'+f;g.append(i)});box.append(g)}
  return box};
