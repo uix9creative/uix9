@@ -62,11 +62,13 @@ if(host&&canvas){const ctx=canvas.getContext('2d');const reduced=matchMedia('(pr
    ctx.fillStyle=color(q,a);ctx.beginPath();ctx.arc(px,py,r,0,6.2832);ctx.fill()}
   ctx.fillStyle=PLAIN;ctx.fill(plain);ctx.fillStyle=LETT;ctx.fill(letter)};
  let letters=[],dirty=true,moving=true;/* moving: 마우스가 움직였거나 점이 아직 출렁이는 중일 때만 스프링 계산 */
- const frame=now=>{raf=0;const dt=Math.min(64,now-(last||now));last=now;const pc=core;core+=((active?1:0)-core)*.1;if(Math.abs(core-pc)>.001)dirty=true;
+ // 스크롤로 화면이 넘어가는 동안에는 점 격자를 마지막 모습 그대로 멈춥니다(2026-12-31). 전체 화면 캔버스를 매 프레임 다시 그려 첫 화면 → 전문 역량 전환이 끊기던 원인입니다. 멈춘 시간만큼 숨쉬기 시계도 늦춰 이어질 때 튀지 않습니다.
+ let hold=0,skipped=0,prevY=scrollY;
+ const frame=now=>{raf=0;const dt=Math.min(64,now-(last||now));if(performance.now()<hold){skipped+=last?now-last:0;last=now;raf=requestAnimationFrame(frame);return}last=now;const pc=core;core+=((active?1:0)-core)*.1;if(Math.abs(core-pc)>.001)dirty=true;
   if(!reduced.matches){
    // 숨쉬기: 밀려난 원의 중심은 기준점(마우스가 있으면 마우스 위치, 없으면 AX 정가운데)에 그대로 두고, 크기·밝기만 4초 주기로 숨 쉬듯 변합니다(맴돌기 없음).
    const cen=user?{x:pX,y:pY}:axC;
-   if(cen){if(!orbitT0)orbitT0=now;const ramp=Math.min(1,(now-orbitT0)/3000);mx=cen.x;my=cen.y;idleB=1+BREATH*ramp*Math.sin(now*6.2832/BREATH_MS);active=true;moving=true;dirty=true}else{orbitT0=0;idleB=1}
+   if(cen){if(!orbitT0)orbitT0=now;const ramp=Math.min(1,(now-orbitT0)/3000);mx=cen.x;my=cen.y;idleB=1+BREATH*ramp*Math.sin((now-skipped)*6.2832/BREATH_MS);active=true;moving=true;dirty=true}else{orbitT0=0;idleB=1}
    // 첫 물결이 퍼지는 동안(1.8초)은 숨 쉬는 원을 15%로 줄였다가 다시 키워, 마무리 장면 도착 물결과 같은 모습으로 보이게 합니다.
    {const ct=now<calmUntil?.15:1;if(Math.abs(ct-calmF)>.002){calmF+=(ct-calmF)*(1-Math.pow(.88,dt/16.7));moving=true;dirty=true}else calmF=ct;idleB*=calmF}
    if(appear<1){const html=document.documentElement.classList;if(!appearT0&&(!introOn()||html.contains('intro-bgfade')))appearT0=now;const t=appearT0?Math.min(1,(now-appearT0)/1800):0;appear=t*t*(3-2*t);idleB*=appear;moving=true;dirty=true}
@@ -102,6 +104,7 @@ if(host&&canvas){const ctx=canvas.getContext('2d');const reduced=matchMedia('(pr
  document.addEventListener('hero-intro-done',()=>{if(reduced.matches)return;const c=axC||{x:w/2,y:h/2};nextRipple=performance.now()+3000;/* 2026-12-04 사용자 지시: 첫 화면의 시작 물결은 이후 연출과 겹쳐 제거. 진입 연출이 끝나고 3초 뒤부터 AX 반복 물결 */setTimeout(relayout,900)});/* 사진 확대 연출이 끝난 뒤 AX 기준점을 한 번 더 확정해, 이후에는 위치가 바뀌지 않게 합니다 */
  host.addEventListener('pointerleave',()=>{user=false;orbitT0=0;tpx=tpy=0;if(axC){mx=axC.x;my=axC.y;active=true}else active=false;moving=true;run()});
  // 첫 화면은 고정(sticky)돼 있어 본문이 위를 다 덮은 뒤에도 '보임'으로 판정됩니다. 스크롤이 첫 화면 높이를 지나면 멈춰, 다른 화면의 움직임이 끊기지 않게 합니다(2026-12-30).
- const seen=()=>{visible=scrollY<host.offsetHeight;if(visible)run()};addEventListener('scroll',seen,{passive:true});addEventListener('resize',seen,{passive:true});addEventListener('pageshow',seen);seen();
+ let heroH=host.offsetHeight;addEventListener('resize',()=>{heroH=host.offsetHeight},{passive:true});addEventListener('load',()=>{heroH=host.offsetHeight});
+ const seen=()=>{if(scrollY!==prevY){prevY=scrollY;hold=performance.now()+160}visible=scrollY<heroH;if(visible)run()};addEventListener('scroll',seen,{passive:true});addEventListener('resize',seen,{passive:true});addEventListener('pageshow',seen);seen();
  document.addEventListener('visibilitychange',run);
  new ResizeObserver(resize).observe(canvas);const pi=host.querySelector('.hero-portrait img');const relayout=()=>{markLetters();markMask();letters=dots.filter(d=>d.l&&!d.hid);setAx();dirty=true;moving=true;draw()};if(pi&&!pi.complete)pi.addEventListener('load',relayout,{once:true});addEventListener('load',relayout);document.fonts&&document.fonts.ready.then(relayout);setTimeout(relayout,9500);resize();run()}
