@@ -1677,3 +1677,6 @@ section#career .career-intern em{font-size:13px}
 /* 역량별 핵심 성과 숫자 축소(2026-12-31 사용자 지시): 68·34px → 58·30px */
 section#impact.stage-bg strong{font-size:58px!important}
 section#impact.stage-bg strong span{font-size:30px!important}
+/* 인턴 띠 정렬(2026-12-31 사용자 지시): 회사·활동명·기간을 붙여 한 덩어리로 두고 각 칸의 가운데에 맞춥니다. */
+section#career .career-intern li,section#career .career-intern li:last-child{justify-content:center;padding:0 16px}
+section#career .career-intern time{margin-left:10px}
