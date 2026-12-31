@@ -77,11 +77,13 @@ def fill(m):
     return f'<!-- cases:{m.group(1)} -->\n<ol class="stack">\n' + ''.join(card(i + 1, len(ids), c) for i, c in enumerate(ids)) + '</ol>\n<!-- /cases -->'
 new = re.sub(r'<!-- cases:(\w+) -->.*?<!-- /cases -->', fill, s, flags=re.S)
 # 목록 두 곳(전체 프로젝트, 수상/자격/강의/교육): 웹에서 처음 보이는 최근 내역을 연도별로 옮깁니다. 나머지는 더보기(전체 목록 창)에서 봅니다.
-def listing(sid, older, kind, name, line):
+def listing(sid, older, kind, name, line, since=0):
     sec = p.root.one(lambda n: n.a.get('id') == sid); rows = list(sec.all(C('mp-row'))); old = len(list(sec.one(lambda n: n.a.get('id') == older).all(C('mp-row'))))
     out = '<ul class="pj">\n'
     for r in rows[:len(rows) - old]:
-        y = r.one(C('mp-year')).text(); title, tag, sub = line(r)
+        y = r.one(C('mp-year')).text()
+        if y and int(y) < since: break
+        title, tag, sub = line(r)
         out += f'<li{" class=y" if y else ""}><time>{y}</time><div><b>{e(title)}</b><small>{f"<em>{e(tag)}</em> · " if tag else ""}{e(sub)}</small></div></li>\n'
     return out + f'</ul>\n<button type="button" class="all" data-list="{kind}" data-name="{name}" aria-haspopup="dialog">전체 {len(rows)}개 더보기</button>'
 def project(r): return r.one(C('mp-name')).text(), r.one(C('mp-tags')).text(), r.one(C('mp-role')).text()
@@ -101,7 +103,7 @@ def award(cid):
 def put(key, body):
     global new
     new, n = re.subn(rf'<!-- {key} -->.*?<!-- /{key} -->', lambda m: f'<!-- {key} -->\n{body}\n<!-- /{key} -->', new, flags=re.S); assert n == 1, key
-put('projects', listing('project-records', 'mp-older', 'projects', '전체 프로젝트', project))
+put('projects', listing('project-records', 'mp-older', 'projects', '전체 프로젝트', project, since=2021))  # 모바일은 2021년까지만(2026-12-31 사용자 지시)
 put('learning', listing('awards', 'cr-older', 'awards', '수상 · 자격 · 강의 · 교육', learning))
 put('awards', '<ol class="stack">\n' + ''.join(map(award, AWARD)) + '</ol>')
 if '--check' in sys.argv:

@@ -12,9 +12,14 @@ const onScroll=()=>{q=0;const y=scrollY,max=document.documentElement.scrollHeigh
  const now=areas.filter(a=>a.getBoundingClientRect().top<innerHeight*.5).pop();if(now)bar.style.setProperty('--now',getComputedStyle(now).getPropertyValue('--ac'))};
 addEventListener('scroll',()=>{if(!q)q=requestAnimationFrame(onScroll)},{passive:true});onScroll();
 
-// 등장
-const rise=$$('.exp li,.sum,.pj li,.intern,.edu-main,.edu-why li,.edu-sub,.steps li,.fl h3,.all,.contact');
-if('IntersectionObserver' in window&&!calm.matches){const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{rootMargin:'0px 0px -6% 0px'});rise.forEach(e=>{e.classList.add('rise');io.observe(e)})}
+// 등장: 흰 화면·어두운 화면의 모든 항목이 같은 방식으로 아래에서 떠오릅니다(거리·속도는 m.css의 .rise).
+// 화면 아래쪽 10% 선을 넘으면 시작하고, 함께 들어온 항목은 75ms씩 이어집니다. 화면 아래로 완전히 벗어나면 되돌려, 다시 내려올 때도 이어집니다.
+const rise=$$('.exp li,.sum li,.career li,.intern,.card,.pj li,.all,.steps li,.fl,.edu-main,.edu-why,.edu-sub,.closing h2,.closing .roles,.flow,.contact');
+if('IntersectionObserver' in window&&!calm.matches){let last=0;
+ const io=new IntersectionObserver(es=>es.forEach(e=>{const c=e.target.classList;if(!e.isIntersecting||c.contains('in'))return;const t=performance.now(),at=Math.min(Math.max(t,last+75),t+375);last=at;e.target.style.setProperty('--d',Math.round(at-t)+'ms');c.add('in')}),{rootMargin:'0px 0px -10% 0px'});
+ // 되돌리기는 스크롤이 멈춘 뒤 한 번만 계산합니다(메뉴로 건너뛴 경우 포함).
+ let ot=0;addEventListener('scroll',()=>{clearTimeout(ot);ot=setTimeout(()=>{const h=innerHeight;rise.filter(e=>e.classList.contains('in')&&e.getBoundingClientRect().top>=h).forEach(e=>e.classList.remove('in'))},120)},{passive:true});
+ rise.forEach(e=>{e.classList.add('rise');io.observe(e)})}
 
 // 자세한 내용은 웹 화면(index.html)에서 읽어 옵니다: 문구를 두 번 관리하지 않기 위함입니다.
 let source;const web=()=>source||(source=fetch('index.html').then(r=>{if(!r.ok)throw 0;return r.text()}).then(t=>new DOMParser().parseFromString(t,'text/html')).catch(e=>{source=null;throw e}));
@@ -59,7 +64,7 @@ addEventListener('load',()=>setTimeout(()=>web().catch(()=>{}),1500));
 
 // 스크롤 연출: 스크롤 위치를 CSS 변수로만 넘깁니다. 화면 밖 요소는 건너뜁니다.
 const hero=$('.hero'),hc=$('.hero-copy'),hp=$('.hero-photo img'),wins=$$('.win').map(e=>({e,x:e.firstElementChild,all:e.classList.contains('win-all')})),clamp=(v,a=0,b=1)=>Math.min(b,Math.max(a,v));
-const lit=$$('.exp li,.career li,.steps li'),stacks=$$('.stack').map(e=>({e,c:[...e.children]}));let sq=0,vh=innerHeight,hh=0;
+const lit=$$('.steps li'),stacks=$$('.stack').map(e=>({e,c:[...e.children]}));let sq=0,vh=innerHeight,hh=0;
 // 역량별 핵심 성과: 카드가 보이면 숫자가 0에서 한 번 세어 올라갑니다.
 if(!calm.matches){const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;io.unobserve(e.target);const o=e.target,n=+o.dataset.n,t0=performance.now(),f=t=>{const p=Math.min(1,Math.max(0,(t-t0)/800));o.textContent=Math.round(n*(1-(1-p)**3));if(p<1)requestAnimationFrame(f)};requestAnimationFrame(f)}),{threshold:1});$$('.sum [data-n]').forEach(e=>io.observe(e))}
 const steps=$('.steps'),lastStep=steps.lastElementChild;let sl=0;
@@ -71,7 +76,7 @@ const scene=()=>{sq=0;const y=scrollY;if(calm.matches)wins.forEach(w=>w.e.classL
  for(const {e,c} of stacks){const r=e.getBoundingClientRect();if(r.bottom<0||r.top>vh)continue;const t=c.map(x=>x.getBoundingClientRect().top);c.forEach((x,i)=>{if(i<c.length-1)x.style.setProperty('--c',clamp((x.h*1.05-t[i+1]+t[i])/(x.h*.5)).toFixed(3))})}}
  // AX 프로세스의 선: 화면 70% 높이를 따라 내려가며, 선 끝이 닿는 순간 그 단계의 번호가 켜집니다.
  {const t=steps.getBoundingClientRect().top;if(t<vh&&t+sl>-50)steps.style.setProperty('--p',calm.matches?1:clamp((vh*.7-t-13)/sl).toFixed(4))}
- for(const e of lit){const r=e.getBoundingClientRect();if(r.top<vh&&r.bottom>0)e.classList.toggle('lit',calm.matches||r.top<vh*(e.parentElement.className==='career'?.9:.7))}};
+ for(const e of lit){const r=e.getBoundingClientRect();if(r.top<vh&&r.bottom>0)e.classList.toggle('lit',calm.matches||r.top<vh*.7)}};
 const ask=()=>{if(!sq)sq=requestAnimationFrame(scene)};addEventListener('scroll',ask,{passive:true});let sw=0;const re=()=>{if(innerWidth!==sw||Math.abs(innerHeight-vh)>140){sw=innerWidth;sizeUp()}ask()};addEventListener('resize',re);re();
 document.fonts&&document.fonts.ready.then(()=>{sizeUp();ask()});$('.bar a').onclick=e=>{e.preventDefault();scrollTo({top:0,behavior:calm.matches?'auto':'smooth'})};
 
