@@ -22,7 +22,10 @@
   stops.push(M);
   const s=[...new Set(stops.map(v=>Math.round(Math.max(0,Math.min(M,v)))))].sort((a,b)=>a-b).filter((v,i,a)=>!i||v-a[i-1]>40);
   return {stops:s,free}};
- let quiet=QUIET,want=0,locked=false,animating=false,lastInput=-1e9,raf=0,endY=0;
+ let heldAt=0,low=1e9,quiet=QUIET,want=0,locked=false,animating=false,lastInput=-1e9,raf=0,endY=0;
+ // 멈춘 자리에서 손을 떼지 않고 계속 굴리면 잠금이 영원히 풀리지 않던 문제(2026-12-31 수정): 멈춘 지 HOLD가 지나면 새로 굴린 입력은 받습니다.
+ // 새 입력 판단: 휠 칸(신호 간격 60ms 이상, 이동량 50px 이상) 또는 터치패드에서 줄어들던 신호가 다시 커진 경우. 관성은 간격이 짧고 계속 작아지므로 걸러집니다.
+ const HOLD=650,hold=()=>{heldAt=performance.now();low=1e9};
  const ease=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2;
  // 잠금 풀기(2026-12-31): 타이머가 아니라 '다음 입력이 실제로 들어온 시각(event.timeStamp)'의 간격으로 판단합니다.
  // 화면 처리가 밀려 신호가 늦게 처리되면 한 번 굴린 스크롤이 여러 번으로 계산되어 첫 화면까지 연달아 넘어가던 문제의 수정입니다. 관성 끝의 아주 작은 신호(4px 이하)도 새 입력으로 보지 않습니다.
@@ -31,7 +34,7 @@
   // 이동 중에 다른 코드가 화면 위치를 옮기면(펼친 영역이 지나간 뒤 자동으로 접히며 문서 길이가 줄어드는 경우) 그만큼 기준을 함께 옮겨, 예전 좌표로 덮어써서 화면이 튀는 일을 막습니다.
   // 문서 길이가 바뀐 때만 옮깁니다. 길이가 그대로인데 위치만 달라진 것은 터치패드 관성이므로 무시합니다(관성이 더해져 멀리 튀는 것 방지).
   let last=from,shift=0,H=document.documentElement.scrollHeight;endY=y;
-  const step=now=>{const cur=scrollY;const nh=document.documentElement.scrollHeight;if(nh!==H){H=nh;if(Math.abs(cur-last)>2)shift+=cur-last}const t=Math.min(1,(now-t0)/dur);scrollTo({top:Math.round(from+shift+dist*ease(t)),behavior:'instant'});last=scrollY;if(t<1)raf=requestAnimationFrame(step);else{animating=false;endY=scrollY}};
+  const step=now=>{const cur=scrollY;const nh=document.documentElement.scrollHeight;if(nh!==H){H=nh;if(Math.abs(cur-last)>2)shift+=cur-last}const t=Math.min(1,(now-t0)/dur);scrollTo({top:Math.round(from+shift+dist*ease(t)),behavior:'instant'});last=scrollY;if(t<1)raf=requestAnimationFrame(step);else{animating=false;endY=scrollY;hold()}};
   raf=requestAnimationFrame(step)};
  const target=dir=>{const {stops}=layout(),y=scrollY;if(dir>0){for(const s of stops)if(s>y+2)return s;return null}for(let i=stops.length-1;i>=0;i--)if(stops[i]<y-2)return stops[i];return null};
  const freeZone=dir=>{const y=scrollY;return layout().free.find(([a,b])=>dir>0?(y>=a-1&&y<b-1):(y>a+1&&y<=b+1))};
@@ -41,12 +44,13 @@
   if(rr)return;let pos=scrollY;rt=now;
   const step=t=>{const dt=Math.min(50,Math.max(0,t-rt));rt=t;if(Math.abs(scrollY-Math.round(pos))>2){rr=0;return} // 메뉴 클릭 등 다른 이동이 끼어들면 그만둠
    pos+=(want-pos)*(1-Math.exp(-dt/70));const done=Math.abs(want-pos)<.6;if(done)pos=want;scrollTo({top:Math.round(pos),behavior:'instant'});pos=done?want:pos;
-   if(!done){rr=requestAnimationFrame(step);return}rr=0;if(want<=a||want>=b){quiet=READ_QUIET;locked=true;endY=scrollY}};
+   if(!done){rr=requestAnimationFrame(step);return}rr=0;if(want<=a||want>=b){quiet=READ_QUIET;locked=true;endY=scrollY;hold()}};
   rr=requestAnimationFrame(step)};
  const blocked=e=>{if(document.querySelector('.pj-overlay.is-open,dialog[open]'))return true;
   // 안쪽에 따로 스크롤되는 상자가 있으면 그 상자가 먼저 스크롤되도록 둡니다.
   for(let n=e.target instanceof Element?e.target:null;n&&n!==document.body;n=n.parentElement){const cs=getComputedStyle(n);if(/(auto|scroll)/.test(cs.overflowY)&&n.scrollHeight>n.clientHeight+1){const d=e.deltaY||0;if((d>0&&n.scrollTop+n.clientHeight<n.scrollHeight-1)||(d<0&&n.scrollTop>0))return true}}return false};
- const move=(dir,e,px)=>{const ts=e.timeStamp,gap=ts-lastInput,tail=e.type==='wheel'&&px<=4&&gap<600;if(!tail||gap<quiet)lastInput=ts;/* 멈춘 뒤의 아주 작은 신호는 시각을 갱신하지 않아, 이어지는 진짜 입력은 바로 받습니다 */if(locked&&!animating&&!tail&&gap>=quiet)locked=false;if(locked&&!animating&&quiet===READ_QUIET&&freeZone(dir))locked=false // 끝에서 반대로 되돌아 읽는 것은 바로 허용
+ const move=(dir,e,px)=>{const ts=e.timeStamp,gap=ts-lastInput,tail=e.type==='wheel'&&px<=4&&gap<600;if(!tail||gap<quiet)lastInput=ts;/* 멈춘 뒤의 아주 작은 신호는 시각을 갱신하지 않아, 이어지는 진짜 입력은 바로 받습니다 */if(locked&&!animating&&!tail&&gap>=quiet)locked=false;if(locked&&!animating&&!tail){if(ts-heldAt>=HOLD&&(gap>=60&&px>=50||px>=low*2.5+10))locked=false;low=Math.min(low,px)}
+  if(locked&&!animating&&quiet===READ_QUIET&&freeZone(dir))locked=false // 끝에서 반대로 되돌아 읽는 것은 바로 허용
   if(locked){if(e.cancelable)e.preventDefault();else if(!animating)requestAnimationFrame(()=>{if(locked&&!animating)scrollTo({top:endY,behavior:'instant'})});return}
   if(document.querySelector('section.is-open[style*="max-height"]')){e&&e.preventDefault();return} // 펼쳐지는 중(약 0.7초)에는 넘어가지 않음
   const zone=freeZone(dir);if(rr&&!zone){e&&e.preventDefault();return}if(zone){read(dir,e,px,zone);return} // 펼친 긴 장면 안: 일반 스크롤
