@@ -30,9 +30,11 @@ const caseView=(doc,id)=>{const c=doc.getElementById(id);live(c);const h=$('h3',
 const listView=(doc,kind)=>{const proj=kind==='projects',box=el('div'),chips=el('div','chips'),out=el('div');let year='';
  const data=$$(`#${proj?'project-records':'awards'} .mp-row`,doc).map(r=>{year=tx($('.mp-year',r))||year;return {year,name:tx($('.mp-name',r)),who:tx($('.mp-client',r)),tag:tx($('.mp-tags',r)),role:tx($('.mp-role',r))}});
  const kindOf=d=>proj?d.tag:d.who;
- const draw=f=>{out.replaceChildren();let y='';data.filter(d=>!f||kindOf(d)===f).forEach(d=>{if(d.year!==y){y=d.year;out.append(el('h3','l-year',y))}const i=el('div','l-item'),s=el('small');i.append(el('b','',d.name));if(kindOf(d))s.append(el('span','t',kindOf(d)),' · ');s.append(d.role);i.append(s);out.append(i)})};
- ['',...new Set(data.map(kindOf).filter(Boolean))].forEach((f,i)=>{const b=el('button','',f||'전체');b.type='button';b.setAttribute('aria-pressed',String(!i));b.onclick=()=>{$$('button',chips).forEach(x=>x.setAttribute('aria-pressed',String(x===b)));draw(f);sheetBody.scrollTop=0};chips.append(b)});
- draw('');box.append(chips,out);return [`${proj?'전체 프로젝트':'수상 · 자격 · 강의 · 교육'} (${data.length})`,box]};
+ const draw=f=>{out.replaceChildren();let y='';data.filter(d=>!f||f[1](d)).forEach(d=>{if(d.year!==y){y=d.year;out.append(el('h3','l-year',y))}const i=el('div','l-item'),s=el('small');i.append(el('b','',d.name));if(kindOf(d))s.append(el('span','t',kindOf(d)),' · ');s.append(d.role);i.append(s);out.append(i)})};
+ // 프로젝트 분류는 웹(resume-sections.js)과 같은 기준·순서: 전체 / AX·AI / DX / UX / PM·PL. 한 프로젝트가 여러 분류에 들어갈 수 있습니다.
+ const kinds=proj?[['AX/AI',d=>d.tag==='AX/AI'],['DX',d=>d.tag==='DX'],['UX',d=>/UX/.test(d.role)],['PM/PL',d=>/P[ML]/.test(d.role)]]:[...new Set(data.map(kindOf).filter(Boolean))].map(k=>[k,d=>kindOf(d)===k]);
+ [null,...kinds].forEach((f,i)=>{const b=el('button','',f?f[0]:'전체');b.append(el('i','',f?data.filter(f[1]).length:data.length));b.type='button';b.setAttribute('aria-pressed',String(!i));b.onclick=()=>{$$('button',chips).forEach(x=>x.setAttribute('aria-pressed',String(x===b)));draw(f);sheetBody.scrollTop=0};chips.append(b)});
+ draw(null);box.append(chips,out);return [`${proj?'전체 프로젝트':'수상 · 자격 · 강의 · 교육'} (${data.length})`,box]};
 
 // 아래에서 올라오는 창: 닫기 버튼·바깥 누르기·아래로 끌기·뒤로 가기로 닫힙니다.
 const sheet=$('.sheet'),sheetBody=$('.sheet-body'),title=$('#sheet-title');let token=0,pushed=false,after=null;
