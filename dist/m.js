@@ -121,7 +121,7 @@ if(!calm.matches&&!(navigator.connection&&navigator.connection.saveData)){const 
  document.addEventListener('visibilitychange',()=>vs.forEach(sync));addEventListener('touchend',()=>vs.forEach(o=>{if(o.on&&o.v.paused)sync(o)}),{passive:true})}
 
 // 점 격자(첫 화면·마무리): AX에서 물결이 퍼지며 점을 밀어내고, 보이지 않는 렌즈가 떠다닙니다. 손가락으로 누르면 물결, 끌면 점들이 밀려납니다.
-const field=(cv,host,{letters,origin,strength=1})=>{const cx=cv.getContext('2d'),G=7;let D=[],src=[],W=0,H=0,raf=0,seen=false,last=0,next=0,rip=[],tx=0,ty=0,tk=0,down=false,w0=0;
+const field=(cv,host,{letters,manual,strength=1})=>{const cx=cv.getContext('2d'),G=7;let D=[],src=[],W=0,H=0,raf=0,seen=false,last=0,next=0,rip=[],tx=0,ty=0,tk=0,down=false,w0=0;
  const build=()=>{const d=Math.min(2,devicePixelRatio||1);W=cv.clientWidth;H=cv.clientHeight;if(!W)return;cv.width=W*d;cv.height=H*d;cx.setTransform(d,0,0,d,0,0);let px=null;
   if(letters){const o=document.createElement('canvas');o.width=W;o.height=H;const c=o.getContext('2d',{willReadFrequently:true}),my=H*.52;c.font=`800 ${Math.min(W*.33,150)}px 'Pretendard Variable',Pretendard,sans-serif`;c.textAlign='left';c.textBaseline='middle';c.fillText('AX',20,my);px=c.getImageData(0,0,W,H).data}
   D=[];for(let y=(H%G)/2;y<H;y+=G)for(let x=(W%G)/2;x<W;x+=G)D.push([x,y,px&&px[((y|0)*(W|0)+(x|0))*4+3]>90?1:0]);src=D.filter(p=>p[2]&&p[0]<W*.55)};
@@ -135,10 +135,17 @@ const field=(cv,host,{letters,origin,strength=1})=>{const cx=cv.getContext('2d')
    const n=Math.round(q*13)*2+l,P=bk[n]||(bk[n]=new Path2D()),z=.5+l*.35+q*.75;if(z<.9)P.rect(X-z*.9,Y-z*.9,z*1.8,z*1.8);else{P.moveTo(X+z,Y);P.arc(X,Y,z,0,7)}}
   bk.forEach((P,n)=>{const l=n&1,q=(n>>1)/13;cx.fillStyle=`rgba(${230-166*q|0},${235-99*q|0},255,${Math.min(1,.07+l*.4+q*.72)})`;cx.fill(P)});
   };
- const loop=t=>{raf=0;if(!seen||document.hidden)return;if(t-last>=15){last=t;if(t>next&&!calm.matches){const o=origin?origin():src.length?src[Math.random()*src.length|0]:[W/2,H/2];wave(o[0],o[1],next?1:1.5);next=t+1900+Math.random()*900}rip=rip.filter(r=>t-r.t<2400);draw(t)}if(!calm.matches)raf=requestAnimationFrame(loop)};
+ const loop=t=>{raf=0;if(!seen||document.hidden)return;if(t-last>=15){last=t;if(!manual&&t>next&&!calm.matches){const o=src.length?src[Math.random()*src.length|0]:[W/2,H/2];wave(o[0],o[1],next?1:1.5);next=t+1900+Math.random()*900}rip=rip.filter(r=>t-r.t<2400);draw(t)}if(!calm.matches)raf=requestAnimationFrame(loop)};
  const wake=()=>{if(!raf&&seen)raf=requestAnimationFrame(loop)};const at=e=>{const r=cv.getBoundingClientRect();tx=e.clientX-r.left;ty=e.clientY-r.top};
  host.addEventListener('pointerdown',e=>{at(e);down=true;wave(tx,ty,1.4)},{passive:true});host.addEventListener('pointermove',e=>{if(down)at(e)},{passive:true});['pointerup','pointercancel','pointerleave'].forEach(n=>host.addEventListener(n,()=>{down=false}));
  const fit=()=>{if(cv.clientWidth===w0)return;w0=cv.clientWidth;build();if(calm.matches)draw(0);wake()};addEventListener('resize',fit);fit();document.fonts&&document.fonts.ready.then(()=>{build();if(calm.matches)draw(0);wake()});document.addEventListener('visibilitychange',wake);
- return v=>{if(v!==seen){seen=v;wake()}}};
-const hv=field($('.hero-dots'),hero,{letters:true}),foot=$('.closing'),flow=$('.flow'),cv2=field($('.closing-dots'),foot,{strength:.8,origin:()=>[flow.offsetLeft+flow.offsetWidth-11,flow.offsetTop+4]});
+ return Object.assign(v=>{if(v!==seen){seen=v;wake()}},{wave})};
+const hv=field($('.hero-dots'),hero,{letters:true}),foot=$('.closing'),flow=$('.flow'),cv2=field($('.closing-dots'),foot,{strength:.8,manual:true});
+// 마무리의 여정 신호(웹 closing-grid.js와 같은 값): 빛 점이 UX에서 AX로 점점 빨라지며 이동, DX를 지날 때 고리, AX에 닿는 순간 고리와 배경 물결.
+if(!calm.matches){const MS=1800,EVERY=4800,st=[...flow.children],sig=el('b','signal');sig.setAttribute('aria-hidden','true');flow.append(sig);let on=false,timer=0,mid=0,run=null;
+ const hit=li=>{li.classList.remove('hit');void li.offsetWidth;li.classList.add('hit')};
+ const fire=()=>{timer=setTimeout(fire,EVERY);if(document.hidden)return;sig.animate([{opacity:0},{opacity:1,offset:.1},{opacity:1,offset:.9},{opacity:0}],{duration:MS});
+  run=sig.animate([{transform:'translateX(0)'},{transform:`translateX(${flow.offsetWidth-22}px)`}],{duration:MS,easing:'cubic-bezier(.35,.1,.75,.55)'});mid=setTimeout(()=>hit(st[1]),MS*.66);
+  run.onfinish=()=>{hit(st[2]);cv2.wave(flow.offsetLeft+flow.offsetWidth-11,flow.offsetTop+4,1.5)}};
+ new IntersectionObserver(e=>{const v=e[0].isIntersecting;if(v===on)return;on=v;clearTimeout(timer);clearTimeout(mid);if(on)timer=setTimeout(fire,500);else{run&&run.cancel();st.forEach(li=>li.classList.remove('hit'))}},{rootMargin:'0px 0px -10% 0px'}).observe(flow)}
 hv(true);addEventListener('scroll',()=>hv(scrollY<hh),{passive:true});new IntersectionObserver(e=>cv2(e[0].isIntersecting)).observe(foot);
