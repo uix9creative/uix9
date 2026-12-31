@@ -104,7 +104,7 @@ def put(key, body):
     global new
     new, n = re.subn(rf'<!-- {key} -->.*?<!-- /{key} -->', lambda m: f'<!-- {key} -->\n{body}\n<!-- /{key} -->', new, flags=re.S); assert n == 1, key
 put('projects', listing('project-records', 'mp-older', 'projects', '전체 프로젝트', project, since=2021))  # 모바일은 2021년까지만(2026-12-31 사용자 지시)
-put('learning', listing('awards', 'cr-older', 'awards', '수상 · 자격 · 강의 · 교육', learning))
+put('learning', listing('awards', 'cr-older', 'awards', '수상 · 자격 · 강의 · 교육', learning, since=2024))  # 모바일은 2024년까지만(2026-12-31 사용자 지시)
 put('awards', '<ol class="stack">\n' + ''.join(map(award, AWARD)) + '</ol>')
 if '--check' in sys.argv:
     assert new == s, 'm.html 카드가 index.html과 다릅니다. python3 scripts/sync_mobile.py를 실행하세요.'
