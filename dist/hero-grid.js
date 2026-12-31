@@ -11,7 +11,18 @@
 // 성능: 사진 뒤 숨김은 미리 계산, 멈춰 있을 땐 다시 그리지 않음, 색 문자열 재사용, 거리 계산은 가까운 점만.
 // 첫 화면이 보일 때만 움직이고, 동작 줄이기 설정에서는 정적인 격자만 그립니다.
 const host=document.querySelector('.hero-profile'),canvas=document.querySelector('.hero-dot-grid');
-if(host&&canvas){const ctx=canvas.getContext('2d');const reduced=matchMedia('(prefers-reduced-motion: reduce)');
+if(host&&canvas){
+ // 2026-12-31: 점 약 14,000개를 매 프레임 원으로 하나씩 그리던 2D 방식이 마우스 이동 중 끊김의 원인이라, 점 정보를 한 번에 넘겨 그래픽카드가 그리게 합니다(모양·색·밝기 계산은 그대로).
+ // 그래픽 가속을 쓸 수 없는 환경에서는 이전 2D 방식으로 그립니다.
+ const gl=canvas.getContext('webgl',{alpha:true,premultipliedAlpha:true,antialias:false,depth:false,stencil:false,powerPreference:'high-performance',failIfMajorPerformanceCaveat:true}),ctx=gl?null:canvas.getContext('2d');
+ let G=null,buf=new Float32Array(0),ratioNow=1;
+ const initGL=()=>{const sh=(t,src)=>{const o=gl.createShader(t);gl.shaderSource(o,src);gl.compileShader(o);return o},pr=gl.createProgram();
+  gl.attachShader(pr,sh(gl.VERTEX_SHADER,'attribute vec4 p;attribute float a;uniform vec3 v;varying mediump float r;varying mediump vec4 c;varying mediump float s;void main(){float R=p.z*v.z;r=sqrt(max(R*R-.0833,.01));s=ceil(2.*R+2.);gl_PointSize=s;gl_Position=vec4(p.x/v.x*2.-1.,1.-p.y/v.y*2.,0.,1.);c=vec4(vec3(1.-.45098*p.w,1.-.29412*p.w,1.)*a,a);}'));
+  gl.attachShader(pr,sh(gl.FRAGMENT_SHADER,'precision mediump float;varying float r;varying vec4 c;varying float s;void main(){float d=length((gl_PointCoord-.5)*s);gl_FragColor=c*clamp(r+.5-d,0.,1.);}'));
+  gl.linkProgram(pr);gl.useProgram(pr);gl.bindBuffer(gl.ARRAY_BUFFER,gl.createBuffer());const lp=gl.getAttribLocation(pr,'p'),la=gl.getAttribLocation(pr,'a');gl.enableVertexAttribArray(lp);gl.enableVertexAttribArray(la);gl.vertexAttribPointer(lp,4,gl.FLOAT,false,20,0);gl.vertexAttribPointer(la,1,gl.FLOAT,false,20,16);
+  gl.enable(gl.BLEND);gl.blendFunc(gl.ONE,gl.ONE_MINUS_SRC_ALPHA);gl.clearColor(0,0,0,0);G={v:gl.getUniformLocation(pr,'v')}};
+ if(gl){initGL();canvas.addEventListener('webglcontextlost',e=>{e.preventDefault();G=null});canvas.addEventListener('webglcontextrestored',()=>{initGL();dirty=true;run()})}
+ const reduced=matchMedia('(prefers-reduced-motion: reduce)');
  const GAP=12,BASE=.05,PEAK=.22,CORE_R=95,R=290,PUSH=40,PUSH_A=30,RIP=380,CLICK_RIP=520,BIG_RIP=760,BIG_GAIN=1.3,BREATH_MS=4000,BREATH=.15,PLX_P=6,PLX_G=3,WAVE=10,ANCHOR=false,LETTER=.3,K=.11,DAMP=.8,AGENTS=0,STEP_MS=150;
  let calmF=1,calmUntil=0,appear=0,mask=null,mW=0,mH=0,heatOn=false,core=0,w=0,h=0,cols=0,rows=0,ox=0,oy=0,mx=-9999,my=-9999,active=false,user=false,axC=null,raf=0,visible=true,dots=[],heat=new Float32Array(0),agents=[],waved=[],ripples=[],nextRipple=document.documentElement.classList.contains('hero-intro')?Infinity:0,last=0,idleB=1,orbitT0=0,pX=0,pY=0,plx=0,ply=0,tpx=0,tpy=0,relX=0,relY=0;
  const portraitBox=host.querySelector('.hero-portrait'),finePointer=matchMedia('(hover:hover) and (pointer:fine)');
@@ -53,13 +64,15 @@ if(host&&canvas){const ctx=canvas.getContext('2d');const reduced=matchMedia('(pr
  // 색 문자열 재사용(매 프레임 새 문자열을 만들지 않아 메모리 정리로 인한 끊김을 줄임)
  const colorCache=new Map();const color=(q,a)=>{const k=Math.round(q*40)*1000+Math.round(Math.min(1,a)*200);let v=colorCache.get(k);if(!v){const qq=Math.round(q*40)/40,aa=Math.round(Math.min(1,a)*200)/200;v=`rgba(${Math.round(255-115*qq)},${Math.round(255-75*qq)},255,${aa})`;colorCache.set(k,v)}return v};
  const PLAIN=`rgba(255,255,255,${BASE})`,LETT=`rgba(255,255,255,${BASE+LETTER})`;
- const draw=()=>{ctx.clearRect(0,0,w,h);const plain=new Path2D(),letter=new Path2D(),rP=.7,rL=1.1,coreOn=core>.01;
+ const draw=()=>{if(gl&&!G)return;let m0=0;if(gl){if(buf.length<dots.length*5)buf=new Float32Array(dots.length*5)}else ctx.clearRect(0,0,w,h);const put=(x,y,r,q,a)=>{buf[m0++]=x;buf[m0++]=y;buf[m0++]=r;buf[m0++]=q;buf[m0++]=a>1?1:a};const plain=gl?null:new Path2D(),letter=gl?null:new Path2D(),rP=.7,rL=1.1,coreOn=core>.01;
   for(let n=0;n<dots.length;n++){const d=dots[n];const px=d.x+d.dx,py=d.y+d.dy;if(d.hid&&!d.dx&&!d.dy&&!relX&&!relY)continue;const vz=vis(px-relX,py-relY);if(vz<=0)continue;const ddx=d.dx,ddy=d.dy,mm=ddx*ddx+ddy*ddy,ww=d.wx||d.wy?Math.min(1,Math.hypot(d.wx,d.wy)/WAVE):0,m=Math.max(mm>0?Math.min(1,Math.sqrt(mm)/PUSH):0,ww),/* 물결이 미는 점은 마무리 장면과 같은 기준(10px=최대)으로 밝게 */hq=d.wv>heat[n]?d.wv:heat[n];
    let c=0;if(coreOn){const ex=d.x-mx,ey=d.y-my;if(ex>-CORE_R&&ex<CORE_R&&ey>-CORE_R&&ey<CORE_R){const dist=Math.sqrt(ex*ex+ey*ey);if(dist<CORE_R)c=core*idleB*(1-dist/CORE_R)**1.5}}
    // 변화가 없는 점은 한 번에 모아 그려 성능을 아낍니다(점 간격이 촘촘해져 개수가 많기 때문).
-   if(m<.01&&hq<.01&&c<.01&&vz>=1){const P=d.l?letter:plain,r=d.l?rL:rP;P.moveTo(px+r,py);P.arc(px,py,r,0,6.2832);continue}
+   if(m<.01&&hq<.01&&c<.01&&vz>=1){if(gl){put(px,py,d.l?rL:rP,0,d.l?BASE+LETTER:BASE);continue}const P=d.l?letter:plain,r=d.l?rL:rP;P.moveTo(px+r,py);P.arc(px,py,r,0,6.2832);continue}
    const q=Math.max(hq,.55*c),a=(BASE+LETTER*d.l+(PEAK-BASE)*m+.75*hq+.14*c)*vz,r=.7+.4*d.l+.8*m+1.1*hq+.6*c;
+   if(gl){put(px,py,r,q,a);continue}
    ctx.fillStyle=color(q,a);ctx.beginPath();ctx.arc(px,py,r,0,6.2832);ctx.fill()}
+  if(gl){gl.viewport(0,0,canvas.width,canvas.height);gl.uniform3f(G.v,w,h,ratioNow);gl.clear(gl.COLOR_BUFFER_BIT);gl.bufferData(gl.ARRAY_BUFFER,buf.subarray(0,m0),gl.DYNAMIC_DRAW);gl.drawArrays(gl.POINTS,0,m0/5);return}
   ctx.fillStyle=PLAIN;ctx.fill(plain);ctx.fillStyle=LETT;ctx.fill(letter)};
  let letters=[],dirty=true,moving=true;/* moving: 마우스가 움직였거나 점이 아직 출렁이는 중일 때만 스프링 계산 */
  // 스크롤로 화면이 넘어가는 동안에는 점 격자를 마지막 모습 그대로 멈춥니다(2026-12-31). 전체 화면 캔버스를 매 프레임 다시 그려 첫 화면 → 전문 역량 전환이 끊기던 원인입니다. 멈춘 시간만큼 숨쉬기 시계도 늦춰 이어질 때 튀지 않습니다.
@@ -95,9 +108,11 @@ if(host&&canvas){const ctx=canvas.getContext('2d');const reduced=matchMedia('(pr
   // 바뀐 것이 없으면(멈춰 있는 상태) 다시 그리지 않아 쉬는 동안 부담이 거의 없습니다.
   if(dirty){draw();dirty=false}if(visible&&!document.hidden&&!reduced.matches)raf=requestAnimationFrame(frame)};
  const run=()=>{if(!raf&&visible&&!document.hidden&&!reduced.matches){last=0;raf=requestAnimationFrame(frame)}};
- const resize=()=>{const r=canvas.getBoundingClientRect();w=r.width;h=r.height;const ratio=Math.min(devicePixelRatio||1,2);canvas.width=Math.round(w*ratio);canvas.height=Math.round(h*ratio);ctx.setTransform(ratio,0,0,ratio,0,0);build();draw()};
+ // 마우스 위치 기준값은 스크롤·크기 변경 때만 다시 잽니다(움직일 때마다 화면 배치를 다시 계산하지 않게).
+ let base=null;const origin=()=>{if(!base){const r=canvas.getBoundingClientRect(),b=host.getBoundingClientRect();base={x:r.left+plx*PLX_G,y:r.top+ply*PLX_G,l:b.left,t:b.top,w:b.width,h:b.height}}return base};
+ const resize=()=>{const r=canvas.getBoundingClientRect();w=r.width;h=r.height;const ratio=Math.min(devicePixelRatio||1,2);canvas.width=Math.round(w*ratio);canvas.height=Math.round(h*ratio);ratioNow=ratio;if(ctx)ctx.setTransform(ratio,0,0,ratio,0,0);base=null;build();draw()};
  // 기본 상태: AX 글자 정가운데에 가상의 마우스가 놓인 것처럼 효과를 보여 주고, 실제 마우스가 들어오면 그 위치를 따라갑니다. 마우스가 나가면 다시 AX 가운데로 돌아갑니다.
- host.addEventListener('pointermove',e=>{const r=canvas.getBoundingClientRect();mx=pX=e.clientX-r.left;my=pY=e.clientY-r.top;user=true;if(finePointer.matches){const hb=host.getBoundingClientRect();tpx=Math.max(-1,Math.min(1,(e.clientX-hb.left)/hb.width*2-1));tpy=Math.max(-1,Math.min(1,(e.clientY-hb.top)/hb.height*2-1))}active=true;moving=true;run()},{passive:true});
+ host.addEventListener('pointermove',e=>{const o=origin();mx=pX=e.clientX-o.x+plx*PLX_G;my=pY=e.clientY-o.y+ply*PLX_G;user=true;if(finePointer.matches){tpx=Math.max(-1,Math.min(1,(e.clientX-o.l)/o.w*2-1));tpy=Math.max(-1,Math.min(1,(e.clientY-o.t)/o.h*2-1))}active=true;moving=true;run()},{passive:true});
  // 클릭(누르기)하면 그 자리에서 물결이 퍼집니다. 동작 줄이기 설정에서는 동작하지 않습니다.
  host.addEventListener('pointerdown',e=>{if(reduced.matches||e.button>0)return;const r=canvas.getBoundingClientRect();ripples.push({x:e.clientX-r.left,y:e.clientY-r.top,r:0,k:1});if(ripples.length>6)ripples.shift();moving=true;dirty=true;run()},{passive:true});
  // 첫 진입 연출이 끝나면(hero-intro.js의 hero-intro-done) AX 글자 가운데에서 클릭 물결보다 크고(반경 760px, 클릭 520px) 진한(밝기 1.6배) 물결이 한 번 번집니다(2026-12-04 사용자 지시).
@@ -105,6 +120,6 @@ if(host&&canvas){const ctx=canvas.getContext('2d');const reduced=matchMedia('(pr
  host.addEventListener('pointerleave',()=>{user=false;orbitT0=0;tpx=tpy=0;if(axC){mx=axC.x;my=axC.y;active=true}else active=false;moving=true;run()});
  // 첫 화면은 고정(sticky)돼 있어 본문이 위를 다 덮은 뒤에도 '보임'으로 판정됩니다. 스크롤이 첫 화면 높이를 지나면 멈춰, 다른 화면의 움직임이 끊기지 않게 합니다(2026-12-30).
  let heroH=host.offsetHeight;addEventListener('resize',()=>{heroH=host.offsetHeight},{passive:true});addEventListener('load',()=>{heroH=host.offsetHeight});
- const seen=()=>{if(scrollY!==prevY){prevY=scrollY;hold=performance.now()+160}visible=scrollY<heroH;if(visible)run()};addEventListener('scroll',seen,{passive:true});addEventListener('resize',seen,{passive:true});addEventListener('pageshow',seen);seen();
+ const seen=()=>{if(scrollY!==prevY){prevY=scrollY;base=null;hold=performance.now()+160}visible=scrollY<heroH;if(visible)run()};addEventListener('scroll',seen,{passive:true});addEventListener('resize',seen,{passive:true});addEventListener('pageshow',seen);seen();
  document.addEventListener('visibilitychange',run);
  new ResizeObserver(resize).observe(canvas);const pi=host.querySelector('.hero-portrait img');const relayout=()=>{markLetters();markMask();letters=dots.filter(d=>d.l&&!d.hid);setAx();dirty=true;moving=true;draw()};if(pi&&!pi.complete)pi.addEventListener('load',relayout,{once:true});addEventListener('load',relayout);document.fonts&&document.fonts.ready.then(relayout);setTimeout(relayout,9500);resize();run()}

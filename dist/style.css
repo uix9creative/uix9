@@ -1732,3 +1732,6 @@ section#career .career-intern time{margin-left:10px}
 .pd-kpi p{margin:0;font-size:16px;line-height:1.6;letter-spacing:-.02em;color:#666}.pd-kpi b{display:block;font-weight:600;color:#111}
 .pd-text{row-gap:28px}.pd-text>.is-wide{grid-column:1/-1}
 .pd-cover{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;aspect-ratio:16/9;border-radius:12px}.pd-cover img{display:block;width:160px;height:auto;margin:0!important}.pd-cover p{text-wrap:balance;margin:0;font-size:13px;line-height:1.6;letter-spacing:-.02em;color:#fff}
+
+/* 첫 화면 마우스 깊이감: 사진(그림자·흑백 효과 포함)을 매 프레임 다시 그리지 않고 한 번 그린 결과만 옮김(2026-12-31) */
+@media(min-width:761px) and (hover:hover){.hero-revised .hero-portrait,.hero-revised .hero-dot-grid{will-change:translate}}
