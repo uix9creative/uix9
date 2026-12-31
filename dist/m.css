@@ -44,9 +44,9 @@ section:not(.hero){padding:72px var(--gut) 76px}
 .ex-icon{display:inline-block;width:15px;height:15px;margin-right:5px;vertical-align:-1.5px;color:#a6a6a6}.exp b{flex:0 0 18px;font-size:13px;line-height:26px;color:var(--ac);font-weight:600}.exp h3{font-size:16px;line-height:26px;font-weight:600;letter-spacing:-.03em}.exp p{color:#555;font-size:14px;line-height:1.55}
 /* 위로 쌓이는 카드: 한 장씩 화면에 멈추고 다음 카드가 덮으며 올라옵니다. 화면보다 긴 카드는 끝까지 보인 뒤 멈춥니다(--top은 m.js). */
 .stack{display:grid;gap:40px}
-/* 어두운 영역의 카드는 흰색(어두운 배경 위 검은 카드는 무거워 보여 변경). 카드 안 영역 색은 흰 바탕에서 읽히도록 진한 값(--ac-i)을 씁니다. */
-:is(#impact,#certifications-3){--ac-i:#c24e00}:is(#certifications,#overseas){--ac-i:#00803a}:is(#certifications-2,#education){--ac-i:#9333ea}
-:is(.card,.sum li,.edu-main,.edu-why,.edu-sub){--ac:var(--ac-i);--mut:#666;--line:#e2e2e2;background:#fff;color:#111}
+/* 어두운 영역의 카드는 아주 연한 회색(어두운 배경 위 검은 카드는 무거워 보여 변경). 카드 안 영역 색은 흰 바탕에서 읽히도록 진한 값(--ac-i)을 씁니다. */
+:is(#impact,#certifications-3){--ac-i:#b04600}:is(#certifications,#overseas){--ac-i:#007535}:is(#certifications-2,#education){--ac-i:#9333ea}
+:is(.card,.sum li,.edu-main,.edu-why,.edu-sub){--ac:var(--ac-i);--mut:#666;--line:#d6d6d9;background:#efeff1;color:#111}
 /* 역량별 핵심 성과: 성과마다 카드 한 장. 접거나 화면을 멈추지 않고 그대로 스크롤되며, 내용은 항상 모두 보입니다. 보일 때 숫자만 한 번 세어 올라갑니다(m.js). */
 .sum{display:grid;gap:12px}.sum li{padding:24px 26px 22px;border-radius:22px}.sum p{font-size:14px;font-weight:600;letter-spacing:-.02em;color:var(--ac)}
 .sum b{display:block;margin-top:6px;font-size:20px;line-height:1.4;font-weight:700;letter-spacing:-.045em}.sum strong{display:block;margin-top:12px;font-size:46px;line-height:1.1;font-weight:800;letter-spacing:-.045em;font-variant-numeric:tabular-nums}.sum strong i{margin-left:4px;font-size:22px;font-weight:700;color:var(--ac)}
