@@ -19,7 +19,7 @@ if('IntersectionObserver' in window&&!calm.matches){const io=new IntersectionObs
 // 자세한 내용은 웹 화면(index.html)에서 읽어 옵니다: 문구를 두 번 관리하지 않기 위함입니다.
 let source;const web=()=>source||(source=fetch('index.html').then(r=>{if(!r.ok)throw 0;return r.text()}).then(t=>new DOMParser().parseFromString(t,'text/html')).catch(e=>{source=null;throw e}));
 const el=(tag,cls,text)=>{const e=document.createElement(tag);if(cls)e.className=cls;if(text!=null)e.textContent=text;return e};
-const tx=e=>e?e.textContent.replace(/\s+/g,' ').trim():'';
+const tx=e=>e?e.textContent.replace(/[^\S\u00a0]+/g,' ').trim():'';
 const caseView=(doc,id)=>{const c=doc.getElementById(id);live(c);const h=$('h3',c),en=$('.cert-en',h),role=tx(en);en&&en.remove();const box=el('div','s-body');
  box.append(el('p','s-meta',[...(/[가-힣]/.test(role)?[role]:[]),...[...$('.cert-inline',c).children].map(tx)].map(s=>s.replace(/ /g,'\u00a0')).join(' · ')));
  const k=$('.ov-kpi',c);if(k){const b=el('b'),u=$('strong span',k),ut=tx(u);u&&u.remove();b.append(tx($('strong',k)),el('i','',ut));const w=el('div','s-kpi'),s=el('span');s.append(el('strong','',tx($('div b',k))),el('br'),tx($('div span',k)));w.append(b,s);box.append(w)}
