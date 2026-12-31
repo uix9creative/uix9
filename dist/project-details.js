@@ -8,7 +8,7 @@ export const DETAILS={
   result:["AI 분석 후 담당자가 검토·결정하는 대응 방식으로 전환"]},
  scloud:{view:"proj-case-3",period:"2026.05 – 현재",desc:"삼성전자 MX 및 S-Cloud 서비스 시스템 운영 프로젝트를 PM으로 총괄했습니다. 운영 업무를 분석해 AI로 바꿀 과제를 선정했습니다.",
   result:["운영 업무 분석을 AIOps 전환 진단·장애대응 AI Agent 개발로 연계"],
-  cover:{logo:"logo-samsung.svg",name:"삼성",color:"#1428a0",text:"삼성전자 내부 시스템으로, 화면 이미지는 공개하지 않습니다."}},
+  cover:{logo:"logo-samsung-2.svg",name:"삼성",color:"#1428a0",text:"삼성전자 내부 시스템으로, 화면 이미지는 공개하지 않습니다."}},
  monimo:{period:"2024.12 – 2025.07",desc:"삼성금융네트웍스 통합 앱 모니모에서 삼성생명 건강관리 부문의 기획과 디자인을 이끌었습니다. 건강보험상품을 연계하는 화면을 설계하고, 기존 화면 개선과 이벤트·챌린지·미션 운영을 맡았습니다.",
   result:["건강보험 화면 전환율 37% 증가"],
   img:[["monimo-1.webp", 1440, 810, "모니모 앱 주요 화면"]]},

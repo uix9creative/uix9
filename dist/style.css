@@ -1731,4 +1731,4 @@ section#career .career-intern time{margin-left:10px}
 .pd-kpi strong{font-size:48px;font-weight:700;line-height:1.1;letter-spacing:-.04em;color:#111;white-space:nowrap}.pd-kpi strong span{margin-left:4px;font-size:26px;color:var(--ac,#0057ff)}
 .pd-kpi p{margin:0;font-size:16px;line-height:1.6;letter-spacing:-.02em;color:#666}.pd-kpi b{display:block;font-weight:600;color:#111}
 .pd-text{row-gap:28px}.pd-text>.is-wide{grid-column:1/-1}
-.pd-cover{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:32px;aspect-ratio:16/9;border-radius:12px}.pd-cover img{display:block;width:320px;height:auto;margin:0!important}.pd-cover p{margin:0;font-size:18px;line-height:1.6;letter-spacing:-.02em;color:#fff}
+.pd-cover{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;aspect-ratio:16/9;border-radius:12px}.pd-cover img{display:block;width:160px;height:auto;margin:0!important}.pd-cover p{text-wrap:balance;margin:0;font-size:13px;line-height:1.6;letter-spacing:-.02em;color:#fff}
