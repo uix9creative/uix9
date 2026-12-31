@@ -168,3 +168,4 @@ main>section:nth-child(2){margin-top:0}main>.film:not(.hero){background:none;pad
 
 /* 고객사 표지: 옅은 회색 배경에 원래 색 로고(2026-12-31 사용자 지시) */
 .pd-cover{background:#f5f5f5}.pd-cover p{color:#666}
+.pd-cover img[src*="brand-keb"]{width:min(220px,70%)}

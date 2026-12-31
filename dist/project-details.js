@@ -106,7 +106,7 @@ export const DETAILS={
  ktwa:{period:"2012.11 – 2012.12",desc:["KT 올레닷컴 웹접근성 개선 프로젝트 기획·디자인 리딩"],
   img:[["kt-1.webp", 608, 347, "KT 올레닷컴 메인 화면"]]},
  keb:{period:"2012.10",desc:["장애인차별금지법 기준을 준수한 외환은행 오픈뱅킹 구축 기획 리딩"],
-  cover:{name:"KEB",text:"외환은행 프로젝트 보안 지침에 의해 이미지를 비공개합니다."}},
+  cover:{logo:"brand-keb.svg",name:"KEB 외환은행",text:"외환은행 프로젝트 보안 지침에 의해 이미지를 비공개합니다."}},
  everland:{period:"2011.12 – 2012.09",desc:["삼성에버랜드 통합 ERP시스템 구축 PMO 참여 및 기획·디자인 리딩"],
   cover:{logo:"brand-samsung.svg",name:"삼성",text:"삼성에버랜드 프로젝트 보안 지침에 의해 이미지를 비공개합니다."}},
  seoulinfo:{period:"2011.06",desc:["서울시 정보화포털 홈페이지 신규 구축 기획·디자인 리딩"],
