@@ -46,7 +46,7 @@ section:not(.hero){padding:72px var(--gut) 76px}
 .sum small{display:block;margin-top:14px;padding-top:12px;border-top:1px solid var(--line);font-size:13px;line-height:1.5;letter-spacing:-.02em;text-wrap:balance;color:#d9dbe0}
 .card{position:sticky;top:var(--top,96px);padding:30px 26px 20px;border-radius:22px;background:rgba(20,22,27,.8);opacity:calc(1 - var(--c,0));transform:scale(calc(1 - var(--c,0)*.06));transform-origin:50% 0}
 .card-top{display:flex;justify-content:space-between;align-items:baseline;gap:12px;font-size:13px;color:#a9acb3}.card-top b{font-size:16px;font-weight:600;letter-spacing:-.03em;color:var(--ac)}
-.card .card-title{text-wrap:balance;margin-top:10px;font-size:24px;line-height:1.36;font-weight:700;letter-spacing:-.05em}.c-role{margin-top:10px;font-size:14px;font-weight:500;color:#d9dbe0}
+.nw{white-space:nowrap}.card .card-title{text-wrap:balance;margin-top:10px;font-size:24px;line-height:1.36;font-weight:700;letter-spacing:-.05em}.c-role{margin-top:10px;font-size:14px;font-weight:500;color:#d9dbe0}
 .c-sum{margin-top:28px;font-size:14px;line-height:1.7;color:#c2c5cc}.c-key{margin-top:18px;font-size:16px;line-height:1.5;font-weight:600;letter-spacing:-.03em}.c-key small{display:block;margin-bottom:2px;font-size:12px;font-weight:400;letter-spacing:0;color:#a9acb3}
 .more{display:flex;align-items:center;gap:7px;min-height:44px;margin-top:14px;font-size:13px;font-weight:600;color:var(--ac)}.more:after{content:'';width:9px;height:9px;background:linear-gradient(currentColor,currentColor) center/100% 1.5px no-repeat,linear-gradient(currentColor,currentColor) center/1.5px 100% no-repeat}
 /* 경력·학력: 모든 경력에 같은 효과(구분선이 끝까지 그어지고 내용이 떠오름). 기간 길이를 비교해 보이는 표현은 쓰지 않습니다. */
