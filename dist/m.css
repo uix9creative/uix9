@@ -44,19 +44,19 @@ section:not(.hero){padding:72px var(--gut) 76px}
 .ex-icon{display:inline-block;width:15px;height:15px;margin-right:5px;vertical-align:-1.5px;color:#a6a6a6}.exp b{flex:0 0 18px;font-size:13px;line-height:26px;color:var(--ac);font-weight:600}.exp h3{font-size:16px;line-height:26px;font-weight:600;letter-spacing:-.03em}.exp p{color:#555;font-size:14px;line-height:1.55}
 /* 위로 쌓이는 카드: 한 장씩 화면에 멈추고 다음 카드가 덮으며 올라옵니다. 화면보다 긴 카드는 끝까지 보인 뒤 멈춥니다(--top은 m.js). */
 .stack{display:grid;gap:40px}
-/* 어두운 영역의 카드는 아주 연한 회색(어두운 배경 위 검은 카드는 무거워 보여 변경). 카드 안 영역 색은 흰 바탕에서 읽히도록 진한 값(--ac-i)을 씁니다. */
-:is(#impact,#certifications-3){--ac-i:#b04600}:is(#certifications,#overseas){--ac-i:#007535}:is(#certifications-2,#education){--ac-i:#9333ea}
-:is(.card,.sum li,.edu-main,.edu-why,.edu-sub){--ac:var(--ac-i);--mut:#666;--line:#d6d6d9;background:#efeff1;color:#111}
+/* 어두운 영역의 카드는 배경보다 한 단계 밝은 차콜(검정은 무겁고 흰색·연회색은 튀어 보여 변경). 보라 글자는 차콜 위에서 읽히도록 밝은 값(--ac-i)을 씁니다. */
+:is(#certifications-2,#education){--ac-i:#c084fc}
+:is(.card,.sum li,.edu-main,.edu-why,.edu-sub){--mut:#b4b7be;--line:rgba(255,255,255,.16);background:#30333b;color:#fff;box-shadow:inset 0 0 0 1px rgba(255,255,255,.07)}:is(#certifications-2 .card,#education .edu-main){--ac:var(--ac-i)}
 /* 역량별 핵심 성과: 성과마다 카드 한 장. 접거나 화면을 멈추지 않고 그대로 스크롤되며, 내용은 항상 모두 보입니다. 보일 때 숫자만 한 번 세어 올라갑니다(m.js). */
 .sum{display:grid;gap:12px}.sum li{padding:24px 26px 22px;border-radius:22px}.sum p{font-size:14px;font-weight:600;letter-spacing:-.02em;color:var(--ac)}
 .sum b{display:block;margin-top:6px;font-size:20px;line-height:1.4;font-weight:700;letter-spacing:-.045em}.sum strong{display:block;margin-top:12px;font-size:46px;line-height:1.1;font-weight:800;letter-spacing:-.045em;font-variant-numeric:tabular-nums}.sum strong i{margin-left:4px;font-size:22px;font-weight:700;color:var(--ac)}
-.sum small{display:block;margin-top:14px;padding-top:12px;border-top:1px solid var(--line);font-size:13px;line-height:1.5;letter-spacing:-.02em;text-wrap:balance;color:#444}
+.sum small{display:block;margin-top:14px;padding-top:12px;border-top:1px solid var(--line);font-size:13px;line-height:1.5;letter-spacing:-.02em;text-wrap:balance;color:#d9dbe0}
 .card{position:sticky;top:var(--top,96px);padding:30px 26px 20px;border-radius:22px;opacity:calc(1 - var(--c,0));transform:scale(calc(1 - var(--c,0)*.06));transform-origin:50% 0}
-.card-top{display:flex;justify-content:space-between;align-items:baseline;gap:12px;font-size:13px;color:#666}.card-top b{font-size:16px;font-weight:600;letter-spacing:-.03em;color:var(--ac)}
+.card-top{display:flex;justify-content:space-between;align-items:baseline;gap:12px;font-size:13px;color:var(--mut)}.card-top b{font-size:16px;font-weight:600;letter-spacing:-.03em;color:var(--ac)}
 /* 전체 프로젝트: 최근 프로젝트를 연도별로 보여 줍니다. 연도가 바뀌는 줄만 진한 선. */
 .pj li{position:relative;display:flex;gap:0;padding:15px 0 16px}.pj time{flex:0 0 54px;font-size:14px;line-height:24px;font-weight:700}.pj div{flex:1;min-width:0}.pj li:not(.y):before{left:54px;background:var(--line)}.pj b{display:block;font-size:16px;line-height:1.5;font-weight:600;letter-spacing:-.035em;word-break:keep-all}.pj small{display:block;margin-top:3px;font-size:13px;color:var(--mut)}.pj em{font-weight:600;color:var(--ac)}.pj li:last-child{border-bottom:1px solid var(--line)}
-.nw{white-space:nowrap}.card .card-title{text-wrap:balance;margin-top:10px;font-size:24px;line-height:1.36;font-weight:700;letter-spacing:-.05em}.c-role{margin-top:10px;font-size:14px;font-weight:500;color:#333}
-.c-sum{margin-top:28px;font-size:14px;line-height:1.7;color:#444}.c-key{margin-top:18px;font-size:16px;line-height:1.5;font-weight:600;letter-spacing:-.03em}.c-key small{display:block;margin-bottom:2px;font-size:12px;font-weight:400;letter-spacing:0;color:#666}
+.nw{white-space:nowrap}.card .card-title{text-wrap:balance;margin-top:10px;font-size:24px;line-height:1.36;font-weight:700;letter-spacing:-.05em}.c-role{margin-top:10px;font-size:14px;font-weight:500;color:#e4e6ea}
+.c-sum{margin-top:28px;font-size:14px;line-height:1.7;color:#d0d3d9}.c-key{margin-top:18px;font-size:16px;line-height:1.5;font-weight:600;letter-spacing:-.03em}.c-key small{display:block;margin-bottom:2px;font-size:12px;font-weight:400;letter-spacing:0;color:var(--mut)}
 .more{display:flex;align-items:center;gap:7px;min-height:44px;margin-top:14px;font-size:13px;font-weight:600;color:var(--ac)}.more:after{content:'';width:9px;height:9px;background:linear-gradient(currentColor,currentColor) center/100% 1.5px no-repeat,linear-gradient(currentColor,currentColor) center/1.5px 100% no-repeat}
 /* 경력·학력: 모든 경력에 같은 효과(구분선이 끝까지 그어지고 내용이 떠오름). 기간 길이를 비교해 보이는 표현은 쓰지 않습니다. */
 .career li{position:relative;padding:16px 0 18px}/* 구분선은 모두 :before로 그려 등장할 때 왼쪽에서 그어집니다. */:is(.career,.exp,.pj) li:before{content:'';position:absolute;left:0;right:0;top:0;height:1px;background:#111;transform-origin:0 0}
@@ -147,5 +147,5 @@ main>section:nth-child(2){margin-top:0}main>.film:not(.hero){background:none;pad
 @media(max-width:350px){:root{--gut:20px}.card .card-title{font-size:22px}.hero-facts dd{font-size:14px}}
 @media(orientation:landscape) and (max-height:500px){.sec-head{top:calc(var(--sh)*.26)}.word{font-size:20vw}:root{--cut:3vw;--win:calc(var(--sh)*.92)}.hero-photo{position:absolute;right:0;top:0;bottom:0;width:45%;margin:0}.hero-photo img{height:135%;right:40px}.hero-facts{width:62%;margin-top:28px;background:none}}
 /* 학력: 다른 어두운 화면과 같은 구성(고정 배경 위 카드) */
-#education :is(.edu-main,.edu-why,.edu-sub){margin:0 0 12px;padding:26px;border-radius:22px}#education .edu-main h3{font-size:26px}#education .edu-sub{color:#444}#education .edu-main dl{grid-template-columns:1fr;gap:14px}#education .edu-main dl div{border-top-color:var(--line)}#education .edu-main dl div:first-child{border-top-color:var(--ac)}#education .edu-sub b{margin-bottom:4px}
+#education :is(.edu-main,.edu-why,.edu-sub){margin:0 0 12px;padding:26px;border-radius:22px}#education .edu-main h3{font-size:26px}#education :is(.edu-main p b,.edu-sub b){color:#fff}#education :is(.edu-main p,.edu-why>p,.edu-sub){color:#d0d3d9}#education .edu-main dl{grid-template-columns:1fr;gap:14px}#education .edu-main dl div{border-top-color:var(--line)}#education .edu-main dl div:first-child{border-top-color:var(--ac)}#education .edu-sub b{margin-bottom:4px}
 @keyframes rise-o{from{opacity:0}}@keyframes rise-y{from{translate:0 40px}}@keyframes draw{from{transform:scaleX(0)}}
