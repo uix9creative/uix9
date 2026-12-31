@@ -1,0 +1,9 @@
+// 공유용 요약 페이지(profile.uix9.com) Cloudflare Workers 정적 배포 설정. public/ 파일만 내보냅니다.
+// Cloudflare 프로젝트의 Root directory(Path)는 summary 입니다.
+{
+  "name": "ksh-profile",
+  "compatibility_date": "2026-11-01",
+  "assets": {
+    "directory": "./public"
+  }
+}

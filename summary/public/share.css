@@ -1,4 +1,3 @@
-/* 공유용 요약 페이지. 색·글자 단계는 docs/DESIGN_GUIDE.md 기준. */
 :root{--c-main:#4088ff;--ink:#111;--mut:#727272;--line:#dedede}
 #top,#contact{--ac:#4088ff}#impact{--ac:#ff2d20}#expertise{--ac:#ff7a1a}#career{--ac:#ffde00}#projects{--ac:#00c853}#awards{--ac:#0057ff}
 *{box-sizing:border-box;margin:0;padding:0}html{-webkit-text-size-adjust:100%}
