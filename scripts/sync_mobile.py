@@ -52,7 +52,7 @@ def card(i, total, cid):
     durn = [x for x in inline.c if isinstance(x, N)][-1]; live = durn.a.get('data-live-since') or next((x.a['data-live-since'] for x in durn.all(lambda n: 'data-live-since' in n.a)), None)
     dur = f'<span data-live-since="{live}">{e(durn.text())}</span>' if live else e(durn.text())
     k = r.one(C('ov-kpi')); st = k.one(lambda n: n.tag == 'strong'); unit = st.one(lambda n: n.tag == 'span'); box = k.one(lambda n: n.tag == 'div')
-    num = st.text(lambda n: n is unit); lab = box.one(lambda n: n.tag == 'b').text(); note = box.one(lambda n: n.tag == 'span').text()
+    num = st.text(lambda n: n is unit); lab = box.one(lambda n: n.tag == 'b').text(); sp = box.one(lambda n: n.tag == 'span'); note = sp.text() if sp else ''
     ps = [n.text() for n in r.one(C('cert-explanation')).c if isinstance(n, N) and n.tag == 'p']
     ch = r.one(C('ov-chain')); res = ''
     if ch:
