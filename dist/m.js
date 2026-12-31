@@ -1,6 +1,6 @@
 // 모바일 전용 화면 동작: 경력 자동 계산, 쌓이는 카드, 아래에서 올라오는 창, 첫 화면 점 격자.
 import {profileAt,seoulCalendar} from './profile-dates.js';
-import {detailBody} from './project-details.js';
+import {detailBody,keyOf} from './project-details.js';
 const $=(s,p=document)=>p.querySelector(s),$$=(s,p=document)=>[...p.querySelectorAll(s)],calm=matchMedia('(prefers-reduced-motion: reduce)');
 document.documentElement.classList.add('js');
 // 높이 기준 고정: 카톡 등 내장 브라우저는 위아래 메뉴가 숨고 나타날 때마다 화면 높이(vh·svh·lvh)가 바뀌어 본문 전체가 밀립니다. 처음 높이를 px로 고정하고 화면 폭이 바뀔 때(회전)만 다시 잽니다.
@@ -50,7 +50,7 @@ const caseView=(doc,id)=>{const c=doc.getElementById(id);live(c);const h=$('h3',
  const ch=$('.ov-chain',c);if(ch){box.append(el('h3','s-sub',tx($('.ov-chain-label',ch))));const u=el('ul');$$('.ov-chain-row>*:not(.ov-arrow)',ch).forEach(x=>u.append(el('li','',tx(x))));box.append(u)}
  return [tx(h),box]};
 const listView=(doc,kind)=>{const proj=kind==='projects',box=el('div'),chips=el('div','chips'),out=el('div');let year='';
- const data=$$(`#${proj?'project-records':'awards'} .mp-row`,doc).map(r=>{year=tx($('.mp-year',r))||year;return {d:r.dataset.d,year,name:tx($('.mp-name',r)),who:tx($('.mp-client',r)),tag:tx($('.mp-tags',r)),role:tx($('.mp-role',r))}});
+ const data=$$(`#${proj?'project-records':'awards'} .mp-row`,doc).map(r=>{year=tx($('.mp-year',r))||year;return {doc,d:r.dataset.d,year,name:tx($('.mp-name',r)),who:tx($('.mp-client',r)),tag:tx($('.mp-tags',r)),role:tx($('.mp-role',r))}});
  const kindOf=d=>proj?d.tag:d.who;
  const draw=f=>{out.replaceChildren();let y='';data.filter(d=>!f||f[1](d)).forEach(d=>{if(d.year!==y){y=d.year;out.append(el('h3','l-year',y))}const i=el('div','l-item'),s=el('small');if(d.d){const n=el('button','l-open',d.name);n.type='button';n.setAttribute('aria-haspopup','dialog');n.onclick=()=>openDetail(d,true);i.append(n)}else i.append(el('b','',d.name));if(kindOf(d))s.append(el('span','t',kindOf(d)),' · ');s.append(d.role);i.append(s);out.append(i)})};
  // 프로젝트 분류는 웹(resume-sections.js)과 같은 기준·순서: 전체 / AX·AI / DX / UX / PM·PL. 한 프로젝트가 여러 분류에 들어갈 수 있습니다.
@@ -67,13 +67,15 @@ addEventListener('popstate',()=>{pushed=false;shut()});
 sheet.addEventListener('cancel',e=>{e.preventDefault();hide()});sheet.addEventListener('click',e=>{if(e.target===sheet)hide()});$('.close').onclick=hide;
 let y0=null,dy=0;['.grab','.sheet-head'].forEach(s=>{const g=$(s);g.addEventListener('pointerdown',e=>{if(e.target.closest('button'))return;y0=e.clientY;dy=0;g.setPointerCapture(e.pointerId)});g.addEventListener('pointermove',e=>{if(y0==null)return;dy=Math.max(0,e.clientY-y0);sheet.style.setProperty('--drag',dy+'px')});['pointerup','pointercancel'].forEach(t=>g.addEventListener(t,()=>{if(y0==null)return;y0=null;if(dy>90)hide();else sheet.style.removeProperty('--drag')}))});
 const load=async(btn,name,make)=>{const t=++token,ac=getComputedStyle(btn).getPropertyValue('--ac');show(name,el('p','s-msg','불러오는 중입니다.'),ac);try{const [n,node]=make((await web()).cloneNode(true));if(t===token&&sheet.open)show(n,node)}catch(e){if(t===token)sheetBody.replaceChildren(el('p','s-msg','내용을 불러오지 못했습니다. 잠시 후 다시 눌러 주세요.'))}};
-$$('[data-case]').forEach(b=>b.addEventListener('click',()=>{sheet.classList.remove('tall');load(b,tx($('.card-title',b.closest('.card'))),d=>caseView(d,b.dataset.case))}));
+// 대표 프로젝트의 '자세히'는 전체 프로젝트와 같은 상세 내용을 엽니다. 조직 리더·대표 수상은 기존 요약 창을 씁니다.
+$$('[data-case]').forEach(b=>b.addEventListener('click',()=>{const key=keyOf(b.dataset.case);if(key){detailOf(b,key);return}sheet.classList.remove('tall');load(b,tx($('.card-title',b.closest('.card'))),d=>caseView(d,b.dataset.case))}));
 $$('[data-list]').forEach(b=>b.addEventListener('click',()=>{sheet.classList.add('tall');load(b,b.dataset.name||b.textContent,d=>listView(d,b.dataset.list))}));
 // 전체 프로젝트 상세: 목록(본문 또는 전체 목록 창)에서 프로젝트명을 누르면 같은 창에 보여 줍니다. 목록 창에서 열었을 때는 '목록으로'를 누르면 보던 위치로 돌아갑니다.
-const openDetail=(d,inList)=>{const box=el('div','s-body');box.append(el('p','s-meta',d.who),detailBody(d.d,{tag:d.tag,role:d.role}));
+const openDetail=(d,inList)=>{const box=el('div','s-body');box.append(el('p','s-meta',d.who),detailBody(d.d,{tag:d.tag,role:d.role,doc:d.doc}));
  if(inList){const list=sheetBody.firstChild,name=title.textContent,y=sheetBody.scrollTop,b=el('button','l-back','목록으로');b.type='button';b.onclick=()=>{title.textContent=name;sheetBody.replaceChildren(list);sheetBody.scrollTop=y};box.prepend(b)}
  show(d.name,box)};
-$$('[data-detail]').forEach(b=>b.addEventListener('click',()=>{sheet.classList.add('tall');load(b,b.textContent,doc=>{const r=$(`[data-d="${b.dataset.detail}"]`,doc),d={d:b.dataset.detail,who:tx($('.mp-client',r)),tag:tx($('.mp-tags',r)),role:tx($('.mp-role',r))},box=el('div','s-body');box.append(el('p','s-meta',d.who),detailBody(d.d,d));return [tx($('.mp-name',r)),box]})}));
+const detailOf=(b,key)=>{sheet.classList.add('tall');load(b,tx($('.card-title',b.closest('.card')||b))||b.textContent,doc=>{const r=$(`[data-d="${key}"]`,doc),d={tag:tx($('.mp-tags',r)),role:tx($('.mp-role',r)),doc},box=el('div','s-body');box.append(el('p','s-meta',tx($('.mp-client',r))),detailBody(key,d));return [tx($('.mp-name',r)),box]})};
+$$('[data-detail]').forEach(b=>b.addEventListener('click',()=>detailOf(b,b.dataset.detail)));
 // 전체 화면 메뉴: 닫기 버튼·뒤로 가기·항목 선택으로 닫힙니다.
 const nav=$('.nav-full'),links=$$('ol a',nav);let goTo=null;
 const navShut=()=>{if(!nav.open||nav.classList.contains('closing-now'))return;const end=()=>{nav.close();nav.classList.remove('closing-now');document.documentElement.style.overflow='';const t=goTo;goTo=null;t&&t.scrollIntoView({behavior:calm.matches?'auto':'smooth'})};if(calm.matches)setTimeout(end,80);else{nav.classList.add('closing-now');setTimeout(end,310)}};

@@ -1,30 +1,30 @@
 // 전체 프로젝트 상세 내용(웹·모바일 공용). 키는 index.html 전체 프로젝트 행의 data-d 값입니다.
 // 이름·클라이언트·구분·역할은 목록에서 읽고, 여기에는 기간·설명·성과·이미지만 둡니다. 이미지는 [파일, 가로, 세로, 설명]이며 assets/p/에 있습니다.
 export const DETAILS={
- aiops:{period:"2026.05 – 2026.12",desc:"서비스 운영 업무의 AI 전환 가능성을 진단하는 AI Agent의 설계와 개발을 총괄했습니다. 현업 인터뷰와 운영 데이터를 분석해 데이터 정형화부터 진단, 전환 과제 추천까지 5단계 처리 흐름을 만들고 데스크톱 앱으로 구현했습니다.",
-  result:["그룹핑 평가 18.5%에서 88.2%로 개선 (PoC)", "업무 분류체계 1,589종을 178종으로 정규화 (PoC)", "SK텔레콤 사내 AX 경진대회 대상 수상"],
+ aiops:{view:"proj-case-1",period:"2026.05 – 2026.12",desc:"서비스 운영 업무의 AI 전환 가능성을 진단하는 AI Agent의 설계와 개발을 총괄했습니다. 데이터 정형화부터 진단, 전환 과제 추천까지 이어지는 데스크톱 앱으로 구현했습니다.",
+  result:["업무 분류체계 1,589종을 178종으로 정규화 (PoC)", "자동 테스트 2,783건 통과", "SK텔레콤 사내 AX 경진대회 대상 수상"],
   img:[["aiops-1.webp", 1600, 658, "AIOps 전환 진단 AI Agent의 화면 구조도"]]},
- incident:{period:"2026.06 – 2026.10",desc:"Cloud 장애의 원인을 분석하고 조치 방안을 추천하는 AI Agent 개발을 총괄했습니다. 장애 접수부터 4개 Agent의 동시 분석, 채점과 검증, Slack 알림까지 이어지는 처리 구조를 설계하고 개발했습니다.",
-  result:["통합 테스트 81건 진행, 채점 완료 78건 (PoC)", "AI 분석 후 담당자가 검토·결정하는 대응 방식으로 전환"]},
- scloud:{period:"2026.05 – 현재",desc:"삼성전자 MX 및 S-Cloud 서비스 시스템 운영 프로젝트를 PM으로 총괄했습니다. 일정·인력·이슈·품질을 관리하고, 일일점검·주간보고·장애대응·보안패치 등 운영 업무를 분석해 AI로 바꿀 과제를 선정했습니다.",
-  result:["43명 규모 운영 프로젝트 총괄", "운영 업무 분석을 AIOps 전환 진단·장애대응 AI Agent 개발로 연계"]},
+ incident:{view:"proj-case-2",period:"2026.06 – 2026.10",desc:"Cloud 장애의 원인을 분석하고 조치 방안을 추천하는 AI Agent 개발을 총괄했습니다. 4개 Agent가 동시에 분석하고, 채점과 검증을 거쳐 장애 보고서로 정리하도록 만들었습니다.",
+  result:["AI 분석 후 담당자가 검토·결정하는 대응 방식으로 전환"]},
+ scloud:{view:"proj-case-3",period:"2026.05 – 현재",desc:"삼성전자 MX 및 S-Cloud 서비스 시스템 운영 프로젝트를 PM으로 총괄했습니다. 운영 업무를 분석해 AI로 바꿀 과제를 선정했습니다.",
+  result:["운영 업무 분석을 AIOps 전환 진단·장애대응 AI Agent 개발로 연계"]},
  monimo:{period:"2024.12 – 2025.07",desc:"삼성금융네트웍스 통합 앱 모니모에서 삼성생명 건강관리 부문의 기획과 디자인을 이끌었습니다. 건강보험상품을 연계하는 화면을 설계하고, 기존 화면 개선과 이벤트·챌린지·미션 운영을 맡았습니다.",
   result:["건강보험 화면 전환율 37% 증가"],
   img:[["monimo-1.webp", 1440, 810, "모니모 앱 주요 화면"]]},
  checkup:{period:"2024.10 – 2025.07",desc:"기업 임직원이 검진 예약부터 결과 확인, 건강설문까지 이용하는 B2B 건강검진 관리서비스의 기획과 디자인을 총괄했습니다. 강북삼성병원 미래헬스케어본부, 삼성글로벌리서치와 협업했습니다.",
   result:["기업건강검진지수(CHMI)와 기업용 건강리포트 개발"],
   img:[["checkup-1.webp", 1440, 810, "건강검진 홈·검진 예약·검진결과 화면"], ["checkup-2.webp", 1440, 810, "건강설문 목록과 설문 진행 화면"]]},
- thehealth:{period:"2023.09 – 2025.07",desc:"AI 헬스케어 모바일앱 더헬스의 기획·디자인을 총괄했습니다. 호흡만으로 분석하는 AI 수면 관리, 모션인식 운동 코칭, 음식 사진 식사 기록 기능을 고도화하고 앱 운영까지 맡았습니다.",
-  result:["출시 2년 회원 수 100만명 돌파", "스마트앱어워드 2025 헬스케어 분야 최우수상", "브랜딩·UX 고도화안 보고로 추가 투자 3억원 승인"],
+ thehealth:{view:"proj-case-4",period:"2023.09 – 2025.07",desc:"AI 헬스케어 모바일앱 더헬스의 기획·디자인을 총괄했습니다. 호흡만으로 분석하는 AI 수면 관리, 모션인식 운동 코칭, 음식 사진 식사 기록 기능을 고도화하고 앱 운영까지 맡았습니다.",
+  result:["2024 고객사랑 브랜드 대상", "스마트앱어워드 2025 헬스케어 분야 최우수상"],
   img:[["thehealth-1.webp", 1440, 810, "더헬스 앱 홈 화면과 워치 화면"], ["thehealth-2.webp", 1300, 731, "더헬스 건강등급·홈·수면 분석 화면"], ["thehealth-3.webp", 1320, 660, "건강활동과 보상이 순환하는 더헬스 서비스 구조도"]]},
- mpop:{period:"2025.08 – 2026.01",desc:"삼성증권 모바일주식거래시스템 mPOP의 UX/UI 개선 프로젝트를 총괄했습니다. 해외주식·발행어음 신규 화면을 설계하고 연금·이체·뉴스 화면을 개편했으며, 프로토타입 검증과 디자인·개발 검수를 진행했습니다.",
-  result:["주요 UX 개선 화면 360여개 (신규 화면 50여개)", "공통 UI 스타일 가이드 제작"],
+ mpop:{view:"proj-case-7",period:"2025.08 – 2026.01",desc:"삼성증권 모바일주식거래시스템 mPOP의 UX/UI 개선 프로젝트를 총괄했습니다. 신규 화면 설계와 기존 화면 개편, 프로토타입 검증, 디자인·개발 검수까지 진행했습니다.",
+  result:["공통 UI 스타일 가이드 제작"],
   img:[["mpop-1b.webp",1277,714, "mPOP 연금·국내·상품/연금 화면"], ["mpop-2.webp", 1360, 585, "mPOP 완료 화면 공통 UI 스타일 가이드"]]},
- welstory:{period:"2020.10 – 2021.09",desc:"삼성 임직원이 쓰는 식사·건강관리 앱 Welstory+의 구축과 운영을 총괄했습니다. 신규 통합회원 체계, AI 식사추천, 모바일 주문·예약(스마트오더) 기능을 개발하고 외부 헬스케어·커머스 서비스를 연계했습니다.",
-  result:["AI 기능 확장안 임원 보고로 추가 투자 6억원 승인", "80 M/M 규모 구축 프로젝트 총괄 (투입 인원 16명)", "구축 이후 운영 조직 5명 리딩"],
+ welstory:{view:"proj-case-6",period:"2020.10 – 2021.09",desc:"삼성 임직원이 쓰는 식사·건강관리 앱 Welstory+의 구축과 운영을 총괄했습니다. 서비스 기획부터 구축, 출시 이후 운영까지 이어서 맡았습니다.",
+  result:["AI 기능 확장안 임원 보고로 추가 투자 6억원 승인", "구축 이후 운영 조직 5명 리딩", "더헬스 AI 식사관리 UX 컨설팅으로 연계"],
   img:[["welstory-1.webp", 1600, 900, "Welstory+ 식단·건강 기록 화면"]]},
- ifacts:{period:"2023.03 – 2023.09",desc:"중소 제조기업의 디지털전환을 지원하는 SaaS 플랫폼의 기획·디자인을 이끌었습니다. 제조현장을 직접 관찰해 업무와 데이터 흐름을 분석하고, 간편 DX 진단과 서비스 추천, 사용료·구독상품 정책을 설계했습니다.",
-  result:["업무·협업·문서 3개 공간으로 서비스 체계 구성", "기업별 SW 추천 알고리즘과 구독상품 운영정책 설계"],
+ ifacts:{view:"proj-case-5",period:"2023.03 – 2023.09",desc:"중소 제조기업의 디지털전환을 지원하는 SaaS 플랫폼의 기획·디자인을 이끌었습니다. 간편 DX 진단 결과에 맞춰 필요한 서비스를 추천하는 구조를 설계했습니다.",
+  result:["기업별 SW 추천 알고리즘과 구독상품 운영정책 설계"],
   img:[["ifacts-1.webp", 1440, 779, "I-FACTs Hub 플랫폼 소개와 서비스 화면"], ["ifacts-2.webp", 1440, 684, "간편 DX 진단 결과 화면"]]},
  docspace:{period:"2023.03 – 2023.05",desc:"기업용 클라우드 협업·문서관리 서비스의 BM과 정책을 수립하고 신규 브랜딩과 화면을 설계했습니다. 업무결재, 데이터문서, 공유문서, 분석리포트 기능을 한곳에 모았습니다.",
   result:["엑셀 업로드부터 대시보드 생성까지 자동화 설계"],
@@ -125,11 +125,16 @@ export const DETAILS={
 };
 const el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
 // 상세 본문: 기간·구분·역할 → 프로젝트 설명 → 주요 성과 → 이미지
-export const detailBody=(id,{tag,role})=>{const d=DETAILS[id],box=el('div','pd'),dl=el('dl','pd-facts');
+// 대표 프로젝트(view가 있는 항목)는 핵심 숫자와 주요 수행 업무를 index.html 대표 프로젝트 탭에서 읽습니다. 모바일은 불러온 index.html 문서(doc)를 넘깁니다.
+export const keyOf=view=>Object.keys(DETAILS).find(k=>DETAILS[k].view===view);
+export const detailBody=(id,{tag,role,doc=document})=>{const d=DETAILS[id],box=el('div','pd'),dl=el('dl','pd-facts');
  [['프로젝트 기간',d.period],['프로젝트 구분',tag],['담당 역할',role]].forEach(([k,v])=>{if(!v)return;const r=el('div');r.append(el('dt','',k),el('dd','',v));dl.append(r)});
- const tw=el('div','pd-text'),a=el('div'),b=el('div'),u=el('ul');a.append(el('h3','','프로젝트 설명'),el('p','',d.desc));tw.append(a);
- if(d.result&&d.result.length){d.result.forEach(x=>u.append(el('li','',x)));b.append(el('h3','','주요 성과'),u);tw.append(b)}
- box.append(dl,tw);
+ const c=d.view&&doc.getElementById(d.view),t=e=>e?e.textContent.trim():'',k=c&&c.querySelector('.ov-kpi'),work=c?[...c.querySelectorAll('.cert-explanation>p')].map(t):[];
+ const part=(name,list)=>{const b=el('div'),u=el('ul');list.forEach(x=>u.append(el('li','',x)));b.append(el('h3','',name),u);return b};
+ const tw=el('div','pd-text'),a=el('div');a.append(el('h3','','프로젝트 설명'),el('p','',d.desc));tw.append(a);if(work.length){a.className='is-wide';tw.append(part('주요 수행 업무',work))}
+ if(d.result&&d.result.length)tw.append(part('주요 성과',d.result));
+ box.append(dl);if(k){const u=t(k.querySelector('strong span')),n=t(k.querySelector('strong')),w=el('div','pd-kpi'),st=el('strong','',n.slice(0,n.length-u.length)),q=el('p'),sub=t(k.querySelector('div>span'));st.append(el('span','',u));q.append(el('b','',t(k.querySelector('div>b'))));if(sub)q.append(el('span','',sub));w.append(st,q);box.append(w)}
+ box.append(tw);
  if(d.note)box.append(el('p','pd-note',d.note));
  if(d.img&&d.img.length){const g=el('div','pd-img');d.img.forEach(([f,w,h,alt])=>{const i=el('img',w<700?'is-small':'');i.width=w;i.height=h;i.alt=alt;i.decoding='async';i.src='assets/p/'+f;g.append(i)});box.append(g)}
  return box};
