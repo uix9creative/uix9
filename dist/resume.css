@@ -37,9 +37,9 @@ h3{font-size:11pt;line-height:1.4;font-weight:700}h3 span{margin-left:2.5mm;font
 .pj time,.cr time{color:#666}.pj time{font-size:8.5pt}
 .pj i,.cr i{padding-left:4mm;font-size:8.5pt;color:#666;text-align:right}
 .pj li:first-child,.pj li:nth-child(2){break-before:avoid}
-.cr{padding-top:1.4mm}.cr li{grid-template-columns:14mm 1fr auto;padding:.7mm 0}.cr.wide li{grid-template-columns:36mm 1fr auto}
+.cr{padding-top:1.4mm}.cr li{grid-template-columns:14mm 1fr auto;padding:.45mm 0}.cr.mid li{grid-template-columns:32mm 1fr}.cr.wide li{grid-template-columns:36mm 1fr auto}
 .cr li:first-child,.sk div:first-child{break-before:avoid}
 .two{display:grid;grid-template-columns:1fr 1fr;column-gap:9mm}.two li:last-child{grid-column:1/-1}.pair{display:grid;grid-template-columns:1fr 1.7fr;column-gap:9mm;break-inside:avoid}
-.sk{padding-top:1.4mm}.sk div{display:grid;grid-template-columns:36mm 1fr;padding:.7mm 0;break-inside:avoid}.sk dt{font-weight:600}
+.sk{padding-top:1.4mm}.sk div{display:grid;grid-template-columns:36mm 1fr;padding:.45mm 0;break-inside:avoid}.sk dt{font-weight:600}
 @media (max-device-width:760px){.tools{gap:18px;padding:22px}.tools :is(a,button){height:92px;padding:0 44px;border-radius:16px;font-size:31px}}
 @media print{body{background:none}.tools{display:none}.sheet{width:auto;margin:0;padding:0;box-shadow:none}}
