@@ -1653,3 +1653,9 @@ section#career .career-intern ul{display:flex;flex-wrap:wrap;gap:6px 56px;margin
 section#career .career-intern li{display:flex;align-items:baseline;gap:10px;font-size:16px;line-height:1.5;color:#555;white-space:nowrap}
 section#career .career-intern b{font-weight:600;color:#111}
 section#career .career-intern em{font-style:normal;font-size:14px;color:#777}
+/* 인턴 띠(2026-12-31 사용자 지시): 제목 | 회사 | 회사를 세로 구분선으로 나누고, 두 회사가 남은 폭을 똑같이 채웁니다(기간은 오른쪽 끝). */
+section#career .career-intern{grid-template-columns:150px minmax(0,1fr)}
+section#career .career-intern ul{display:grid;grid-template-columns:1fr 1fr;gap:0}
+section#career .career-intern li{padding:0 32px;border-left:1px solid #cfcfcf}
+section#career .career-intern li:last-child{padding-right:24px}
+section#career .career-intern time{margin-left:auto}
