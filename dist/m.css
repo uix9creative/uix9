@@ -15,13 +15,14 @@ em,i{font-style:normal}img{display:block}small{font-size:12px}
 .bar{position:fixed;inset:0 0 auto;z-index:20;height:var(--bar);padding:var(--safe-t) 12px 0 var(--gut);display:flex;align-items:center;justify-content:space-between;color:#fff;transition:background-color .25s}
 .bar.on{background:rgba(19,20,23,.9);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
 .bar a{position:relative;flex:1;display:grid;align-items:center;height:48px;overflow:hidden;font-size:13px;font-weight:700;letter-spacing:.04em}
-/* 큰 제목이 지나가면 이름 자리가 현재 화면 제목으로 바뀝니다(.named, m.js). */
-.bar a>span{grid-area:1/1;transition:opacity .35s ease,translate .5s cubic-bezier(.16,1,.3,1)}.b-now{display:flex;align-items:center;white-space:nowrap}.b-now i{width:7px;height:7px;margin-right:9px;border-radius:50%;background:var(--now)}.b-now b{font-size:16px;font-weight:700;letter-spacing:-.035em}.b-now small{margin-left:9px;font-size:12px;font-weight:500;letter-spacing:.02em;color:#a9acb3;font-variant-numeric:tabular-nums}
+/* 첫 화면·마무리에서는 이름, 그 사이 모든 화면에서는 번호(영역 색)와 화면 제목을 보여 줍니다(.named, m.js). 파랑 영역의 번호는 어두운 바에서 읽히도록 밝은 메인 파랑을 씁니다. */
+:is(#project-records,#tech-stack){--ac-t:var(--c-main)}
+.bar a>span{grid-area:1/1;transition:opacity .35s ease,translate .5s cubic-bezier(.16,1,.3,1)}.b-now{display:flex;align-items:center;white-space:nowrap}.b-now i{min-width:18px;margin-right:9px;font-size:13px;font-weight:700;letter-spacing:0;font-variant-numeric:tabular-nums;color:var(--no)}.b-now b{font-size:16px;font-weight:700;letter-spacing:-.035em}
 .bar:not(.named) .b-now{opacity:0;translate:0 20px}.bar.named .b-name{opacity:0;translate:0 -20px}@media(prefers-reduced-motion:reduce){.bar a>span{transition:none}}
 .menu-btn{width:44px;height:44px;display:grid;place-content:center;gap:7px}.menu-btn i{display:block;width:20px;height:1.5px;background:#fff}
 .progress{position:absolute;left:0;bottom:0;width:100%;height:2px;background:var(--now,#4088ff);transform:scaleX(var(--p,0));transform-origin:0 0}
 /* 첫 화면 */
-.hero{position:relative;min-height:100vh;min-height:100svh;display:flex;flex-direction:column;overflow:hidden;background:#1a1b1f}
+.hero{position:relative;min-height:var(--sh);display:flex;flex-direction:column;overflow:hidden;background:#1a1b1f}
 .hero-dots{position:absolute;inset:0;width:100%;height:100%}
 .hero-copy{position:relative;z-index:2;padding:calc(var(--bar) + 20px) var(--gut) 0}
 .hero h1{font-size:clamp(26px,8.2vw,34px);line-height:1.28;font-weight:700;letter-spacing:-.045em}
@@ -95,27 +96,28 @@ video{opacity:0;transition:opacity .6s}video.on{opacity:1}
 .film{--mut:#c2c5cc}.film .all{margin-top:36px}
 /* 화면 전환 = 창문. 장면(영상·색면·제목)은 화면에 고정되어 있고, 영역마다 난 비스듬한 창문이 그 위를 지나갑니다(예전 UIX9 홈페이지의 시차 스크롤을 잇는 방식).
    .win = 창문(잘라 보여 주는 틀), .win-in = 고정된 장면. 창문의 조상에는 transform·translate·filter를 쓰지 않습니다(고정이 풀립니다). */
-:root{--cut:6vw;--win:64vh;--film:80vh}@supports(height:1svh){:root{--win:64svh;--film:80svh}}
+/* 높이 기준: --sh(작은 화면 높이)·--lh(큰 화면 높이)·--bg-h(고정 배경 높이). 카톡 같은 내장 브라우저는 메뉴가 숨을 때 화면 높이 단위가 통째로 바뀌므로 m.js가 px로 고정합니다. 본문 배치에 vh·svh·lvh를 직접 쓰지 않습니다. */
+:root{--sh:100vh;--lh:100vh;--bg-h:var(--lh);--cut:6vw;--win:calc(var(--sh)*.64);--film:calc(var(--sh)*.8)}@supports(height:1svh){:root{--sh:100svh;--lh:100lvh}}
 .hero{position:sticky;top:var(--hero-top,0px);z-index:0}
 main>section:not(.hero),.closing{position:relative;z-index:1;margin-top:calc(var(--cut)*-1)}main>section:not(.hero){padding-top:0;padding-bottom:calc(var(--cut) + 64px)}
-main>.light{display:flex;flex-direction:column;min-height:calc(var(--win) + 100vh);min-height:calc(var(--win) + 100svh);background:linear-gradient(var(--bg),var(--bg)) 0 100%/100% calc(100% - var(--cut)*2) no-repeat}
+main>.light{display:flex;flex-direction:column;min-height:calc(var(--win) + var(--sh));background:linear-gradient(var(--bg),var(--bg)) 0 100%/100% calc(100% - var(--cut)*2) no-repeat}
 main>section:nth-child(2){margin-top:0}main>.film:not(.hero){background:none;padding-top:var(--film);--mut:#c2c5cc}.film .all{margin-top:36px}.film>*:not(.win){position:relative;z-index:1}
 .win{flex:none;position:relative;height:var(--win);margin:0 calc(var(--gut)*-1) 40px;clip-path:polygon(0 var(--cut),100% 0,100% calc(100% - var(--cut)),0 100%)}
 .win-all{position:absolute;inset:0;height:auto;margin:0;clip-path:polygon(0 0,100% var(--cut),100% 100%,0 100%)}
-.win-in{position:fixed;inset:0 0 auto;height:100vh;height:100lvh;overflow:hidden;background:#0c0d10;color:#fff;--mut:#e4e5e9}.js .win:not(.on) .win-in{visibility:hidden}
+.win-in{position:fixed;inset:0 0 auto;height:var(--bg-h);overflow:hidden;background:#0c0d10;color:#fff;--mut:#e4e5e9}.js .win:not(.on) .win-in{visibility:hidden}
 .win-in img,.win-in video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:grayscale(1);scale:calc(1.18 - var(--t,0)*.16)}
 .win-in:after{content:'';position:absolute;inset:0;background:rgba(10,11,14,var(--dim,.74))}.win-in>.word,.win-in>.sec-head{z-index:1}
 .flat .win-in{background:var(--ac);color:#111;--mut:#111}.flat .win-in:after{content:none}.flat .kicker:before{background:#111}.flat .dot{background:#fff}.steps b,.js .steps li.lit b{color:#111}:is(#project-records,#tech-stack) .win-in{color:#fff;--mut:#fff}:is(#project-records,#tech-stack) .kicker:before{background:#fff}
-.sec-head{position:absolute;left:var(--gut);right:var(--gut);top:23.8vh;top:23.8svh;opacity:var(--o,1)}
+.sec-head{position:absolute;left:var(--gut);right:var(--gut);top:calc(var(--sh)*.238);opacity:var(--o,1)}
 .win h2{font-size:clamp(38px,12.4vw,60px);line-height:1.2;font-weight:700;letter-spacing:-.055em;margin-top:8px}.head-note{font-size:16px;font-weight:500;margin-top:6px}
-.word{position:absolute;left:0;top:43.6vh;top:43.6svh;white-space:nowrap;font-size:38vw;line-height:1;font-weight:800;letter-spacing:-.05em;color:rgba(255,255,255,.07);translate:calc(62vw - var(--t,0)*(100% - 10vw)) 0;opacity:var(--o,1);will-change:translate}.flat .word{color:rgba(0,0,0,.06)}
+.word{position:absolute;left:0;top:calc(var(--sh)*.436);white-space:nowrap;font-size:38vw;line-height:1;font-weight:800;letter-spacing:-.05em;color:rgba(255,255,255,.07);translate:calc(62vw - var(--t,0)*(100% - 10vw)) 0;opacity:var(--o,1);will-change:translate}.flat .word{color:rgba(0,0,0,.06)}
 @media(prefers-reduced-motion:reduce){.win-in{position:absolute}.win-all{background:#0c0d10}}
 /* 영역 내용은 한 화면 이상을 채웁니다 */
 .exp,.steps{flex:1;display:flex;flex-direction:column}.exp li,.steps li{flex:1 0 auto}.exp li{padding:22px 0}
 .edu-main h3{font-size:30px;line-height:1.25;font-weight:700;letter-spacing:-.055em}.edu-main h3 small{margin-left:8px;font-size:14px;font-weight:500;letter-spacing:0;color:var(--mut)}.edu-main p{margin-top:8px;font-size:18px;color:#333}.edu-main p b{font-weight:600;color:#111;margin-right:8px}
 .edu-why{flex:1;display:flex;flex-direction:column;justify-content:center;padding:36px 0 28px}.edu-why>p{font-size:16px;line-height:1.6;letter-spacing:-.02em;color:#333}.edu-why ol{margin-top:20px}
 .edu-why li{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:13px 0;border-top:1px solid var(--line)}.edu-why li:last-child{border-bottom:1px solid var(--line)}.edu-why li b{font-size:16px;font-weight:600;letter-spacing:-.03em}.edu-why li span{font-size:13px;color:var(--mut)}
-.closing{display:flex;flex-direction:column;justify-content:center;/* 화면(주소창이 접힌 최대 높이)보다 사선 높이만큼 길게 두어, 맨 아래로 내리면 위쪽 사선이 화면 밖으로 나갑니다 */box-sizing:border-box;padding-top:calc(var(--cut) + 98px);min-height:calc(100vh + var(--cut) + 2px);min-height:calc(100lvh + var(--cut) + 2px);scroll-margin-top:-50vh;clip-path:polygon(0 var(--cut),100% 0,100% 100%,0 100%)}
+.closing{display:flex;flex-direction:column;justify-content:center;/* 화면(주소창이 접힌 최대 높이)보다 사선 높이만큼 길게 두어, 맨 아래로 내리면 위쪽 사선이 화면 밖으로 나갑니다 */box-sizing:border-box;padding-top:calc(var(--cut) + 98px);min-height:calc(var(--lh) + var(--cut) + 2px);scroll-margin-top:calc(var(--sh)*-.5);clip-path:polygon(0 var(--cut),100% 0,100% 100%,0 100%)}
 .closing{overflow:hidden}.closing-dots{position:absolute;inset:0;width:100%;height:100%}.closing>:not(canvas){position:relative}
 /* 스크롤에 따라 그려지는 선과 켜지는 항목 */
 .steps b{transition:background-color .35s,color .35s}.js .steps li:not(.lit) b{background:#e3e3e3;color:#777}
@@ -140,7 +142,7 @@ main>section:nth-child(2){margin-top:0}main>.film:not(.hero){background:none;pad
 @media(prefers-reduced-motion:no-preference){.js .rise:not(.in){opacity:0;translate:0 40px}.js .rise.in{animation:rise-o .55s var(--d,0ms) ease backwards,rise-y .7s var(--d,0ms) cubic-bezier(.16,1,.3,1) backwards}.js .rise:not(.in):before{transform:scaleX(0)}.js .rise.in:before{animation:draw .9s calc(var(--d,0ms) + 80ms) cubic-bezier(.16,1,.3,1) backwards}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.sheet,.sheet::backdrop{animation:none!important}.card{position:static;transform:none}}
 @media(max-width:350px){:root{--gut:20px}.card .card-title{font-size:22px}.hero-facts dd{font-size:14px}}
-@media(orientation:landscape) and (max-height:500px){.sec-head{top:26vh}.word{font-size:20vw}:root{--cut:3vw;--win:92vh}.hero-photo{position:absolute;right:0;top:0;bottom:0;width:45%;margin:0}.hero-photo img{height:135%;right:40px}.hero-facts{width:62%;margin-top:28px;background:none}}
+@media(orientation:landscape) and (max-height:500px){.sec-head{top:calc(var(--sh)*.26)}.word{font-size:20vw}:root{--cut:3vw;--win:calc(var(--sh)*.92)}.hero-photo{position:absolute;right:0;top:0;bottom:0;width:45%;margin:0}.hero-photo img{height:135%;right:40px}.hero-facts{width:62%;margin-top:28px;background:none}}
 /* 학력: 다른 어두운 화면과 같은 구성(고정 배경 위 카드) */
 #education :is(.edu-main,.edu-why,.edu-sub){margin:0 0 12px;padding:26px;border-radius:22px;background:rgba(20,22,27,.92);color:#c2c5cc}#education .edu-main h3{font-size:26px;color:#fff}#education :is(.edu-main p b,.edu-main dd,.edu-why b,.edu-sub b){color:#f3f3f3}#education :is(.edu-main p,.edu-why>p){color:#c2c5cc}#education .edu-main dl{grid-template-columns:1fr;gap:14px}#education .edu-main dl div{border-top-color:var(--line)}#education .edu-main dl div:first-child{border-top-color:var(--ac)}#education .edu-sub b{margin-bottom:4px}
 @keyframes rise-o{from{opacity:0}}@keyframes rise-y{from{translate:0 40px}}@keyframes draw{from{transform:scaleX(0)}}

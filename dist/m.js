@@ -2,6 +2,14 @@
 import {profileAt,seoulCalendar} from './profile-dates.js';
 const $=(s,p=document)=>p.querySelector(s),$$=(s,p=document)=>[...p.querySelectorAll(s)],calm=matchMedia('(prefers-reduced-motion: reduce)');
 document.documentElement.classList.add('js');
+// 높이 기준 고정: 카톡 등 내장 브라우저는 위아래 메뉴가 숨고 나타날 때마다 화면 높이(vh·svh·lvh)가 바뀌어 본문 전체가 밀립니다. 처음 높이를 px로 고정하고 화면 폭이 바뀔 때(회전)만 다시 잽니다.
+// 배경은 메뉴가 숨어 화면이 길어져도 비지 않게 기기 화면 높이까지 넉넉히 덮습니다. 마무리 화면은 실제로 본 가장 큰 높이를 채웁니다(맨 끝이라 위쪽이 밀리지 않음).
+{const root=document.documentElement,probe=document.createElement('div');let w0=0,big=0;probe.style.cssText='position:absolute;visibility:hidden;width:0;pointer-events:none';
+ const px=v=>{probe.style.height=v;return probe.getBoundingClientRect().height};
+ const lock=()=>{const set=(k,v)=>root.style.setProperty(k,v+'px');if(innerWidth===w0){if(innerHeight>big+1){big=innerHeight;set('--lh',big)}return}
+  w0=innerWidth;['--sh','--lh','--bg-h'].forEach(k=>root.style.removeProperty(k));document.body.append(probe);const s=px('var(--sh)'),l=px('var(--lh)');probe.remove();big=Math.max(l,innerHeight);
+  const wide=innerWidth>innerHeight,full=Math[wide?'min':'max'](screen.width,screen.height),same=Math.abs(l-s)<2&&matchMedia('(pointer:coarse)').matches;set('--sh',s);set('--lh',big);set('--bg-h',same?Math.max(big,full):big)};
+ lock();addEventListener('resize',lock)}
 const career=profileAt().careerText;$$('[data-live-career]').forEach(e=>e.textContent=career);
 const span=m=>[m>=12?`${Math.floor(m/12)}년`:'',m%12?`${m%12}개월`:''].filter(Boolean).join(' ');
 const live=p=>$$('[data-live-since]',p).forEach(e=>{const [y,m]=e.dataset.liveSince.split('.').map(Number),c=seoulCalendar();e.textContent=span((c.year-y)*12+c.month-m+1)});live(document);
@@ -9,12 +17,13 @@ const live=p=>$$('[data-live-since]',p).forEach(e=>{const [y,m]=e.dataset.liveSi
 // 위쪽 막대: 배경과 진행 표시(지금 영역 색)
 const bar=$('.bar'),areas=$$('section,footer');let q=0;
 const onScroll=()=>{q=0;const y=scrollY,max=document.documentElement.scrollHeight-innerHeight;bar.classList.toggle('on',y>24);bar.style.setProperty('--p',max>0?Math.min(1,y/max):0);
- const now=areas.filter(a=>a.getBoundingClientRect().top<innerHeight*.5).pop();if(now)bar.style.setProperty('--now',getComputedStyle(now).getPropertyValue('--ac'))};
-// 상단 바 제목: 큰 제목이 지나가 보이지 않는 동안 이름 대신 현재 화면 제목과 순서를 보여 줍니다. 제목·순서는 전체 메뉴에서 읽습니다.
-const heads=$$('.nav-full ol a').map((a,i,all)=>{const s=$(a.hash);return {s,w:$('.win',s),h:$('h2',s),dark:s.classList.contains('film'),name:$('strong',a).textContent,no:`${$('b',a).textContent} / ${all.length}`}}),tail=$('.closing'),nowB=$('.b-now b'),nowNo=$('.b-now small'),barA=$('.bar a');let here=null;
-const headline=()=>{let o=null,m=0;for(const x of heads){const r=x.h.getBoundingClientRect(),y=calm.matches?innerHeight*.3:r.top+r.height/2;if(x.s.getBoundingClientRect().top<y){o=x;m=y}}
- if(o&&(tail.getBoundingClientRect().top<m||(o.dark?-o.s.getBoundingClientRect().top<innerHeight*.26:o.w.getBoundingClientRect().bottom>m)))o=null;
- if(o===here)return;here=o;bar.classList.toggle('named',!!o);if(o){nowB.textContent=o.name;nowNo.textContent=o.no;barA.setAttribute('aria-label',`${o.name}, 이 화면 처음으로 이동`)}else barA.removeAttribute('aria-label')};
+ const now=areas.filter(a=>a.getBoundingClientRect().top<innerHeight*.3).pop();if(now)bar.style.setProperty('--now',getComputedStyle(now).getPropertyValue('--ac'))};
+// 상단 바 제목: 첫 화면과 마무리에서만 이름을 보여 주고, 그 사이에는 번호와 화면 제목을 계속 보여 줍니다. 다음 화면이 큰 제목 자리까지 올라오면 이전 제목은 위로, 새 제목은 아래에서 바뀝니다.
+const heads=$$('.nav-full ol a').map(a=>{const s=$(a.hash);return {s,h:$('h2',s),name:$('strong',a).textContent,no:$('b',a).textContent}}),tail=$('.closing'),nowBox=$('.b-now'),barA=$('.bar a');let here=null;
+const headline=()=>{let o=null,m=innerHeight*.3;for(const x of heads){const r=x.h.getBoundingClientRect(),y=calm.matches?innerHeight*.3:r.top+r.height/2;if(x.s.getBoundingClientRect().top<y){o=x;m=y}}
+ if(tail.getBoundingClientRect().top<m)o=null;if(o===here)return;const swap=here&&o&&!calm.matches;here=o;bar.classList.toggle('named',!!o);if(!o){barA.removeAttribute('aria-label');return}
+ if(swap){$$('.b-old',barA).forEach(e=>e.remove());const old=nowBox.cloneNode(true);old.classList.add('b-old');barA.append(old);old.animate([{opacity:1,translate:'0 0'},{opacity:0,translate:'0 -20px'}],{duration:350,easing:'ease',fill:'forwards'}).onfinish=()=>old.remove();nowBox.animate([{opacity:0,translate:'0 20px'},{opacity:1,translate:'0 0'}],{duration:500,easing:'cubic-bezier(.16,1,.3,1)'})}
+ const c=getComputedStyle(o.s);nowBox.style.setProperty('--no',c.getPropertyValue('--ac-t')||c.getPropertyValue('--ac'));$('i',nowBox).textContent=o.no;$('b',nowBox).textContent=o.name;barA.setAttribute('aria-label',`${o.name}, 이 화면 처음으로 이동`)};
 addEventListener('scroll',()=>{if(!q)q=requestAnimationFrame(()=>{onScroll();headline()})},{passive:true});onScroll();headline();
 
 // 등장: 흰 화면·어두운 화면의 모든 항목이 같은 방식으로 아래에서 떠오릅니다(거리·속도는 m.css의 .rise).
@@ -77,7 +86,7 @@ const sizeUp=()=>{vh=innerHeight;sl=lastStep.offsetTop;steps.style.setProperty('
 const scene=()=>{sq=0;const y=scrollY;if(calm.matches)wins.forEach(w=>w.e.classList.add('on'));else{
  if(y<hh+50){const p=clamp(y/hh);hc.style.translate=`0 ${-p*70}px`;hc.style.opacity=1-p*1.1;hp.style.translate=`${p*14}px ${p*36}px`}
  // 창문: 화면 아래에서 들어와 위로 나갈 때까지를 0~1로 넘깁니다. 어두운 영역은 카드가 올라오면 제목이 물러납니다.
- for(const {e,x,all} of wins){const r=e.getBoundingClientRect(),on=r.bottom>-60&&r.top<vh+60;e.classList.toggle('on',on);if(!on)continue;const h=all?vh*.8:r.height;x.style.setProperty('--t',clamp((vh-r.top)/(vh+h)).toFixed(4));if(all){const p=clamp((-r.top/vh-.1)/.26);x.style.setProperty('--o',(1-p).toFixed(3));x.style.setProperty('--dim',(.74+.1*p).toFixed(3))}}
+ for(const {e,x,all} of wins){const r=e.getBoundingClientRect(),on=r.bottom>-60&&r.top<Math.max(vh,innerHeight)+60;e.classList.toggle('on',on);if(!on)continue;const h=all?vh*.8:r.height;x.style.setProperty('--t',clamp((vh-r.top)/(vh+h)).toFixed(4));if(all){const p=clamp((-r.top/vh-.1)/.26);x.style.setProperty('--o',(1-p).toFixed(3));x.style.setProperty('--dim',(.74+.1*p).toFixed(3))}}
  for(const {e,c} of stacks){const r=e.getBoundingClientRect();if(r.bottom<0||r.top>vh)continue;const t=c.map(x=>x.getBoundingClientRect().top);c.forEach((x,i)=>{if(i<c.length-1)x.style.setProperty('--c',clamp((x.h*1.05-t[i+1]+t[i])/(x.h*.5)).toFixed(3))})}}
  // AX 프로세스의 선: 화면 70% 높이를 따라 내려가며, 선 끝이 닿는 순간 그 단계의 번호가 켜집니다.
  {const t=steps.getBoundingClientRect().top;if(t<vh&&t+sl>-50)steps.style.setProperty('--p',calm.matches?1:clamp((vh*.7-t-13)/sl).toFixed(4))}
