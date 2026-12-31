@@ -61,12 +61,14 @@ def card(i, total, cid):
     # 소속(고객사) → 제목 → 역할을 크게, 숫자는 성과 아래 작은 줄로만(2026-12-24 사용자 지시)
     facts = {d.one(lambda n: n.tag == 'dt').text(): d.one(lambda n: n.tag == 'dd').text() for d in r.one(C('ov-facts')).c if isinstance(d, N)}
     client = facts.get('고객사') or [x for x in inline.c if isinstance(x, N)][0].text()
-    name = h.text(lambda n: n is en); name = name[len(client):].strip() if name.startswith(client) else name
+    full = h.text(lambda n: n is en); name = full; name = name[len(client):].strip() if name.startswith(client) else name
     roles = facts.get('역할') or facts.get('담당 역할')
     # 카드에는 한 줄 설명과 대표 결과 하나만 둡니다. 나머지는 '자세히' 창에서 보여 줍니다(2026-12-24 사용자 지시).
     note, label, key = BRIEF[name]
+    # 대표 프로젝트는 제목에도 고객사명을 넣습니다(2026-12-31 사용자 지시).
+    if cid.startswith('proj-'): name = full
     role = f'<p class="c-role">{e(roles)}</p>\n' if roles else ''
-    return (f'<li class="card"><p class="card-top"><b>{e(client)}</b><span>{e(period)}</span></p>\n<h3 class="card-title">{e(name)}</h3>\n{role}'
+    return (f'<li class="card"><p class="card-top"><b>{e(client)}</b><span>{e(period)}</span></p>\n<h3 class="card-title">{e(name).replace("S-Cloud", "<span class='nw'>S-Cloud</span>")}</h3>\n{role}'
       f'<p class="c-sum">{e(note)}</p>\n<p class="c-key"><small>{e(label)}</small>{e(key)}</p>\n'
       f'<button type="button" class="more" data-case="{cid}" aria-haspopup="dialog">자세히</button></li>\n')
 f = D / 'm.html'; s = f.read_text(encoding='utf-8')

@@ -55,23 +55,20 @@ $('.menu-btn').onclick=()=>{const half=innerHeight*.5,topOf=id=>document.getElem
 links.forEach(a=>a.onclick=e=>{e.preventDefault();goTo=document.getElementById(a.hash.slice(1));navHide()});$('.nf-close').onclick=navHide;nav.addEventListener('cancel',e=>{e.preventDefault();navHide()});addEventListener('popstate',navShut);
 addEventListener('load',()=>setTimeout(()=>web().catch(()=>{}),1500));
 
-// 기술 스택: 모든 줄이 같은 방향으로 천천히 흐릅니다. 손가락으로 옆으로 밀 수 있습니다.
-if(!calm.matches){const box=$('.flowing'),rows=$$('.fl-row').map((e,i)=>{const u=e.firstElementChild;for(let k=0;k<2;k++){const c=u.cloneNode(true);c.setAttribute('aria-hidden','true');e.append(c)}return {e,u,x:0,w:0,v:0,hold:null}});let on=false,raf=0,last=0;
- const size=()=>rows.forEach(r=>{r.w=r.u.offsetWidth}),tick=t=>{raf=0;const dt=Math.min(50,t-(last||t));last=t;for(const r of rows){if(r.hold==null){r.x+=-.012*dt+r.v;r.v*=.94}r.x=((r.x%r.w)-r.w)%r.w;r.e.style.transform=`translate3d(${r.x.toFixed(1)}px,0,0)`}if(on&&!document.hidden)raf=requestAnimationFrame(tick)};
- const go=()=>{if(on&&!raf){last=0;raf=requestAnimationFrame(tick)}};rows.forEach((r,i)=>{r.x=-i*70;r.e.addEventListener('pointerdown',e=>{r.hold=e.clientX;r.v=0});r.e.addEventListener('pointermove',e=>{if(r.hold==null)return;r.v=e.clientX-r.hold;r.x+=r.v;r.hold=e.clientX});['pointerup','pointercancel','pointerleave'].forEach(n=>r.e.addEventListener(n,()=>{r.hold=null}))});
- size();addEventListener('resize',size);document.fonts&&document.fonts.ready.then(size);document.addEventListener('visibilitychange',go);new IntersectionObserver(e=>{on=e[0].isIntersecting;if(on)size();go()}).observe(box)}
-
 // 스크롤 연출: 스크롤 위치를 CSS 변수로만 넘깁니다. 화면 밖 요소는 건너뜁니다.
 const hero=$('.hero'),hc=$('.hero-copy'),hp=$('.hero-photo img'),wins=$$('.win').map(e=>({e,x:e.firstElementChild,all:e.classList.contains('win-all')})),clamp=(v,a=0,b=1)=>Math.min(b,Math.max(a,v));
 const lit=$$('.exp li,.career li,.steps li'),stacks=$$('.stack').map(e=>({e,c:[...e.children]}));let sq=0,vh=innerHeight,hh=0;
 // 역량별 핵심 성과: 카드가 보이면 숫자가 0에서 한 번 세어 올라갑니다.
 if(!calm.matches){const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;io.unobserve(e.target);const o=e.target,n=+o.dataset.n,t0=performance.now(),f=t=>{const p=Math.min(1,Math.max(0,(t-t0)/800));o.textContent=Math.round(n*(1-(1-p)**3));if(p<1)requestAnimationFrame(f)};requestAnimationFrame(f)}),{threshold:1});$$('.sum [data-n]').forEach(e=>io.observe(e))}
-const sizeUp=()=>{vh=innerHeight;hh=hero.offsetHeight;hero.style.setProperty('--hero-top',Math.min(0,vh-hh)+'px');stacks.forEach(({c})=>c.forEach((x,i)=>{x.h=x.offsetHeight;x.style.setProperty('--top',Math.min(96,Math.max(60,vh-x.h-14))+'px')}))};
+const steps=$('.steps'),lastStep=steps.lastElementChild;let sl=0;
+const sizeUp=()=>{vh=innerHeight;sl=lastStep.offsetTop;steps.style.setProperty('--len',sl+'px');hh=hero.offsetHeight;hero.style.setProperty('--hero-top',Math.min(0,vh-hh)+'px');stacks.forEach(({c})=>c.forEach((x,i)=>{x.h=x.offsetHeight;x.style.setProperty('--top',Math.min(96,Math.max(60,vh-x.h-14))+'px')}))};
 const scene=()=>{sq=0;const y=scrollY;if(calm.matches)wins.forEach(w=>w.e.classList.add('on'));else{
  if(y<hh+50){const p=clamp(y/hh);hc.style.translate=`0 ${-p*70}px`;hc.style.opacity=1-p*1.1;hp.style.translate=`${p*14}px ${p*36}px`}
  // 창문: 화면 아래에서 들어와 위로 나갈 때까지를 0~1로 넘깁니다. 어두운 영역은 카드가 올라오면 제목이 물러납니다.
  for(const {e,x,all} of wins){const r=e.getBoundingClientRect(),on=r.bottom>-60&&r.top<vh+60;e.classList.toggle('on',on);if(!on)continue;const h=all?vh*.8:r.height;x.style.setProperty('--t',clamp((vh-r.top)/(vh+h)).toFixed(4));if(all){const p=clamp((-r.top/vh-.1)/.26);x.style.setProperty('--o',(1-p).toFixed(3));x.style.setProperty('--dim',(.74+.1*p).toFixed(3))}}
  for(const {e,c} of stacks){const r=e.getBoundingClientRect();if(r.bottom<0||r.top>vh)continue;const t=c.map(x=>x.getBoundingClientRect().top);c.forEach((x,i)=>{if(i<c.length-1)x.style.setProperty('--c',clamp((x.h*1.05-t[i+1]+t[i])/(x.h*.5)).toFixed(3))})}}
+ // AX 프로세스의 선: 화면 70% 높이를 따라 내려가며, 선 끝이 닿는 순간 그 단계의 번호가 켜집니다.
+ {const t=steps.getBoundingClientRect().top;if(t<vh&&t+sl>-50)steps.style.setProperty('--p',calm.matches?1:clamp((vh*.7-t-13)/sl).toFixed(4))}
  for(const e of lit){const r=e.getBoundingClientRect();if(r.top<vh&&r.bottom>0)e.classList.toggle('lit',calm.matches||r.top<vh*(e.parentElement.className==='career'?.9:.7))}};
 const ask=()=>{if(!sq)sq=requestAnimationFrame(scene)};addEventListener('scroll',ask,{passive:true});let sw=0;const re=()=>{if(innerWidth!==sw||Math.abs(innerHeight-vh)>140){sw=innerWidth;sizeUp()}ask()};addEventListener('resize',re);re();
 document.fonts&&document.fonts.ready.then(()=>{sizeUp();ask()});$('.bar a').onclick=e=>{e.preventDefault();scrollTo({top:0,behavior:calm.matches?'auto':'smooth'})};
