@@ -20,9 +20,8 @@ def one(pat, s):
 CAREER = section('career')
 jobs = []
 for a in re.findall(r'<article class="career-record">(.*?)</article>', CAREER, re.S):
-    live = re.search(r'data-live-since="([\d.]+)"', a)
-    jobs.append(dict(time=text(one(r'<time>(.*?)<span', a)), dur=text(one(r'career-dur"[^>]*>(.*?)</span>', a)),
-        live=live and live[1], name=text(one(r'<h3>(.*?)<span', a)), dept=text(one(r'career-dept">(.*?)</span>', a)),
+    jobs.append(dict(time=text(one(r'<time>(.*?)<span', a)), 
+        name=text(one(r'<h3>(.*?)<span', a)), dept=text(one(r'career-dept">(.*?)</span>', a)),
         role=text(one(r'career-role">(.*?)</span>', a)), duty=text(one(r'career-duty">(.*?)</p>', a)), rows=[]))
 # 프로젝트: 시작월이 속한 회사에 배치
 RECORDS = section('project-records')
@@ -30,15 +29,13 @@ rows = re.findall(r'<div data-d="([^"]+)" class="mp-row[^>]*>(.*?<span class="mp
 for key, body in rows:
     period = one(r'\n\s*"?' + key + r'"?\s*:\s*\{.*?period:"([^"]+)"', PD)
     start = period[:7]
-    if '–' not in period:  # 1개월 프로젝트도 시작 – 종료로 표기
-        period = f'{period} – {period}'
     job = next(j for j in jobs if j['time'][:7] <= start)
     job['rows'].append((start, period, text(one(r'mp-open[^>]*>(.*?)</button>', body)), text(one(r'mp-role">(.*?)</span>', body))))
 assert len(rows) == RECORDS.count('data-d="'), '읽지 못한 프로젝트 행이 있습니다'
 for j in jobs:
     j['rows'].sort(key=lambda r: r[0], reverse=True)
 interns = re.findall(r'<li><b>(.*?)</b><span>(.*?)</span><time>(.*?)</time><em>(.*?)</em>', CAREER)
-results = [[text(x) for x in r] for r in re.findall(r'<li><em>.*?</em><b>(.*?)</b><strong>(.*?)</strong><small>(.*?)</small></li>', section('impact').replace('<span>+', ' <span>+'), re.S)]
+skill6 = [[text(x.replace('<br>', ' ')) for x in r] for r in re.findall(r'<h3>(.*?)</h3><p>(.*?)</p>', section('expertise'), re.S)]
 skills = []
 for g in section('tech-stack').split('<span class="sw-group"')[1:]:
     skills.append((text(one(r'sw-cat">(.*?)</span>', g)), ', '.join(text(t) for t in re.findall(r'class="sw-tool(?: [^"]*)?">(.*?)</span>', g))))
@@ -54,19 +51,17 @@ for r in section('awards').split('<div class="mp-row')[1:]:
 # 사이트에는 없고 이력서에만 넣는 항목(잡코리아 이력서 기준)
 credits['자격'].append(('2013', '1종 보통 운전면허', '경찰청'))
 credits['자격'].sort(key=lambda c: c[0], reverse=True)
-assert len(results) == 6 and len(jobs) == 7 and len(interns) == 2 and len(skills) == 5
+assert len(skill6) == 6 and len(jobs) == 7 and len(interns) == 2 and len(skills) == 5
 career_total = text(one(r'data-live-career>(.*?)</span>', CAREER))
 lead_total = text(one(r'class="lead-total">\((.*?)\)</span>', S))
 
-def dur(j):
-    return f'<span data-live-since="{j["live"]}">{j["dur"]}</span>' if j['live'] else j['dur']
 def job_html(j):
     li = ''.join(f'<li><time>{p}</time><span>{n}</span><i>{r}</i></li>' for _, p, n, r in j['rows'])
-    return (f'<article class="job"><header><p class="when">{j["time"]}<small>{dur(j)}</small></p>'
+    return (f'<article class="job"><header><p class="when">{j["time"]}</p>'
             f'<div><h3>{j["name"]}<span>{j["dept"]} · {j["role"]}</span></h3><p class="duty">{j["duty"]}</p></div></header><ul class="pj">{li}</ul></article>')
-def credit(kind, cls='cr', org=True):
-    li = ''.join(f'<li><time>{y}</time><span>{n}</span>{f"<i>{o}</i>" if org else ""}</li>' for y, n, o in credits[kind])
-    return f'<section><h2>{kind}</h2><ul class="{cls}">{li}</ul></section>'
+def credit(kind):
+    li = ''.join(f'<li><time>{y}</time><span>{n}</span><i>{o}</i></li>' for y, n, o in credits[kind])
+    return f'<section class="keep"><h2>{kind}</h2><ul class="cr">{li}</ul></section>'
 
 OUT = f'''<!doctype html>
 <html lang="ko"><head><meta charset="utf-8"><meta name="robots" content="noindex,nofollow">
@@ -82,16 +77,18 @@ OUT = f'''<!doctype html>
 <header class="top"><div class="photo"><img src="assets/profile/p1024.webp" alt="김승현 프로필 사진"></div>
 <div><h1>김승현<span>KIM SEUNG HYUN</span></h1><p class="lead">18년 UX 경험으로, 인간의 언어를 AI의 언어로 통역하는 AX리더</p>
 <dl><div><dt>휴대폰</dt><dd>010-9732-2280</dd></div><div><dt>이메일</dt><dd>vocalistar@naver.com</dd></div><div><dt>이력서</dt><dd><a href="https://resume.uix9.com">resume.uix9.com</a></dd></div><div><dt>UX 포트폴리오</dt><dd><a href="https://uix9.com">uix9.com</a></dd></div></dl></div></header>
-<ul class="sum"><li><b>총경력</b><strong data-live-career>{career_total}</strong><small>SK텔레콤, 삼성생명 외</small></li><li><b>조직 리더 경력</b><strong>{lead_total}</strong><small>Unit장 · 본부장 · 실장</small></li><li><b>프로젝트</b><strong>{len(rows)}건</strong><small>AX · DX · UX · PM</small></li><li><b>학력</b><strong>공학사 · 미술학사</strong><small>한국기술교육대학교 외</small></li></ul>
-<section><h2>핵심 성과</h2><ul class="rs">{''.join(f'<li><span>{a}</span><b>{b}</b><small>{c}</small></li>' for a, b, c in results)}</ul></section>
+<ul class="sum"><li><b>총경력</b><strong data-live-career>{career_total}</strong><small>SK텔레콤, 삼성생명 외</small></li><li><b>조직 리더 경력</b><strong>{lead_total}</strong><small>Unit장 · 본부장 · 실장</small></li><li><b>수행 프로젝트</b><strong>{len(rows)}건</strong><small>AX · DX · UX · PM</small></li><li><b>학력</b><strong>한국기술교육대학교</strong><small>디자인공학 전공</small></li></ul>
+<section><h2>전문 역량</h2><ul class="ex">{''.join(f'<li><b>{a}</b><p>{b}</p></li>' for a, b in skill6)}</ul></section>
 <section><h2>경력<em>총 <span data-live-career>{career_total}</span></em></h2>{''.join(job_html(j) for j in jobs)}</section>
 <section><h2>인턴</h2><ul class="cr wide">{''.join(f'<li><time>{t}</time><span>{text(a)} {text(b)}</span><i>{d}</i></li>' for a, b, t, d in interns)}</ul></section>
+<section><h2>해외경험</h2><ul class="cr wide"><li><time>2018.01 – 2020.09</time><span>교육부 MOET 사업 협의, 현지 개발팀 협업</span><i>베트남</i></li></ul></section>
 <section><h2>학력</h2><ul class="cr wide"><li><time>2001.03 – 2008.02</time><span>한국기술교육대학교(KUT) 디자인공학 전공 공학사</span><i>3.84 / 4.5</i></li><li><time>2026.08</time><span>시각디자인학 미술학사(BFA)</span><i>학점은행제</i></li><li><time>2001</time><span>마산제일고등학교</span><i>졸업</i></li></ul></section>
-<section><h2>기술 스택</h2><dl class="sk">{''.join(f'<div><dt>{a}</dt><dd>{b}</dd></div>' for a, b in skills)}</dl></section>
+<section><h2>병역</h2><ul class="cr wide"><li><time>2002.06 – 2004.07</time><span>육군 병장 제대</span><i>군필</i></li></ul></section>
+<section class="keep"><h2>기술 스택</h2><dl class="sk">{''.join(f'<div><dt>{a}</dt><dd>{b}</dd></div>' for a, b in skills)}</dl></section>
 {credit('수상')}
-<div class="pair">{credit('자격', org=False)}{credit('강의', org=False)}</div>
-{credit('교육', 'cr two')}
-<div class="pair"><section><h2>병역</h2><ul class="cr mid"><li><time>2002.06 – 2004.07</time><span>육군 병장 제대 (군필)</span></li></ul></section><section><h2>해외경험</h2><ul class="cr mid"><li><time>2018.01 – 2020.09</time><span>베트남 · 교육부 MOET 사업 협의, 현지 개발팀 협업</span></li></ul></section></div>
+{credit('자격')}
+{credit('강의')}
+{credit('교육')}
 </main>
 <script type="module" src="resume.js"></script>
 </body></html>

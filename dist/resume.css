@@ -1,8 +1,8 @@
 /* 인쇄용 이력서(A4). 화면에서는 종이 미리보기, 인쇄에서는 종이만 남습니다. 인쇄물이라 글자 크기는 pt 단위입니다. */
-@page{size:A4 portrait;margin:12mm 15mm}
+@page{size:A4 portrait;margin:16mm 18mm}
 *{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
-body{margin:0;background:#ececec;color:#111;font:400 9pt/1.42 "Pretendard Variable",Pretendard,sans-serif;letter-spacing:-.01em;word-break:keep-all;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+body{margin:0;background:#ececec;color:#111;font:400 9pt/1.5 "Pretendard Variable",Pretendard,sans-serif;letter-spacing:-.01em;word-break:keep-all;-webkit-print-color-adjust:exact;print-color-adjust:exact}
 h1,h2,h3,p,ul,dl,dd{margin:0;padding:0}ul{list-style:none}a{color:inherit;text-decoration:none}i,em{font-style:normal}
 time,strong{font-variant-numeric:tabular-nums}
 .tools{position:sticky;top:0;z-index:1;display:flex;justify-content:center;gap:10px;padding:14px;background:rgb(236 236 236/.94)}
@@ -10,7 +10,7 @@ time,strong{font-variant-numeric:tabular-nums}
 .tools .print{border-color:#111;background:#111;color:#fff}
 .tools a:hover{background:#f3f3f3}.tools .print:hover{background:#333}
 .tools :focus-visible{outline:2px solid #2f6bff;outline-offset:2px}
-.sheet{width:210mm;margin:6px auto 48px;padding:12mm 15mm;background:#fff;box-shadow:0 2px 18px rgb(0 0 0/.12)}
+.sheet{width:210mm;margin:6px auto 48px;padding:16mm 18mm;background:#fff;box-shadow:0 2px 18px rgb(0 0 0/.12)}
 .top{display:grid;grid-template-columns:27mm 1fr;gap:7mm;align-items:center}
 .photo{width:27mm;height:34mm;overflow:hidden;border:.25mm solid #ddd;background:#fff}
 .photo img{display:block;width:78mm;max-width:none;margin:-3mm 0 0 -26.2mm}
@@ -18,28 +18,26 @@ h1{font-size:21pt;line-height:1.2;font-weight:700}h1 span{margin-left:3mm;font-s
 .lead{margin:1mm 0 4mm;font-size:10.5pt;font-weight:500;color:#333}
 .top dl{display:grid;grid-template-columns:auto 1fr;width:max-content;column-gap:9mm;row-gap:.8mm}
 .top dl div{display:flex;gap:3mm}.top dt{min-width:11mm;color:#777}.top dl div:nth-child(even) dt{min-width:20mm}
-.sum{display:grid;grid-template-columns:repeat(4,1fr);margin-top:6mm;border:.25mm solid #d5d5d5}
+.sum{display:grid;grid-template-columns:repeat(4,1fr);margin-top:8mm;border:.25mm solid #d5d5d5}
 .sum li{display:grid;justify-items:center;padding:2.6mm 1mm;text-align:center}.sum li+li{border-left:.25mm solid #e3e3e3}
 .sum b{font-weight:500;color:#777}.sum strong{font-size:11pt;line-height:1.45}.sum small{font-size:8pt;color:#555}
-section{margin-top:5.6mm}
+section{margin-top:7.6mm}.keep{break-inside:avoid}
 h2{padding-bottom:1.6mm;border-bottom:.45mm solid #111;font-size:12.5pt;line-height:1.3;font-weight:700;break-after:avoid}
 h2 em{margin-left:2.5mm;font-size:9pt;font-weight:600;color:#2456d6}
-.rs{display:grid;grid-template-columns:1fr 1fr;column-gap:9mm}
-.rs li{display:grid;grid-template-columns:1fr auto;padding:1.7mm 0;border-bottom:.2mm solid #e3e3e3;break-inside:avoid}
-.rs b{color:#2456d6}.rs small{grid-column:1/-1;font-size:8pt;color:#666}.rs span{font-weight:600}
-.job{padding:2.7mm 0 2.3mm;border-bottom:.2mm solid #d5d5d5}
+.ex{padding-top:1.6mm}.ex li{padding:1.5mm 0;break-inside:avoid}.ex b{font-size:9.5pt;font-weight:700}.ex p{margin-top:.4mm;color:#444}
+.job{padding:3.2mm 0 2.9mm;border-bottom:.2mm solid #d5d5d5}
 .job header{display:grid;grid-template-columns:36mm 1fr;break-inside:avoid;break-after:avoid}
-.when{font-weight:600;font-variant-numeric:tabular-nums}.when small{display:block;font-size:8.5pt;font-weight:500;color:#2456d6}
+.when{font-weight:600;font-variant-numeric:tabular-nums}
 h3{font-size:11pt;line-height:1.4;font-weight:700}h3 span{margin-left:2.5mm;font-size:9pt;font-weight:500;color:#444}
 .duty{font-size:8.5pt;color:#666}
-.pj{margin-top:1.4mm}
-.pj li,.cr li{display:grid;grid-template-columns:36mm 1fr auto;break-inside:avoid;padding:.12mm 0}
+.pj{margin-top:2mm}
+.pj li,.cr li{display:grid;grid-template-columns:36mm 1fr auto;break-inside:avoid;padding:.13mm 0}
 .pj time,.cr time{color:#666}.pj time{font-size:8.5pt}
 .pj i,.cr i{padding-left:4mm;font-size:8.5pt;color:#666;text-align:right}
 .pj li:first-child,.pj li:nth-child(2){break-before:avoid}
-.cr{padding-top:1.4mm}.cr li{grid-template-columns:14mm 1fr auto;padding:.45mm 0}.cr.mid li{grid-template-columns:32mm 1fr}.cr.wide li{grid-template-columns:36mm 1fr auto}
+.cr{padding-top:2mm}.cr li{grid-template-columns:14mm 1fr auto;padding:.65mm 0}.cr.wide li{grid-template-columns:36mm 1fr auto}
 .cr li:first-child,.sk div:first-child{break-before:avoid}
-.two{display:grid;grid-template-columns:1fr 1fr;column-gap:9mm}.two li:last-child{grid-column:1/-1}.pair{display:grid;grid-template-columns:1fr 1.7fr;column-gap:9mm;break-inside:avoid}
-.sk{padding-top:1.4mm}.sk div{display:grid;grid-template-columns:36mm 1fr;padding:.45mm 0;break-inside:avoid}.sk dt{font-weight:600}
+.pj li{line-height:1.46}
+.sk{padding-top:2mm}.sk div{display:grid;grid-template-columns:36mm 1fr;padding:.65mm 0;break-inside:avoid}.sk dt{font-weight:600}
 @media (max-device-width:760px){.tools{gap:18px;padding:22px}.tools :is(a,button){height:92px;padding:0 44px;border-radius:16px;font-size:31px}}
 @media print{body{background:none}.tools{display:none}.sheet{width:auto;margin:0;padding:0;box-shadow:none}}
